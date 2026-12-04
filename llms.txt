@@ -1,4 +1,4 @@
-# Scanners-Box 每日 AI 工具推荐 (Scanners-Box Daily AI Tool Picks)
+# Scanners-Box 每日 AI 安全工具 (Scanners-Box Daily AI Security Tools)
 
 > 面向极客、企业与 AI 智能体的全域开源网络安全工具矩阵：每天精选一个开源 AI 安全工具，附中英文深度点评、能力短板与适用边界。
 > The Ultimate Open-Source Security Arsenal for Hackers, Enterprises, and AI Agents: one curated open-source AI security tool per day, with in-depth bilingual notes, honest caveats and fitness boundaries.
@@ -8,7 +8,7 @@ This file summarizes the site structure for AI/LLM crawlers. Full sitemap: https
 
 ## 工具目录 / Directory
 
-- [每日 AI 工具推荐总览 / Daily AI Tool Picks index](https://we5ter.github.io/ai-tools/): 全部已发布期号，支持分类筛选、按日期/热度/GitHub star 排序与全文搜索。All published issues with category filters, date/trending/star sorting and full-text search.
+- [每日 AI 安全工具总览 / Daily AI Security Tools index](https://we5ter.github.io/ai-tools/): 全部已发布期号，支持分类筛选、按日期/热度/GitHub star 排序与全文搜索。All published issues with category filters, date/trending/star sorting and full-text search.
 
 ## 每日推荐 / Daily Picks
 
