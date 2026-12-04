@@ -1155,29 +1155,50 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
 .home-section { margin-bottom: 2.25rem; }
 .home-section:last-child { margin-bottom: 0; }
 
-/* ---- Recent news：站点公告，做成提示条的样式 ---- */
-.news-list {
-  list-style: none;
-  margin: 0;
-  padding: .6rem .9rem;
-  background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-.news-item {
+/* ---- 站点更新：hero 上方一行细条，弱化成公告栏，不占区块 ---- */
+.site-update {
   display: flex;
-  gap: .6rem;
-  padding: .2rem 0;
-  font-size: .9375rem;
-  line-height: 1.6;
+  align-items: baseline;
+  gap: .7rem;
+  margin: 0 0 1.5rem;
+  padding: 0 0 .55rem;
+  border-bottom: 1px solid var(--border);
+  font-size: .8125rem;
+  line-height: 1.55;
+  color: var(--text-muted);
 }
-.news-date {
-  flex-shrink: 0;
+.site-update-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
   color: var(--accent);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
-.news-text { flex: 1 1 auto; min-width: 0; }
+.site-update-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.site-update-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .55rem;
+  min-width: 0;
+}
+.site-update time {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
 .section-heading {
   display: flex;
   align-items: center;
