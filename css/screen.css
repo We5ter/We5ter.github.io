@@ -258,12 +258,6 @@ html[data-lang="en"] .i18n-en { display: inline; }
      描边动画播完前这块是空白，比例锁住就不会有布局跳动。 */
   aspect-ratio: 610 / 166;
 }
-.author-bio {
-  margin: 0 0 1.25rem;
-  font-size: .875rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
 .author-links {
   list-style: none;
   margin: 0;
