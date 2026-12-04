@@ -91,8 +91,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1796366333290" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1796366333290" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1796367625150" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1796367625150" />
 
   <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
   <link rel="canonical" href="https://we5ter.github.io/page/4/" />
@@ -122,7 +122,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1796366333290" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1796367625150" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -304,6 +304,52 @@
 
     <div class="page-content">
       
+  
+  <section class="home-hero">
+    <div class="home-hero-main">
+      <p class="hero-eyebrow"><span class="hero-pulse" aria-hidden="true"></span><span class="i18n-zh">SECURITY RESEARCH · 攻防研究</span><span class="i18n-en">SECURITY RESEARCH · OFFENSE &amp; DEFENSE</span></p>
+      <h1 class="hero-title">
+        <span class="i18n-zh">把攻防一线的<em>发现与工具</em>，<br>写成公开笔记。</span>
+        <span class="i18n-en">Findings and tooling from the <em>front lines of security</em> — written in the open.</span>
+      </h1>
+      <p class="hero-lede">
+        <span class="i18n-zh">漏洞分析、CVE 档案、红队工具与 AI 安全。不追热点，只记录亲手验证过的每一个细节。</span>
+        <span class="i18n-en">Vulnerability analysis, CVE case files, offensive tooling, and AI security — only what has been verified hands-on.</span>
+      </p>
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-primary" href="#blog">
+          <span class="i18n-zh">阅读最新文章</span><span class="i18n-en">Read the blog</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="hero-btn" href="/cve/"><span class="i18n-zh">CVE 档案</span><span class="i18n-en">CVE files</span></a>
+        <a class="hero-btn" href="#repositories"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open source</span></a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>35</strong><span><span class="i18n-zh">篇技术文章</span><span class="i18n-en">technical posts</span></span></li>
+        <li><strong>55</strong><span><span class="i18n-zh">条 CVE 档案</span><span class="i18n-en">CVE files</span></span></li>
+        <li><strong>27</strong><span><span class="i18n-zh">期 AI 工具推荐</span><span class="i18n-en">AI tool picks</span></span></li>
+      </ul>
+    </div>
+    
+    <div class="home-hero-term" aria-hidden="true">
+      <div class="hero-term-bar">
+        <span class="hero-term-dots"><i></i><i></i><i></i></span>
+        <span class="hero-term-title">wester@research: ~/notes</span>
+      </div>
+      <pre class="hero-term-body"><code><span class="t-p">$</span> whoami
+<span class="t-o">Wester · security researcher</span>
+
+<span class="t-p">$</span> cat ./focus
+vulnerability-research  exploit-development
+red-team                ai-security
+
+<span class="t-p">$</span> ls ./cve-files | wc -l
+55 cves on file
+
+<span class="t-p">$</span> <span class="t-cursor">▊</span></code></pre>
+    </div>
+  </section>
+
   
 
 
@@ -733,15 +779,48 @@
   <footer class="page__footer">
     <div class="footer__inner">
       
-      <p>&copy; 2026
-        
-        <img class="footer-logo" src="/images/static/wester-logo.svg" alt="Wester" width="610" height="166">
-        
-      </p>
-      <p class="footer__powered">
-        <span class="i18n-zh">由 <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> 驱动</span>
-        <span class="i18n-en">Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
-      </p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="footer-brand-link" href="/" aria-label="Wester">
+            <img class="footer-brand-logo" src="/images/static/wester-logo.svg" alt="Wester" width="610" height="166">
+          </a>
+          <p class="footer-brand-desc">
+            <span class="i18n-zh">安全研究笔记 · 漏洞分析 · 开源工具。<br>记录攻防一线的发现与思考。</span>
+            <span class="i18n-en">Security research notes, vulnerability analysis, and open-source tooling — findings from the front lines.</span>
+          </p>
+        </div>
+        <nav class="footer-col" aria-label="Footer site navigation">
+          <h4 class="footer-col-title"><span class="i18n-zh">站点</span><span class="i18n-en">Site</span></h4>
+          <ul>
+            <li><a href="/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
+            <li><a href="/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
+            <li><a href="/#repositories"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
+            <li><a href="/cve/"><span class="i18n-zh">CVE 档案</span><span class="i18n-en">CVE Files</span></a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Footer more links">
+          <h4 class="footer-col-title"><span class="i18n-zh">更多</span><span class="i18n-en">More</span></h4>
+          <ul>
+            <li><a href="/ai-tools/"><span class="i18n-zh">每日 AI 工具</span><span class="i18n-en">Daily AI Picks</span></a></li>
+            <li><a href="https://aisecwiki.github.io/" target="_blank" rel="noopener">AISecWiki</a></li>
+            <li><a href="/contact/"><span class="i18n-zh">联系我</span><span class="i18n-en">Contact</span></a></li>
+            <li><a href="/atom.xml" target="_blank" rel="noopener"><span class="i18n-zh">订阅</span><span class="i18n-en">RSS</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026
+          
+          <img class="footer-logo" src="/images/static/wester-logo.svg" alt="Wester" width="610" height="166">
+          
+          <span class="footer-sep">·</span>
+          <span class="i18n-zh">保留所有权利</span><span class="i18n-en">All rights reserved</span>
+        </p>
+        <p class="footer__powered">
+          <span class="i18n-zh">由 <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> 驱动</span>
+          <span class="i18n-en">Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+        </p>
+      </div>
     </div>
   </footer>
 
