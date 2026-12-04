@@ -1294,13 +1294,6 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   font-weight: 800;
 }
 .hero-title em { font-style: normal; color: var(--accent); }
-.hero-lede {
-  margin: 0 0 1.5rem;
-  max-width: 48ch;
-  color: var(--text-muted);
-  font-size: .97rem;
-  line-height: 1.7;
-}
 .hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.7rem; }
 .hero-btn {
   display: inline-flex;
