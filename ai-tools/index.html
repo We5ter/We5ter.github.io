@@ -95,8 +95,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1795420176924" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1795420176924" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1796361385206" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1796361385206" />
 
   <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
   <link rel="canonical" href="https://we5ter.github.io/ai-tools/" />
@@ -126,7 +126,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1795420176924" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1796361385206" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -347,11 +347,16 @@
       </span>
     </div>
     <div class="aitools-stat">
-      <span class="aitools-stat-v">2026-11-18</span>
+      <span class="aitools-stat-v">2026-12-04</span>
       <span class="aitools-stat-k">
         <span class="i18n-zh">最近更新</span><span class="i18n-en">Last update</span>
       </span>
     </div>
+    
+    <span class="aitools-live is-on">
+      <span class="aitools-live-dot" aria-hidden="true"></span>
+      <span class="i18n-zh">今日已更新</span><span class="i18n-en">Updated today</span>
+    </span>
     
   </div>
   
@@ -539,20 +544,20 @@
           <span class="i18n-zh">第 027 期</span>
           <span class="i18n-en">No. 27</span>
         </span>
-        <time datetime="2026-11-18">
-          <span class="i18n-zh">2026.11.18 <span class="aitools-week">周三</span></span>
-          <span class="i18n-en">Nov 18, 2026</span>
+        <time datetime="2026-12-04">
+          <span class="i18n-zh">2026.12.4 <span class="aitools-week">周五</span></span>
+          <span class="i18n-en">Dec 4, 2026</span>
         </time>
       </h2>
 
       
       
       
-      <article class="aitools-item aitools-item--link" id="tool-20261118-aida"
+      <article class="aitools-item aitools-item--link" id="tool-20261204-aida"
                data-cat="AI Red Teaming Frameworks &amp; Agents" data-search="aida 不造 agent，只造 agent 的工作环境：把 claude code / codex / kimi / qwen 接上 21 个 mcp 工具、宿主机与容器共享的工作目录和一份 203 行红队测试手册，发现记成带命令与原始输出的卡片；cvss 4.0 是模型给向量、库算分 no agent loop of its own — it builds the working environment instead: claude code / codex / kimi / qwen wired to 21 mcp tools, a workspace bind-mounted between host and container, and a 203-line pentest playbook; findings become cards carrying commands and raw output, while cvss 4.0 means the model picks the vector and a library does the arithmetic vasco0x4 单人维护，agpl-3.0，515 star / 83 fork，2026-01-31 建仓，主干最近提交 2026-09-15。架构上不实现 agent 循环：aida.py 按 cli 注入 docs/preprompt.txt（claude 用 --system-prompt、codex 用 developer_instructions 覆盖并叠 --sandbox workspace-write、kimi 写 .kimi-code/agents.md、qwen 写 qwen.md），默认模型 claude-sonnet-4-5。读码发现：① readme 没写的命令审批闸门，execute / python_exec / http_request 三个入口分 open / filter / closed 三档，容器部署默认 open、localhost 默认 closed，filter 是 10 个关键词的小写子串匹配（dd 命中 address、rm 命中 form），审批等待默认 30 秒，超时与建单失败都拒绝执行，但拉 /command-settings 抛异常时 except 分支退回 open（fail-open）；② asvs 5.0 验证网格已完整落地（345 条需求 / 17 章 / l1–l3，按 level ≤ 目标等级且 chapter ∈ 选定章节播种，状态 not_tested / pass / fail / na，fail 行直接派生 pdf findings、不另建 card），readme 一字未提，asvs_template_plan.md 仍写着 no feature code is written yet，architecture.md 是 todo 空壳；③ cvss 自动打分实为自动换算：calculate_cvss4_score 用 cvss 库算 base_score，向量由模型给，非法向量只记 warning、分数留空；never classify critical without confirmed exploitation 只写在提示词里，add_card 仅强制 finding 给 cvss_vector 或 severity 之一。真正的隔离边界是 docker-socket-proxy 白名单（containers / exec 开，images / volumes / networks / build 等全 0），但 workspace 是 bind mount、localhost 模式直接跑宿主机；工具输出默认截断 5000 字符。战绩：四个 cve 经 mitre 记录接口核实均已公开（kestra 10.0、appsmith 8.9、openclaw 官方 6.1 而 readme 写 5.6、appsmith 5.1），credits 字段为空、归属属项目方自述，且无可复现 benchmark。 maintained solo by vasco0x4; agpl-3.0, 515 stars / 83 forks, created 2026-01-31, last default-branch commit 2026-09-15. it implements no agent loop: aida.py injects docs/preprompt.txt per cli (claude via --system-prompt, codex via a developer_instructions override plus --sandbox workspace-write, kimi via .kimi-code/agents.md, qwen via qwen.md), default model claude-sonnet-4-5. from the source: (1) a command approval gate the readme never mentions — execute / python_exec / http_request branch on open / filter / closed, container deployments default open and localhost defaults closed, filter is lowercase substring matching over 10 keywords (dd matches address, rm matches form), approval waits 30 seconds and both timeout and failed request creation refuse execution, yet an exception while fetching /command-settings falls back to open (fail-open); (2) the asvs 5.0 verification grid is fully shipped (345 requirements / 17 chapters / l1-l3, seeded where level &lt;= target and chapter is selected, statuses not_tested / pass / fail / na, fail rows derive the pdf findings with no separate card) while the readme says nothing, asvs_template_plan.md still claims no feature code is written yet, and architecture.md is a todo stub; (3) automatic cvss scoring is really automatic conversion — calculate_cvss4_score uses the cvss library for base_score, the vector comes from the model, and an invalid vector only logs a warning leaving the score empty; never classify critical without confirmed exploitation lives in the prompt only, and add_card merely requires a finding to supply cvss_vector or severity. the real isolation boundary is the docker-socket-proxy allowlist (containers / exec on, images / volumes / networks / build all 0), but the workspace is a bind mount and localhost mode runs on the host; tool output is truncated to 5000 characters by default. track record: all four cves verified published via the mitre record api (kestra 10.0, appsmith 8.9, openclaw officially 6.1 versus 5.6 in the readme, appsmith 5.1), credits fields empty so attribution is the author claim, and no reproducible benchmark."
                data-name="AIDA" data-status=""
                data-srank="25"
-               data-issue="27" data-date="2026-11-18"
+               data-issue="27" data-date="2026-12-04"
                data-url="https://github.com/Vasco0x4/AIDA"
                data-post-zh="/ai-tools/aida/" data-post-en="/en/ai-tools/aida/" style="--cat: #F72585">
         <div class="aitools-head">
@@ -2771,7 +2776,7 @@
         "name": "AIDA",
         "description": "不造 Agent，只造 Agent 的工作环境：把 Claude Code / Codex / Kimi / Qwen 接上 21 个 MCP 工具、宿主机与容器共享的工作目录和一份 203 行红队测试手册，发现记成带命令与原始输出的卡片；CVSS 4.0 是模型给向量、库算分",
         "url": "https://github.com/Vasco0x4/AIDA",
-        "datePublished": "2026-11-18",
+        "datePublished": "2026-12-04",
         "applicationCategory": "SecurityApplication",
         "author": { "@type": "Person", "name": "Wester" }
       }
