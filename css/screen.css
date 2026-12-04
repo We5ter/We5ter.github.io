@@ -2198,6 +2198,29 @@ a.aitools-cat:hover { text-decoration: none; filter: brightness(.92); }
   color: var(--accent);
   text-decoration: none;
 }
+/* ---- 文章头部的工具仓库按钮（专栏长文，链到该期工具的 GitHub） ---- */
+.post-repo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-decoration: none;
+  line-height: 1.4;
+  vertical-align: baseline;
+}
+.post-repo-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.post-repo-icon { flex: none; }
 /* 导航项变多以后一行放不下，允许换行而不是横向溢出 */
 .visible-links { flex-wrap: wrap; }
 @media (max-width: 860px) {
@@ -2350,6 +2373,15 @@ a.cve-hof:hover {
 .article-header--banner .post-lang-toggle {
   background: rgba(255, 255, 255, .16);
   border-color: rgba(255, 255, 255, .38);
+  color: #fff;
+}
+.article-header--banner .post-repo-btn {
+  border-color: rgba(255, 255, 255, .38);
+  color: #fff;
+}
+.article-header--banner .post-repo-btn:hover {
+  background: rgba(255, 255, 255, .16);
+  border-color: #fff;
   color: #fff;
 }
 @media (max-width: 640px) {
