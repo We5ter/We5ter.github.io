@@ -818,67 +818,109 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
 .tag-post-count { font-size: .8125rem; color: var(--text-muted); white-space: nowrap; }
 
 /* ==========================================================================
-   Footer
+   Footer — 深墨色收尾，与 hero 终端卡片同一套色
    ========================================================================== */
 .page__footer {
-  border-top: 1px solid var(--border);
-  background: var(--bg-soft);
+  position: relative;
+  border-top: 1px solid #223037;
+  background:
+    radial-gradient(900px 320px at 8% -60%, rgba(47, 125, 149, .28) 0%, transparent 62%),
+    radial-gradient(700px 260px at 100% 0%, rgba(88, 182, 212, .10) 0%, transparent 60%),
+    #0d1417;
+  color: #9fadb3;
   margin-top: 3rem;
+  overflow: hidden;
+}
+.page__footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(120, 160, 172, .10) 1px, transparent 1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 68%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 68%);
+  pointer-events: none;
 }
 .footer__inner {
+  position: relative;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: 2.5rem 1.5rem 1.4rem;
+  padding: 3rem 1.5rem 1.5rem;
   font-size: .875rem;
-  color: var(--text-muted);
+  color: #9fadb3;
 }
 .footer-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, .75fr) minmax(0, .75fr);
-  gap: 2rem;
-  padding-bottom: 1.6rem;
-  border-bottom: 1px solid var(--border);
+  gap: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
 .footer-brand-logo {
   display: block;
-  height: 1.05rem;
+  height: 1.2rem;
   width: auto;
-  margin-bottom: .85rem;
-  opacity: .92;
+  margin-bottom: 1rem;
 }
 .footer-brand-desc {
   margin: 0;
-  max-width: 42ch;
+  max-width: 44ch;
   font-size: .8125rem;
-  line-height: 1.75;
+  line-height: 1.8;
+  color: #9fadb3;
+}
+.footer-social {
+  display: flex;
+  gap: .5rem;
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+}
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 9px;
+  color: #aebcc2;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.footer-social a:hover {
+  color: #7fd0e8;
+  border-color: rgba(127, 208, 232, .5);
+  background: rgba(88, 182, 212, .08);
+  text-decoration: none;
 }
 .footer-col-title {
-  margin: 0 0 .7rem;
+  margin: 0 0 .85rem;
   font-family: var(--font-mono);
-  font-size: .7rem;
+  font-size: .68rem;
   font-weight: 700;
-  letter-spacing: .12em;
+  letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: #71848c;
 }
 .footer-col ul {
   display: flex;
   flex-direction: column;
-  gap: .35rem;
+  gap: .5rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.footer-col a { color: var(--text-muted); font-size: .8125rem; }
-.footer-col a:hover { color: var(--accent); text-decoration: none; }
+.footer-col a { color: #aebcc2; font-size: .8125rem; transition: color .15s ease; }
+.footer-col a:hover { color: #7fd0e8; text-decoration: none; }
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: .4rem .9rem;
-  padding-top: 1.1rem;
-  font-size: .78rem;
+  padding-top: 1.25rem;
+  font-size: .75rem;
+  color: #788a91;
 }
 .footer-copy {
   display: flex;
@@ -887,8 +929,10 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   gap: .18rem .3rem;
   margin: 0;
 }
-.footer-copy .footer-sep { color: var(--border-strong); }
+.footer-copy .footer-sep { color: #43545b; }
 .footer__powered { margin: 0; }
+.footer__powered a { color: #aebcc2; }
+.footer__powered a:hover { color: #7fd0e8; }
 /* 版权行里的 Wester logo：同样用 em 绑字号（.footer__inner 是 .875rem） */
 .footer-logo {
   height: .95em;
@@ -896,7 +940,7 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   vertical-align: -.12em;
 }
 @media (max-width: 860px) {
-  .footer-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 1.8rem; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
 }
 
@@ -1080,51 +1124,108 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   .post.post-detail { padding: 30px 20px !important; }
 }
 
-/* ===== Open source projects — compact list ===== */
+/* ===== Open source projects — featured cards ===== */
 .repo-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
 }
 
 .repo-item {
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: 1.2rem 1.3rem 1.05rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background:
+    radial-gradient(520px 220px at 110% -50%, var(--accent-soft) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 72%);
+  overflow: hidden;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
-.repo-item:last-child { border-bottom: none; }
+/* 角落点阵：和 hero 同一套“研究面板”底纹，只露出一角 */
+.repo-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(120deg, transparent 55%, #000 100%);
+  mask-image: linear-gradient(120deg, transparent 55%, #000 100%);
+  pointer-events: none;
+}
+.repo-item > * { position: relative; }
+.repo-item:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
 
 .repo-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
+  align-items: center;
+  gap: .65rem;
+  flex-wrap: wrap;
 }
+.repo-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-muted);
+  box-shadow: var(--shadow-sm);
+  transition: color .18s ease, border-color .18s ease;
+}
+.repo-item:hover .repo-icon { color: var(--accent); border-color: var(--border-strong); }
 .repo-name {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
+  min-width: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.35;
 }
-.repo-name a { color: var(--accent); }
-.repo-name a:hover { text-decoration: underline; }
+.repo-name a { color: var(--text); }
+.repo-name a:hover { color: var(--accent); text-decoration: none; }
+/* 整卡可点：名字链接铺满卡片，右下角只做视觉提示 */
+.repo-name a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 
 .repo-stats {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: .45rem;
+  margin-left: auto;
   flex-shrink: 0;
-  font-size: .8rem;
-  color: var(--text-muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.repo-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .1rem .55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
 .repo-stars { color: var(--text); }
-.repo-stats svg { vertical-align: -2px; }
-.repo-stats .repo-gh { font-size: .8rem; color: var(--accent); }
+.repo-stats svg { vertical-align: -1px; }
 
 .repo-desc {
-  margin: 3px 0 0;
+  margin: .1rem 0 .35rem;
   font-size: .875rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--text-muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1132,13 +1233,46 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   overflow: hidden;
 }
 
+.repo-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-top: auto;
+  padding-top: .75rem;
+  border-top: 1px dashed var(--border);
+}
+.repo-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: .71rem;
+  color: var(--text-muted);
+}
+.repo-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 600;
+}
+.repo-link svg { transition: transform .18s ease; }
+.repo-item:hover .repo-link svg { transform: translate(1px, -1px); }
+
 @media (max-width: 640px) {
-  .repo-head { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .repo-list { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
-  .repo-name { font-size: .9375rem; }
+  .repo-item { padding: 1rem 1.05rem .9rem; }
+  .repo-name { font-size: 1rem; }
+  .repo-stats { margin-left: 0; flex-basis: 100%; }
   .repo-desc { font-size: .8125rem; -webkit-line-clamp: 3; }
+  .repo-path { font-size: .66rem; }
   /* Fix post-detail huge padding on mobile */
   .post.post-detail { padding: 20px 10px !important; width: auto !important; max-width: none !important; }
   /* Fix footer stick to bottom */
