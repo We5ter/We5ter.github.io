@@ -818,16 +818,15 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
 .tag-post-count { font-size: .8125rem; color: var(--text-muted); white-space: nowrap; }
 
 /* ==========================================================================
-   Footer — 深墨色收尾，与 hero 终端卡片同一套色
+   Footer — 浅色底纹收尾，配色全部走主题变量（暗色主题自动转深）
    ========================================================================== */
 .page__footer {
   position: relative;
-  border-top: 1px solid #223037;
+  border-top: 1px solid var(--border);
   background:
-    radial-gradient(900px 320px at 8% -60%, rgba(47, 125, 149, .28) 0%, transparent 62%),
-    radial-gradient(700px 260px at 100% 0%, rgba(88, 182, 212, .10) 0%, transparent 60%),
-    #0d1417;
-  color: #9fadb3;
+    radial-gradient(900px 320px at 8% -60%, var(--accent-soft) 0%, transparent 62%),
+    linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 78%);
+  color: var(--text-muted);
   margin-top: 3rem;
   overflow: hidden;
 }
@@ -835,7 +834,7 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(120, 160, 172, .10) 1px, transparent 1px);
+  background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
   background-size: 20px 20px;
   -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 68%);
   mask-image: linear-gradient(180deg, #000 0%, transparent 68%);
@@ -847,14 +846,14 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   margin: 0 auto;
   padding: 3rem 1.5rem 1.5rem;
   font-size: .875rem;
-  color: #9fadb3;
+  color: var(--text-muted);
 }
 .footer-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, .75fr) minmax(0, .75fr);
   gap: 2.5rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  border-bottom: 1px solid var(--border);
 }
 .footer-brand-logo {
   display: block;
@@ -867,7 +866,7 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   max-width: 44ch;
   font-size: .8125rem;
   line-height: 1.8;
-  color: #9fadb3;
+  color: var(--text-muted);
 }
 .footer-social {
   display: flex;
@@ -882,15 +881,16 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   justify-content: center;
   width: 32px;
   height: 32px;
-  border: 1px solid rgba(255, 255, 255, .14);
+  border: 1px solid var(--border);
   border-radius: 9px;
-  color: #aebcc2;
+  background: var(--bg);
+  color: var(--text-muted);
   transition: color .15s ease, border-color .15s ease, background .15s ease;
 }
 .footer-social a:hover {
-  color: #7fd0e8;
-  border-color: rgba(127, 208, 232, .5);
-  background: rgba(88, 182, 212, .08);
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
   text-decoration: none;
 }
 .footer-col-title {
@@ -900,7 +900,7 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: #71848c;
+  color: var(--text-muted);
 }
 .footer-col ul {
   display: flex;
@@ -910,8 +910,8 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   margin: 0;
   padding: 0;
 }
-.footer-col a { color: #aebcc2; font-size: .8125rem; transition: color .15s ease; }
-.footer-col a:hover { color: #7fd0e8; text-decoration: none; }
+.footer-col a { color: var(--text-muted); font-size: .8125rem; transition: color .15s ease; }
+.footer-col a:hover { color: var(--accent); text-decoration: none; }
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -920,7 +920,7 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   gap: .4rem .9rem;
   padding-top: 1.25rem;
   font-size: .75rem;
-  color: #788a91;
+  color: var(--text-muted);
 }
 .footer-copy {
   display: flex;
@@ -929,10 +929,10 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   gap: .18rem .3rem;
   margin: 0;
 }
-.footer-copy .footer-sep { color: #43545b; }
+.footer-copy .footer-sep { color: var(--border-strong); }
 .footer__powered { margin: 0; }
-.footer__powered a { color: #aebcc2; }
-.footer__powered a:hover { color: #7fd0e8; }
+.footer__powered a { color: var(--text-muted); }
+.footer__powered a:hover { color: var(--accent); }
 /* 版权行里的 Wester logo：同样用 em 绑字号（.footer__inner 是 .875rem） */
 .footer-logo {
   height: .95em;
