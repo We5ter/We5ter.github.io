@@ -2727,8 +2727,18 @@ a.aitools-cat:hover { text-decoration: none; filter: brightness(.92); }
 .post-repo-icon { flex: none; }
 /* 导航项变多以后一行放不下，允许换行而不是横向溢出 */
 .visible-links { flex-wrap: wrap; }
-@media (max-width: 860px) {
+/* 汉堡菜单之上、1040px 以下：英文文案比中文长一截，默认间距下最后一组
+   按钮会被挤到第二行、贴着左边，看着像错位。收紧间距和字号保证单行。 */
+@media (min-width: 861px) and (max-width: 1040px) {
+  /* 收紧后标题和链接本来能挤进一行，但全宽屏是「标题一行、链接一行」，
+     这里强制维持同一结构，免得跨过 1040px 时布局突然跳一下 */
+  .visible-links { flex-basis: 100%; gap: .15rem; }
+  .masthead__menu-item > a { padding: .5rem .4rem; font-size: .875rem; }
   /* 同样得带 .masthead__menu-item > 前缀，否则权重不够，这几条窄屏收紧根本不生效 */
+  .masthead__menu-item > .nav-ai,
+  .masthead__menu-item > .nav-aisec { gap: .25rem; }
+}
+@media (max-width: 860px) {
   .masthead__menu-item > .nav-ai,
   .masthead__menu-item > .nav-aisec { gap: .3rem; }
 }
