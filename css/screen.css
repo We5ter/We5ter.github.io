@@ -100,7 +100,9 @@ th { background: var(--bg-soft); font-weight: 600; }
   pointer-events: none;
 }
 .masthead__inner-wrap {
-  max-width: var(--content-max);
+  /* 比正文宽 100px：英文导航文案更长，和标题并排要 1080px，
+     正文的 1100px 减去内边距只剩 1052px，会被挤到第二行。 */
+  max-width: calc(var(--content-max) + 100px);
   margin: 0 auto;
   padding: 0 1.5rem;
 }
@@ -2741,6 +2743,12 @@ a.aitools-cat:hover { text-decoration: none; filter: brightness(.92); }
 @media (max-width: 860px) {
   .masthead__menu-item > .nav-ai,
   .masthead__menu-item > .nav-aisec { gap: .3rem; }
+}
+/* 1041–1127px：宽度够两行、不够英文和标题并排。中文这时能挤进一行而英文不能，
+   切换语言页头高度会跳，所以这一段统一保持「标题一行、链接一行」。到 1128px
+   英文也放得下，两种语言一起恢复单行。 */
+@media (min-width: 1041px) and (max-width: 1127px) {
+  .visible-links { flex-basis: 100%; }
 }
 
 /* ---- CVE 档案（/cve/）----
