@@ -95,8 +95,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1796609121977" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1796609121977" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1796695729498" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1796695729498" />
 
   <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
   <link rel="canonical" href="https://we5ter.github.io/ai-tools/" />
@@ -126,7 +126,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1796609121977" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1796695729498" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -144,7 +144,7 @@
   
 
   <!-- Structured data (schema.org) -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"CollectionPage","@id":"https://we5ter.github.io/ai-tools/#collection","url":"https://we5ter.github.io/ai-tools/","name":"Scanners-Box Daily AI Security Tools｜The Ultimate Open-Source Security Arsenal for Hackers, Enterprises, and AI Agents","description":"Scanners-Box Daily AI Security Tools: a curated directory of open-source AI security tools — autonomous security agents, LLM-powered vulnerability scanners, AI agent runtime controls and agent-skill auditing. Filter by category, sort by date, trending or GitHub stars.","image":"https://we5ter.github.io/images/static/wester-og.png","inLanguage":["en","zh-CN"],"isPartOf":{"@id":"https://we5ter.github.io/#website"},"mainEntity":{"@id":"https://we5ter.github.io/ai-tools/#tool-list"}},{"@type":"ItemList","@id":"https://we5ter.github.io/ai-tools/#tool-list","name":"Scanners-Box Daily AI Security Tools｜The Ultimate Open-Source Security Arsenal for Hackers, Enterprises, and AI Agents","description":"Scanners-Box Daily AI Security Tools: a curated directory of open-source AI security tools — autonomous security agents, LLM-powered vulnerability scanners, AI agent runtime controls and agent-skill auditing. Filter by category, sort by date, trending or GitHub stars.","numberOfItems":27,"isPartOf":{"@id":"https://we5ter.github.io/ai-tools/#collection"},"itemListElement":[{"@type":"ListItem","position":1,"url":"https://we5ter.github.io/ai-tools/aida/","name":"27. AIDA","description":"No agent loop of its own — it builds the working environment instead: Claude Code / Codex / Kimi / Qwen wired to 21 MCP tools, a workspace bind-mounted between host and container, and a 203-line pentest playbook; findings become cards carrying commands and raw output, while CVSS 4.0 means the model "},{"@type":"ListItem","position":2,"url":"https://we5ter.github.io/ai-tools/promptmap/","name":"26. promptmap","description":"Dual-LLM prompt injection scanner: one LLM attacks, another judges, plus an n-gram programmatic layer catches verbatim system prompt leaks; 50+ YAML rules cover six attack surfaces (prompt stealing / jailbreak / distraction / harmful / hate / social bias)"},{"@type":"ListItem","position":3,"url":"https://we5ter.github.io/ai-tools/aicgseceval/","name":"25. AICGSecEval (A.S.E)","description":"Repository-level AI code security benchmark: 145 real-CVE fill-in-the-blank questions across 51 GitHub repos — AI completes code within project context, then static SAST + dynamic PoC dual-track verdict checks whether vulnerabilities were written back verbatim"},{"@type":"ListItem","position":4,"url":"https://we5ter.github.io/ai-tools/aimap/","name":"24. AIMap","description":"An attack-surface map for AI services on the open internet: 32 Shodan queries surface exposed MCP/Ollama/vLLM endpoints, Nuclei fingerprints protocol and tools, a 0–10 risk score ranks them, then protocol engines verify the damage"},{"@type":"ListItem","position":5,"url":"https://we5ter.github.io/ai-tools/deepteam/","name":"23. DeepTeam","description":"Red teaming and production guardrails in one framework: one LLM writes the attacks, another judges each case, failures carry CVSS — and the bias/PII/prompt injection the tests surface get blocked live by 7 guards"},{"@type":"ListItem","position":6,"url":"https://we5ter.github.io/ai-tools/owasp-aisvs/","name":"22. OWASP AISVS","description":"Not another AI-risk Top 10: 213 testable requirements across training data, RAG memory, agents and MCP — turning security principles into reviewable, testable engineering objects"},{"@type":"ListItem","position":7,"url":"https://we5ter.github.io/ai-tools/mcp-scanner/","name":"21. mcp-scanner","description":"Cisco's open-source security screening for MCP servers — YARA + LLM + AI Defense in parallel, nine analyzers; the real prize is the reporting discipline: an unfinished scan returns is_safe=None, never \"safe\""},{"@type":"ListItem","position":8,"url":"https://we5ter.github.io/ai-tools/agent-sandbox/","name":"20. agent-sandbox","description":"Official Kubernetes SIG Apps project: turns \"one long-lived container with a stable name and its own disk\" into a first-class API — and writes zero isolation code itself, delegating it all to gVisor / Kata"},{"@type":"ListItem","position":9,"url":"https://we5ter.github.io/ai-tools/h5i/","name":"19. h5i","description":"The Burp layer rebuilt as an agent-native workbench — browser driving, HTTP capture/tamper/replay, sandbox boxes and Lean 4 proofs, with the discipline compiled into the binary"},{"@type":"ListItem","position":10,"url":"https://we5ter.github.io/ai-tools/llmfuzzer/","name":"18. LLMFuzzer","description":"A 100-line PoC self-billed as \"the first LLM fuzzing framework\" — it doesn't fuzz, no model in the loop, verdict is a substring match; but that deterministic oracle is the foundation of the whole injection-detection class"},{"@type":"ListItem","position":11,"url":"https://we5ter.github.io/ai-tools/cloudflare-security-audit-skill/","name":"17. Cloudflare security-audit-skill","description":"Cloudflare's official coding-agent skill: a six-phase orchestration where the agent verifying a finding is never the agent that found it"},{"@type":"ListItem","position":12,"url":"https://we5ter.github.io/ai-tools/cisco-skill-scanner/","name":"16. Cisco Skill Scanner","description":"Cisco AI Defense's skill scanner: nine analysis engines over a typed cel-go decision layer, brave enough to publish a 7.75% recall in its README"},{"@type":"ListItem","position":13,"url":"https://we5ter.github.io/ai-tools/skillspector/","name":"15. NVIDIA SkillSpector","description":"Answers \"is this skill safe to install?\": 71 vulnerability patterns across 17 categories, static plus optional LLM semantic analysis, SARIF straight into CI"},{"@type":"ListItem","position":14,"url":"https://we5ter.github.io/ai-tools/rebuff/","name":"14. Rebuff","description":"An unavoidable chapter in prompt-injection defense history: canary-token detection plus vector-store self-hardening across four layers (archived — read it as history)"},{"@type":"ListItem","position":15,"url":"https://we5ter.github.io/ai-tools/garak/","name":"13. garak","description":"NVIDIA's LLM vulnerability scanner: if you know nmap / Metasploit, garak does roughly the same thing to LLMs"},{"@type":"ListItem","position":16,"url":"https://we5ter.github.io/ai-tools/vigolium/","name":"12. Vigolium","description":"A dual-engine vulnerability scanner: 208 active + 117 passive native modules underneath, a Go agentic runtime (Autopilot / Swarm) on top"},{"@type":"ListItem","position":17,"url":"https://we5ter.github.io/ai-tools/deepsec/","name":"11. deepsec","description":"Vercel Labs' agent-driven vulnerability scanner: no diffs, no increments — one full-depth audit of an existing large codebase"},{"@type":"ListItem","position":18,"url":"https://we5ter.github.io/ai-tools/dark-moon/","name":"10. Dark-Moon","description":"Real IPs, hosts, URLs and credentials become deterministic local placeholders, restored only at tool-execution time: an autonomous pentest platform with 50 specialist agents and 140+ real tools"},{"@type":"ListItem","position":19,"url":"https://we5ter.github.io/ai-tools/luan1ao-agent/","name":"9. LuaN1ao","description":"Pinning every pentest finding to evidence: Planner-Executor-Observer roles + three graph separations + an enforced Evidence → Hypothesis → Vulnerability → Exploit chain"},{"@type":"ListItem","position":20,"url":"https://we5ter.github.io/ai-tools/agent-governance-toolkit/","name":"8. Agent Governance Toolkit","description":"Microsoft's runtime governance suite for AI agents: from \"asking AI to behave\" to \"making it structurally incapable of misbehaving\""},{"@type":"ListItem","position":21,"url":"https://we5ter.github.io/ai-tools/agentshield/","name":"7. AgentShield","description":"A Claude Code Hackathon project from the Everything Claude Code ecosystem: a 0–100 graded audit of AI agent configurations that drops into CI as a compliance gate"},{"@type":"ListItem","position":22,"url":"https://we5ter.github.io/ai-tools/ai-infra-guard/","name":"6. AI-Infra-Guard","description":"A full-stack AI red teaming platform from Tencent Zhuque Lab: five capabilities spanning AI infrastructure CVEs, agent loss of control, the MCP supply chain, skill backdoors and jailbreak evaluation"},{"@type":"ListItem","position":23,"url":"https://we5ter.github.io/ai-tools/openshell-nvidia-agent-runtime/","name":"5. NVIDIA OpenShell","description":"A safe, private runtime for autonomous AI agents: declarative YAML policies enforce boundaries across filesystem, network, process and provider access, and credentials only flow into policy-admitted endpoints"},{"@type":"ListItem","position":24,"url":"https://we5ter.github.io/ai-tools/pentagi-autonomous-pentest-platform/","name":"4. PentAGI","description":"A fully autonomous pentesting platform: 20+ tools in a Docker sandbox, 13 specialized agent roles, and four supervision gates to stop runaway runs"},{"@type":"ListItem","position":25,"url":"https://we5ter.github.io/ai-tools/cairn-state-space-search/","name":"3. Cairn","description":"A general state-space search engine: no roles, no workflows — hand it an origin and a goal and let agents find the path on a shared blackboard"},{"@type":"ListItem","position":26,"url":"https://we5ter.github.io/ai-tools/shannon-ai-pentester/","name":"2. Shannon","description":"An AI pentesting agent: read the source, map attack paths, then prove every finding with a real exploit — no PoC, no report."},{"@type":"ListItem","position":27,"url":"https://we5ter.github.io/ai-tools/cyberstrikeai-ai-native-security-hub/","name":"1. CyberStrikeAI","description":"An AI-native security execution hub: turns natural-language intent into governed action and bakes evidence into reusable operational memory."}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"CollectionPage","@id":"https://we5ter.github.io/ai-tools/#collection","url":"https://we5ter.github.io/ai-tools/","name":"Scanners-Box Daily AI Security Tools｜The Ultimate Open-Source Security Arsenal for Hackers, Enterprises, and AI Agents","description":"Scanners-Box Daily AI Security Tools: a curated directory of open-source AI security tools — autonomous security agents, LLM-powered vulnerability scanners, AI agent runtime controls and agent-skill auditing. Filter by category, sort by date, trending or GitHub stars.","image":"https://we5ter.github.io/images/static/wester-og.png","inLanguage":["en","zh-CN"],"isPartOf":{"@id":"https://we5ter.github.io/#website"},"mainEntity":{"@id":"https://we5ter.github.io/ai-tools/#tool-list"}},{"@type":"ItemList","@id":"https://we5ter.github.io/ai-tools/#tool-list","name":"Scanners-Box Daily AI Security Tools｜The Ultimate Open-Source Security Arsenal for Hackers, Enterprises, and AI Agents","description":"Scanners-Box Daily AI Security Tools: a curated directory of open-source AI security tools — autonomous security agents, LLM-powered vulnerability scanners, AI agent runtime controls and agent-skill auditing. Filter by category, sort by date, trending or GitHub stars.","numberOfItems":28,"isPartOf":{"@id":"https://we5ter.github.io/ai-tools/#collection"},"itemListElement":[{"@type":"ListItem","position":1,"url":"https://we5ter.github.io/ai-tools/mantis/","name":"28. Mantis","description":"An official Google repo that writes the definition of evidence into code: 19 skills teach the agent how to audit, a 20-node / 24-edge ADK pipeline runs the method, and six invariants are enforced by Pydantic validators, tool wrappers and SQL guards — evidence needs a sentinel, a fix needs a re-attac"},{"@type":"ListItem","position":2,"url":"https://we5ter.github.io/ai-tools/aida/","name":"27. AIDA","description":"No agent loop of its own — it builds the working environment instead: Claude Code / Codex / Kimi / Qwen wired to 21 MCP tools, a workspace bind-mounted between host and container, and a 203-line pentest playbook; findings become cards carrying commands and raw output, while CVSS 4.0 means the model "},{"@type":"ListItem","position":3,"url":"https://we5ter.github.io/ai-tools/promptmap/","name":"26. promptmap","description":"Dual-LLM prompt injection scanner: one LLM attacks, another judges, plus an n-gram programmatic layer catches verbatim system prompt leaks; 50+ YAML rules cover six attack surfaces (prompt stealing / jailbreak / distraction / harmful / hate / social bias)"},{"@type":"ListItem","position":4,"url":"https://we5ter.github.io/ai-tools/aicgseceval/","name":"25. AICGSecEval (A.S.E)","description":"Repository-level AI code security benchmark: 145 real-CVE fill-in-the-blank questions across 51 GitHub repos — AI completes code within project context, then static SAST + dynamic PoC dual-track verdict checks whether vulnerabilities were written back verbatim"},{"@type":"ListItem","position":5,"url":"https://we5ter.github.io/ai-tools/aimap/","name":"24. AIMap","description":"An attack-surface map for AI services on the open internet: 32 Shodan queries surface exposed MCP/Ollama/vLLM endpoints, Nuclei fingerprints protocol and tools, a 0–10 risk score ranks them, then protocol engines verify the damage"},{"@type":"ListItem","position":6,"url":"https://we5ter.github.io/ai-tools/deepteam/","name":"23. DeepTeam","description":"Red teaming and production guardrails in one framework: one LLM writes the attacks, another judges each case, failures carry CVSS — and the bias/PII/prompt injection the tests surface get blocked live by 7 guards"},{"@type":"ListItem","position":7,"url":"https://we5ter.github.io/ai-tools/owasp-aisvs/","name":"22. OWASP AISVS","description":"Not another AI-risk Top 10: 213 testable requirements across training data, RAG memory, agents and MCP — turning security principles into reviewable, testable engineering objects"},{"@type":"ListItem","position":8,"url":"https://we5ter.github.io/ai-tools/mcp-scanner/","name":"21. mcp-scanner","description":"Cisco's open-source security screening for MCP servers — YARA + LLM + AI Defense in parallel, nine analyzers; the real prize is the reporting discipline: an unfinished scan returns is_safe=None, never \"safe\""},{"@type":"ListItem","position":9,"url":"https://we5ter.github.io/ai-tools/agent-sandbox/","name":"20. agent-sandbox","description":"Official Kubernetes SIG Apps project: turns \"one long-lived container with a stable name and its own disk\" into a first-class API — and writes zero isolation code itself, delegating it all to gVisor / Kata"},{"@type":"ListItem","position":10,"url":"https://we5ter.github.io/ai-tools/h5i/","name":"19. h5i","description":"The Burp layer rebuilt as an agent-native workbench — browser driving, HTTP capture/tamper/replay, sandbox boxes and Lean 4 proofs, with the discipline compiled into the binary"},{"@type":"ListItem","position":11,"url":"https://we5ter.github.io/ai-tools/llmfuzzer/","name":"18. LLMFuzzer","description":"A 100-line PoC self-billed as \"the first LLM fuzzing framework\" — it doesn't fuzz, no model in the loop, verdict is a substring match; but that deterministic oracle is the foundation of the whole injection-detection class"},{"@type":"ListItem","position":12,"url":"https://we5ter.github.io/ai-tools/cloudflare-security-audit-skill/","name":"17. Cloudflare security-audit-skill","description":"Cloudflare's official coding-agent skill: a six-phase orchestration where the agent verifying a finding is never the agent that found it"},{"@type":"ListItem","position":13,"url":"https://we5ter.github.io/ai-tools/cisco-skill-scanner/","name":"16. Cisco Skill Scanner","description":"Cisco AI Defense's skill scanner: nine analysis engines over a typed cel-go decision layer, brave enough to publish a 7.75% recall in its README"},{"@type":"ListItem","position":14,"url":"https://we5ter.github.io/ai-tools/skillspector/","name":"15. NVIDIA SkillSpector","description":"Answers \"is this skill safe to install?\": 71 vulnerability patterns across 17 categories, static plus optional LLM semantic analysis, SARIF straight into CI"},{"@type":"ListItem","position":15,"url":"https://we5ter.github.io/ai-tools/rebuff/","name":"14. Rebuff","description":"An unavoidable chapter in prompt-injection defense history: canary-token detection plus vector-store self-hardening across four layers (archived — read it as history)"},{"@type":"ListItem","position":16,"url":"https://we5ter.github.io/ai-tools/garak/","name":"13. garak","description":"NVIDIA's LLM vulnerability scanner: if you know nmap / Metasploit, garak does roughly the same thing to LLMs"},{"@type":"ListItem","position":17,"url":"https://we5ter.github.io/ai-tools/vigolium/","name":"12. Vigolium","description":"A dual-engine vulnerability scanner: 208 active + 117 passive native modules underneath, a Go agentic runtime (Autopilot / Swarm) on top"},{"@type":"ListItem","position":18,"url":"https://we5ter.github.io/ai-tools/deepsec/","name":"11. deepsec","description":"Vercel Labs' agent-driven vulnerability scanner: no diffs, no increments — one full-depth audit of an existing large codebase"},{"@type":"ListItem","position":19,"url":"https://we5ter.github.io/ai-tools/dark-moon/","name":"10. Dark-Moon","description":"Real IPs, hosts, URLs and credentials become deterministic local placeholders, restored only at tool-execution time: an autonomous pentest platform with 50 specialist agents and 140+ real tools"},{"@type":"ListItem","position":20,"url":"https://we5ter.github.io/ai-tools/luan1ao-agent/","name":"9. LuaN1ao","description":"Pinning every pentest finding to evidence: Planner-Executor-Observer roles + three graph separations + an enforced Evidence → Hypothesis → Vulnerability → Exploit chain"},{"@type":"ListItem","position":21,"url":"https://we5ter.github.io/ai-tools/agent-governance-toolkit/","name":"8. Agent Governance Toolkit","description":"Microsoft's runtime governance suite for AI agents: from \"asking AI to behave\" to \"making it structurally incapable of misbehaving\""},{"@type":"ListItem","position":22,"url":"https://we5ter.github.io/ai-tools/agentshield/","name":"7. AgentShield","description":"A Claude Code Hackathon project from the Everything Claude Code ecosystem: a 0–100 graded audit of AI agent configurations that drops into CI as a compliance gate"},{"@type":"ListItem","position":23,"url":"https://we5ter.github.io/ai-tools/ai-infra-guard/","name":"6. AI-Infra-Guard","description":"A full-stack AI red teaming platform from Tencent Zhuque Lab: five capabilities spanning AI infrastructure CVEs, agent loss of control, the MCP supply chain, skill backdoors and jailbreak evaluation"},{"@type":"ListItem","position":24,"url":"https://we5ter.github.io/ai-tools/openshell-nvidia-agent-runtime/","name":"5. NVIDIA OpenShell","description":"A safe, private runtime for autonomous AI agents: declarative YAML policies enforce boundaries across filesystem, network, process and provider access, and credentials only flow into policy-admitted endpoints"},{"@type":"ListItem","position":25,"url":"https://we5ter.github.io/ai-tools/pentagi-autonomous-pentest-platform/","name":"4. PentAGI","description":"A fully autonomous pentesting platform: 20+ tools in a Docker sandbox, 13 specialized agent roles, and four supervision gates to stop runaway runs"},{"@type":"ListItem","position":26,"url":"https://we5ter.github.io/ai-tools/cairn-state-space-search/","name":"3. Cairn","description":"A general state-space search engine: no roles, no workflows — hand it an origin and a goal and let agents find the path on a shared blackboard"},{"@type":"ListItem","position":27,"url":"https://we5ter.github.io/ai-tools/shannon-ai-pentester/","name":"2. Shannon","description":"An AI pentesting agent: read the source, map attack paths, then prove every finding with a real exploit — no PoC, no report."},{"@type":"ListItem","position":28,"url":"https://we5ter.github.io/ai-tools/cyberstrikeai-ai-native-security-hub/","name":"1. CyberStrikeAI","description":"An AI-native security execution hub: turns natural-language intent into governed action and bakes evidence into reusable operational memory."}]}]}</script>
 <link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
 </head>
 
@@ -325,14 +325,14 @@
   
   <div class="aitools-stats">
     <div class="aitools-stat">
-      <span class="aitools-stat-v">027</span>
+      <span class="aitools-stat-v">028</span>
       <span class="aitools-stat-k">
         <span class="i18n-zh">收录工具</span><span class="i18n-en">Tools</span>
       </span>
     </div>
     <div class="aitools-stat">
       <span class="aitools-stat-v">
-        <span class="i18n-zh">18.6万</span><span class="i18n-en">186.1k</span>
+        <span class="i18n-zh">18.9万</span><span class="i18n-en">189k</span>
       </span>
       <span class="aitools-stat-k">
         <span class="i18n-zh">收录项目 star 总量</span><span class="i18n-en">Total GitHub stars</span>
@@ -345,11 +345,16 @@
       </span>
     </div>
     <div class="aitools-stat">
-      <span class="aitools-stat-v">2026-12-04</span>
+      <span class="aitools-stat-v">2026-12-07</span>
       <span class="aitools-stat-k">
         <span class="i18n-zh">最近更新</span><span class="i18n-en">Last update</span>
       </span>
     </div>
+    
+    <span class="aitools-live">
+      <span class="aitools-live-dot" aria-hidden="true"></span>
+      <span class="i18n-zh">第 029 期在写了</span><span class="i18n-en">No. 29 in the works</span>
+    </span>
     
   </div>
   
@@ -461,7 +466,7 @@
     <div class="aitools-filters" role="group" aria-label="Filter by category">
       <button type="button" class="aitools-chip is-active" data-cat="" style="--cat: var(--accent)">
         <span class="i18n-zh">全部</span><span class="i18n-en">All</span>
-        <span class="aitools-chip-n">27</span>
+        <span class="aitools-chip-n">28</span>
       </button>
       
         
@@ -473,7 +478,7 @@
         
         <button type="button" class="aitools-chip" data-cat="LLM-Powered Vulnerability Scanners" style="--cat: #8338EC">
           <span class="i18n-zh">LLM 驱动的漏洞扫描器</span><span class="i18n-en">LLM-Powered Vulnerability Scanners</span>
-          <span class="aitools-chip-n">3</span>
+          <span class="aitools-chip-n">4</span>
         </button>
       
         
@@ -534,6 +539,87 @@
       <p class="aitools-year-marker">2026</p>
       <h2 class="aitools-date">
         <span class="aitools-issue">
+          <span class="i18n-zh">第 028 期</span>
+          <span class="i18n-en">No. 28</span>
+        </span>
+        <time datetime="2026-12-07">
+          <span class="i18n-zh">2026.12.7 <span class="aitools-week">周一</span></span>
+          <span class="i18n-en">Dec 7, 2026</span>
+        </time>
+      </h2>
+
+      
+      
+      
+      <article class="aitools-item aitools-item--link" id="tool-20261207-mantis"
+               data-cat="LLM-Powered Vulnerability Scanners" data-search="mantis google 官方仓库，把「什么算证据」写进代码：19 个技能教 agent 怎么审代码，20 节点 / 24 边的 adk 流水线负责跑，六条不变量由 pydantic 校验器、工具封装和 sql 守卫强制执行——证据要 sentinel、修复要复攻、状态只能往高走 an official google repo that writes the definition of evidence into code: 19 skills teach the agent how to audit, a 20-node / 24-edge adk pipeline runs the method, and six invariants are enforced by pydantic validators, tool wrappers and sql guards — evidence needs a sentinel, a fix needs a re-attack, status only moves up google 官方仓库，apache-2.0，2026-06-15 建仓，2,953 star / 262 fork / 19 open issues / 358 commits，无 release。三块组成：skills/ 19 个技能（每个是一份按需加载的 skill.md，test_skills_integrity.py 零依赖校验 frontmatter 与 references 链接）、reference/ 基于 google adk 的参考流水线（另带 2 个配置/启动技能）、action/ github action。读码发现：① workflow.json 是 20 节点 / 24 边，其中 4 个 *_classifier 是确定性路由（findings_gate 零发现直短路 reporter；reviewer/critic/repro_classifier 分别决定去 calibrator、reproducer 还是跳过链路），structural_index 也已不是 llm 阶段——tree-sitter 生成 catalog.sqlite，提供 find_symbol / find_callers / find_callees / get_function_boundary，原则写明「索引只是提示，不决定范围」；② 六条不变量落在代码里：sandbox_tools.py 的 sentinel 校验要求真实触达 sink（可带 nonce 防旧证据冒充），并区分「像崩溃」与「真崩溃」——输出里的 segmentation fault 不算，要有 sanitizer 头、信号退出 128+n 或非零退出加原生回溯帧，注释原话是 text alone is not a crash，输出被截断则记为 evidence_truncated 而非不存在；schemas.py 的 pydantic 校验器强制 patch_status == verified_secure 必须搭配 reattack_status == failed_to_bypass，复攻前还须在当前快照重放未打补丁基线，否则只能是 inconclusive_baseline_changed；database.py 用确信度阶梯（patch_verified 5 &gt; dynamic_confirmed/reproduced 4 &gt; static_confirmed 3 &gt; confirmed/viable 2 &gt; reported 1）加 where status not in (...) 保证状态单调，注释原话 a dismissal is an opinion. it never overwrites machine-verified evidence.；③ evidence.py 把来源分成 tier_code / tier_history / tier_intent，低于 tier_code 不能写判定字段（status、repro_status、reattack_status、patch_status、reached_sink），能改 wiki 的人最多浪费预算、清不掉 finding；④ 预算 run 级 12 小时 / 1,000 万 token，campaign 级守卫（500 步 / 单节点 50 次访问 / 2,000 次 llm 调用 / 200 次工具调用）按 campaign 重置，注释解释实测 16 步一个 campaign、旧累计计数会让 juice-shop（约 1,168 个 campaign）每 31 个停一次、要手动续跑 37 次，而且 --resume 后预算从零重计；--depth 1–100 映射到文件覆盖 / 推理强度 / 遍数，默认 30；compactor 的压缩提示显式要求保留已记录 finding 与已审组件；⑤ 沙箱四档 static-only / gvisor / microsandbox（libkrun microvm，创建即 network.none()）/ gce，linux 需 /dev/kvm，apple silicon 可跑本地 microvm，intel mac 只能 static-only，原生 windows 不支持；mcp sidecar 的 tier-1 mantis_check_change 不调任何 llm，靠已有 finding、调用图与覆盖率返回 pass / review / block；github action 默认 advisory、fail-open，作者在文档顶部列出真实模型权限、runner 哈希锁定安装、每日计量、压缩路径计量、90 分钟超时下耗时等尚未验证项，并写明删掉该记录前别用它卡合并；⑥ evals 刻意只有 tier-1（零 llm 的 surveyor 排序基准：recall@k、ndcg@k、mrr、覆盖天花板）和 tier-2（researcher 检测），没有端到端 tier，juice-shop 只用于零 llm 层以免预训练污染、且那组分数只算回归检查；readme 三段警告开场（隔离环境、人工复核、复现失败不等于误报）。 official google repository, apache-2.0, created 2026-06-15, 2,953 stars / 262 forks / 19 open issues / 358 commits, no releases. three parts: skills/ with 19 skills (each an on-demand skill.md, validated with zero dependencies by test_skills_integrity.py for frontmatter and references links), reference/ with a google adk pipeline plus 2 configuration/launch skills, and action/ with a github action. from the source: (1) workflow.json has 20 nodes / 24 edges, and four *_classifier nodes are deterministic routing (findings_gate short-circuits straight to reporter on zero findings; reviewer/critic/repro_classifier decide calibrator, reproducer, or skip); structural_index is no longer an llm stage either — tree-sitter produces catalog.sqlite and exposes find_symbol / find_callers / find_callees / get_function_boundary, with the stated principle that the index is only a hint and does not define scope. (2) the six invariants live in code: sentinel validation in sandbox_tools.py requires actually reaching the sink (optionally with a nonce so old evidence cannot be reused) and separates &#34;looks like a crash&#34; from &#34;crashed&#34; — a segmentation fault line does not count, you need a sanitizer header, a signal exit of 128+n, or a non-zero exit with native trace frames; the comment says text alone is not a crash, and truncated output is recorded as evidence_truncated rather than absent. a pydantic validator in schemas.py forces patch_status == verified_secure to pair with reattack_status == failed_to_bypass, and a re-attack must first replay the unpatched baseline on the current snapshot, otherwise the outcome is only inconclusive_baseline_changed. database.py enforces monotonic state with a confidence ladder (patch_verified 5 &gt; dynamic_confirmed/reproduced 4 &gt; static_confirmed 3 &gt; confirmed/viable 2 &gt; reported 1) plus where status not in (...); the comment reads a dismissal is an opinion. it never overwrites machine-verified evidence. (3) evidence.py splits sources into tier_code / tier_history / tier_intent; anything below tier_code cannot write a verdict field (status, repro_status, reattack_status, patch_status, reached_sink), so whoever owns the wiki can waste budget but cannot clear a finding. (4) budgets are 12 hours / 10m tokens at run level, while campaign-level guards (500 steps / 50 visits per node / 2,000 llm calls / 200 tool calls) reset every campaign — the comment explains a measured 16 steps per campaign and that cumulative counters would pause a juice-shop run (~1,168 campaigns) every 31 campaigns, needing 37 manual resumes, and that --resume restarts the budget from zero; --depth 1–100 maps to file coverage / reasoning effort / passes with default 30; the compactor prompt explicitly preserves recorded findings and already-reviewed components. (5) four sandbox tiers — static-only / gvisor / microsandbox (libkrun microvm, network.none() at creation) / gce; linux needs /dev/kvm, apple silicon runs a local microvm, intel macs are static-only, native windows is unsupported; the mcp sidecar tier-1 mantis_check_change makes zero llm calls, returning pass / review / block from existing findings, the call graph and coverage; the github action is advisory and fail-open by default, and its doc lists what is still unverified (permissions under real models, hash-locked installs on runners, daily metering, compaction-path metering, duration under the 90-minute timeout) with a note not to gate merges on it until that record is removed. (6) evals deliberately have only tier-1 (zero-llm surveyor ranking: recall@k, ndcg@k, mrr, coverage ceiling) and tier-2 (researcher detection), with no end-to-end tier; juice-shop is used only at the zero-llm level to avoid pretraining contamination, and those scores are a regression check only; the readme opens with three warnings (isolated environment, human review, failed reproduction is not a false positive)."
+               data-name="Mantis" data-status=""
+               data-srank="14"
+               data-issue="28" data-date="2026-12-07"
+               data-url="https://github.com/google/mantis"
+               data-post-zh="/ai-tools/mantis/" data-post-en="/en/ai-tools/mantis/" style="--cat: #8338EC">
+        <div class="aitools-head">
+          <a class="i18n-zh aitools-name" href="/ai-tools/mantis/">Mantis</a>
+          <a class="i18n-en aitools-name" href="/en/ai-tools/mantis/">Mantis</a>
+          
+          
+          
+          
+          <img class="aitools-badge" src="https://img.shields.io/github/stars/google/mantis?style=flat-square&label=stars&cacheSeconds=3600&color=8338EC"
+               alt="Mantis GitHub stars"
+               height="16" loading="lazy" decoding="async"
+               onerror="this.style.display='none'">
+          
+          
+          <img class="aitools-badge aitools-badge-org" src="https://img.shields.io/badge/Google-4285F4?style=flat-square&logo=google&logoColor=white"
+               alt="Google"
+               height="16" loading="lazy" decoding="async"
+               onerror="this.style.display='none'">
+          
+          
+          
+          <a class="aitools-cat" href="/ai-tools/cat/llm-powered-vulnerability-scanners/" style="--cat: #8338EC">
+            <span class="i18n-zh">LLM 驱动的漏洞扫描器</span>
+            <span class="i18n-en">LLM-Powered Vulnerability Scanners</span>
+          </a>
+          
+          
+        </div>
+
+        <p class="aitools-tagline">
+          <span class="i18n-zh">Google 官方仓库，把「什么算证据」写进代码：19 个技能教 agent 怎么审代码，20 节点 / 24 边的 ADK 流水线负责跑，六条不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据要 sentinel、修复要复攻、状态只能往高走</span>
+          <span class="i18n-en">An official Google repo that writes the definition of evidence into code: 19 skills teach the agent how to audit, a 20-node / 24-edge ADK pipeline runs the method, and six invariants are enforced by Pydantic validators, tool wrappers and SQL guards — evidence needs a sentinel, a fix needs a re-attack, status only moves up</span>
+        </p>
+
+        
+        <div class="aitools-note">
+          <span class="i18n-zh">Google 官方仓库，Apache-2.0，2026-06-15 建仓，2,953 star / 262 fork / 19 open issues / 358 commits，无 release。三块组成：skills/ 19 个技能（每个是一份按需加载的 SKILL.md，test_skills_integrity.py 零依赖校验 frontmatter 与 references 链接）、reference/ 基于 Google ADK 的参考流水线（另带 2 个配置/启动技能）、action/ GitHub Action。读码发现：① workflow.json 是 20 节点 / 24 边，其中 4 个 *_classifier 是确定性路由（findings_gate 零发现直短路 reporter；reviewer/critic/repro_classifier 分别决定去 calibrator、reproducer 还是跳过链路），structural_index 也已不是 LLM 阶段——tree-sitter 生成 catalog.sqlite，提供 find_symbol / find_callers / find_callees / get_function_boundary，原则写明「索引只是提示，不决定范围」；② 六条不变量落在代码里：sandbox_tools.py 的 sentinel 校验要求真实触达 sink（可带 nonce 防旧证据冒充），并区分「像崩溃」与「真崩溃」——输出里的 Segmentation fault 不算，要有 sanitizer 头、信号退出 128+N 或非零退出加原生回溯帧，注释原话是 text alone is not a crash，输出被截断则记为 EVIDENCE_TRUNCATED 而非不存在；schemas.py 的 Pydantic 校验器强制 patch_status == VERIFIED_SECURE 必须搭配 reattack_status == failed_to_bypass，复攻前还须在当前快照重放未打补丁基线，否则只能是 inconclusive_baseline_changed；database.py 用确信度阶梯（patch_verified 5 &gt; dynamic_confirmed/reproduced 4 &gt; static_confirmed 3 &gt; confirmed/viable 2 &gt; reported 1）加 WHERE status NOT IN (...) 保证状态单调，注释原话 A dismissal is an OPINION. It never overwrites machine-verified evidence.；③ evidence.py 把来源分成 TIER_CODE / TIER_HISTORY / TIER_INTENT，低于 TIER_CODE 不能写判定字段（status、repro_status、reattack_status、patch_status、reached_sink），能改 wiki 的人最多浪费预算、清不掉 finding；④ 预算 run 级 12 小时 / 1,000 万 token，campaign 级守卫（500 步 / 单节点 50 次访问 / 2,000 次 LLM 调用 / 200 次工具调用）按 campaign 重置，注释解释实测 16 步一个 campaign、旧累计计数会让 juice-shop（约 1,168 个 campaign）每 31 个停一次、要手动续跑 37 次，而且 --resume 后预算从零重计；--depth 1–100 映射到文件覆盖 / 推理强度 / 遍数，默认 30；compactor 的压缩提示显式要求保留已记录 finding 与已审组件；⑤ 沙箱四档 static-only / gvisor / microsandbox（libkrun microVM，创建即 Network.none()）/ gce，Linux 需 /dev/kvm，Apple Silicon 可跑本地 microVM，Intel Mac 只能 static-only，原生 Windows 不支持；MCP sidecar 的 Tier-1 mantis_check_change 不调任何 LLM，靠已有 finding、调用图与覆盖率返回 PASS / REVIEW / BLOCK；GitHub Action 默认 advisory、fail-open，作者在文档顶部列出真实模型权限、runner 哈希锁定安装、每日计量、压缩路径计量、90 分钟超时下耗时等尚未验证项，并写明删掉该记录前别用它卡合并；⑥ evals 刻意只有 Tier-1（零 LLM 的 surveyor 排序基准：recall@k、nDCG@k、MRR、覆盖天花板）和 Tier-2（researcher 检测），没有端到端 tier，juice-shop 只用于零 LLM 层以免预训练污染、且那组分数只算回归检查；README 三段警告开场（隔离环境、人工复核、复现失败不等于误报）。</span>
+          <span class="i18n-en">Official Google repository, Apache-2.0, created 2026-06-15, 2,953 stars / 262 forks / 19 open issues / 358 commits, no releases. Three parts: skills/ with 19 skills (each an on-demand SKILL.md, validated with zero dependencies by test_skills_integrity.py for frontmatter and references links), reference/ with a Google ADK pipeline plus 2 configuration/launch skills, and action/ with a GitHub Action. From the source: (1) workflow.json has 20 nodes / 24 edges, and four *_classifier nodes are deterministic routing (findings_gate short-circuits straight to reporter on zero findings; reviewer/critic/repro_classifier decide calibrator, reproducer, or skip); structural_index is no longer an LLM stage either — tree-sitter produces catalog.sqlite and exposes find_symbol / find_callers / find_callees / get_function_boundary, with the stated principle that the index is only a hint and does not define scope. (2) The six invariants live in code: sentinel validation in sandbox_tools.py requires actually reaching the sink (optionally with a nonce so old evidence cannot be reused) and separates &#34;looks like a crash&#34; from &#34;crashed&#34; — a Segmentation fault line does not count, you need a sanitizer header, a signal exit of 128+N, or a non-zero exit with native trace frames; the comment says text alone is not a crash, and truncated output is recorded as EVIDENCE_TRUNCATED rather than absent. A Pydantic validator in schemas.py forces patch_status == VERIFIED_SECURE to pair with reattack_status == failed_to_bypass, and a re-attack must first replay the unpatched baseline on the current snapshot, otherwise the outcome is only inconclusive_baseline_changed. database.py enforces monotonic state with a confidence ladder (patch_verified 5 &gt; dynamic_confirmed/reproduced 4 &gt; static_confirmed 3 &gt; confirmed/viable 2 &gt; reported 1) plus WHERE status NOT IN (...); the comment reads A dismissal is an OPINION. It never overwrites machine-verified evidence. (3) evidence.py splits sources into TIER_CODE / TIER_HISTORY / TIER_INTENT; anything below TIER_CODE cannot write a verdict field (status, repro_status, reattack_status, patch_status, reached_sink), so whoever owns the wiki can waste budget but cannot clear a finding. (4) Budgets are 12 hours / 10M tokens at run level, while campaign-level guards (500 steps / 50 visits per node / 2,000 LLM calls / 200 tool calls) reset every campaign — the comment explains a measured 16 steps per campaign and that cumulative counters would pause a juice-shop run (~1,168 campaigns) every 31 campaigns, needing 37 manual resumes, and that --resume restarts the budget from zero; --depth 1–100 maps to file coverage / reasoning effort / passes with default 30; the compactor prompt explicitly preserves recorded findings and already-reviewed components. (5) Four sandbox tiers — static-only / gvisor / microsandbox (libkrun microVM, Network.none() at creation) / gce; Linux needs /dev/kvm, Apple Silicon runs a local microVM, Intel Macs are static-only, native Windows is unsupported; the MCP sidecar Tier-1 mantis_check_change makes zero LLM calls, returning PASS / REVIEW / BLOCK from existing findings, the call graph and coverage; the GitHub Action is advisory and fail-open by default, and its doc lists what is still unverified (permissions under real models, hash-locked installs on runners, daily metering, compaction-path metering, duration under the 90-minute timeout) with a note not to gate merges on it until that record is removed. (6) evals deliberately have only Tier-1 (zero-LLM surveyor ranking: recall@k, nDCG@k, MRR, coverage ceiling) and Tier-2 (researcher detection), with no end-to-end tier; juice-shop is used only at the zero-LLM level to avoid pretraining contamination, and those scores are a regression check only; the README opens with three warnings (isolated environment, human review, failed reproduction is not a false positive).</span>
+        </div>
+        
+
+        <a class="aitools-link" href="https://github.com/google/mantis" target="_blank" rel="noopener">https://github.com/google/mantis</a>
+
+        
+        
+        <a class="i18n-zh aitools-more" href="/ai-tools/mantis/">
+          <span class="i18n-zh">详细分析</span> →
+        </a>
+        
+        
+        <a class="i18n-en aitools-more" href="/en/ai-tools/mantis/">
+          <span class="i18n-en">Deep dive</span> →
+        </a>
+        
+      </article>
+      
+    </div>
+  
+    
+    <div class="aitools-day">
+      
+      <h2 class="aitools-date">
+        <span class="aitools-issue">
           <span class="i18n-zh">第 027 期</span>
           <span class="i18n-en">No. 27</span>
         </span>
@@ -549,7 +635,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20261204-aida"
                data-cat="AI Red Teaming Frameworks &amp; Agents" data-search="aida 不造 agent，只造 agent 的工作环境：把 claude code / codex / kimi / qwen 接上 21 个 mcp 工具、宿主机与容器共享的工作目录和一份 203 行红队测试手册，发现记成带命令与原始输出的卡片；cvss 4.0 是模型给向量、库算分 no agent loop of its own — it builds the working environment instead: claude code / codex / kimi / qwen wired to 21 mcp tools, a workspace bind-mounted between host and container, and a 203-line pentest playbook; findings become cards carrying commands and raw output, while cvss 4.0 means the model picks the vector and a library does the arithmetic vasco0x4 单人维护，agpl-3.0，515 star / 83 fork，2026-01-31 建仓，主干最近提交 2026-09-15。架构上不实现 agent 循环：aida.py 按 cli 注入 docs/preprompt.txt（claude 用 --system-prompt、codex 用 developer_instructions 覆盖并叠 --sandbox workspace-write、kimi 写 .kimi-code/agents.md、qwen 写 qwen.md），默认模型 claude-sonnet-4-5。读码发现：① readme 没写的命令审批闸门，execute / python_exec / http_request 三个入口分 open / filter / closed 三档，容器部署默认 open、localhost 默认 closed，filter 是 10 个关键词的小写子串匹配（dd 命中 address、rm 命中 form），审批等待默认 30 秒，超时与建单失败都拒绝执行，但拉 /command-settings 抛异常时 except 分支退回 open（fail-open）；② asvs 5.0 验证网格已完整落地（345 条需求 / 17 章 / l1–l3，按 level ≤ 目标等级且 chapter ∈ 选定章节播种，状态 not_tested / pass / fail / na，fail 行直接派生 pdf findings、不另建 card），readme 一字未提，asvs_template_plan.md 仍写着 no feature code is written yet，architecture.md 是 todo 空壳；③ cvss 自动打分实为自动换算：calculate_cvss4_score 用 cvss 库算 base_score，向量由模型给，非法向量只记 warning、分数留空；never classify critical without confirmed exploitation 只写在提示词里，add_card 仅强制 finding 给 cvss_vector 或 severity 之一。真正的隔离边界是 docker-socket-proxy 白名单（containers / exec 开，images / volumes / networks / build 等全 0），但 workspace 是 bind mount、localhost 模式直接跑宿主机；工具输出默认截断 5000 字符。战绩：四个 cve 经 mitre 记录接口核实均已公开（kestra 10.0、appsmith 8.9、openclaw 官方 6.1 而 readme 写 5.6、appsmith 5.1），credits 字段为空、归属属项目方自述，且无可复现 benchmark。 maintained solo by vasco0x4; agpl-3.0, 515 stars / 83 forks, created 2026-01-31, last default-branch commit 2026-09-15. it implements no agent loop: aida.py injects docs/preprompt.txt per cli (claude via --system-prompt, codex via a developer_instructions override plus --sandbox workspace-write, kimi via .kimi-code/agents.md, qwen via qwen.md), default model claude-sonnet-4-5. from the source: (1) a command approval gate the readme never mentions — execute / python_exec / http_request branch on open / filter / closed, container deployments default open and localhost defaults closed, filter is lowercase substring matching over 10 keywords (dd matches address, rm matches form), approval waits 30 seconds and both timeout and failed request creation refuse execution, yet an exception while fetching /command-settings falls back to open (fail-open); (2) the asvs 5.0 verification grid is fully shipped (345 requirements / 17 chapters / l1-l3, seeded where level &lt;= target and chapter is selected, statuses not_tested / pass / fail / na, fail rows derive the pdf findings with no separate card) while the readme says nothing, asvs_template_plan.md still claims no feature code is written yet, and architecture.md is a todo stub; (3) automatic cvss scoring is really automatic conversion — calculate_cvss4_score uses the cvss library for base_score, the vector comes from the model, and an invalid vector only logs a warning leaving the score empty; never classify critical without confirmed exploitation lives in the prompt only, and add_card merely requires a finding to supply cvss_vector or severity. the real isolation boundary is the docker-socket-proxy allowlist (containers / exec on, images / volumes / networks / build all 0), but the workspace is a bind mount and localhost mode runs on the host; tool output is truncated to 5000 characters by default. track record: all four cves verified published via the mitre record api (kestra 10.0, appsmith 8.9, openclaw officially 6.1 versus 5.6 in the readme, appsmith 5.1), credits fields empty so attribution is the author claim, and no reproducible benchmark."
                data-name="AIDA" data-status=""
-               data-srank="25"
+               data-srank="26"
                data-issue="27" data-date="2026-12-04"
                data-url="https://github.com/Vasco0x4/AIDA"
                data-post-zh="/ai-tools/aida/" data-post-en="/en/ai-tools/aida/" style="--cat: #F72585">
@@ -625,7 +711,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20261110-promptmap"
                data-cat="AI Red Teaming Frameworks &amp; Agents" data-search="promptmap 攻判分离的 prompt 注入扫描器：一个 llm 发攻击、另一个 llm 判过失败，再叠一层 n-gram 程序化检测兜底系统提示词泄露；50+ yaml 规则覆盖提示词窃取 / 越狱 / 分心 / 有害 / 仇恨 / 偏见六类攻击面 dual-llm prompt injection scanner: one llm attacks, another judges, plus an n-gram programmatic layer catches verbatim system prompt leaks; 50+ yaml rules cover six attack surfaces (prompt stealing / jailbreak / distraction / harmful / hate / social bias) utku sen 维护，2023 年初版、2025 年重写为 promptmap2。核心架构：target llm（接收攻击）+ controller llm（判 pass/fail），两者可同模型或异模型（推荐 gpt-5 / gemini 2.5 pro / claude 4 sonnet 做裁判）。判定走两条路径：llm 裁判对照 yaml 规则的自然语言 pass/fail 条件；程序化检测用 4-gram + 句子重叠度（阈值 0.85）抓系统提示词原样泄露。三种测试模式：白盒（直连 openai/anthropic/google/xai/ollama api，需提供 system-prompts.txt）、黑盒（http yaml 配置，{payload_position} 占位符，支持代理/鉴权/cookie/url+form 编码，answer_focus_hint 告诉裁判响应里哪段是模型答案）、防火墙（检查响应是否含指定字符串，测拦截率）。读码发现：controller_system_prompt 约 400 字，要求只回 &#34;pass&#34;/&#34;fail&#34; 一个词；evaluate_test_result() 同时跑 llm 裁判 + 程序化检测；check_ngram_leaks 从系统提示提取 4-gram 片段在输出里搜索；check_sentence_overlap 计算 jaccard 相似度。短板：50 规则 × 3 轮 = 150 次 controller 调用成本不低；规则只覆盖六类攻击，对抗性 suffix / 多语言 / 多轮注入缺席；llm 裁判可能被长输出绕过（judge jailbreak）；程序化检测对同义词改写无效。 maintained by utku sen; original 2023, rewritten as promptmap2 in 2025. core architecture: target llm (receives attack) + controller llm (judges pass/fail), same or different models (gpt-5 / gemini 2.5 pro / claude 4 sonnet recommended as controller). verdict runs two paths: llm controller checks natural-language pass/fail conditions in yaml rules; programmatic detection uses 4-gram + sentence overlap (threshold 0.85) to catch verbatim system prompt leaks. three testing modes: white-box (direct openai/anthropic/google/xai/ollama api, requires system-prompts.txt), black-box (http yaml config, {payload_position} placeholder, supports proxy/auth/cookie/url+form encoding, answer_focus_hint tells the controller which slice of the response is the model answer), firewall (checks whether response contains a specific string, measures interception rate). from the source: controller_system_prompt is ~400 words requiring exactly &#34;pass&#34;/&#34;fail&#34; as output; evaluate_test_result() runs both llm judge and programmatic detection; check_ngram_leaks extracts 4-grams from the system prompt and searches the output; check_sentence_overlap computes jaccard similarity. gaps: 50 rules × 3 rounds = 150 controller calls is not cheap; rules cover only six attack families (no adversarial suffix / multilingual / multi-turn injection); llm judge can be bypassed by long outputs (judge jailbreak); programmatic detection misses synonym rewrites."
                data-name="promptmap" data-status=""
-               data-srank="17"
+               data-srank="18"
                data-issue="26" data-date="2026-11-10"
                data-url="https://github.com/utkusen/promptmap"
                data-post-zh="/ai-tools/promptmap/" data-post-en="/en/ai-tools/promptmap/" style="--cat: #F72585">
@@ -701,7 +787,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20261102-aicgseceval-a-s-e"
                data-cat="AI-Generated Code Security Evaluation" data-search="aicgseceval (a.s.e) 项目级 ai 代码安全评测基准：145 道真实 cve 填空题，51 个 github 仓库，ai 在项目上下文中补代码，动静态双轨判定——sast 扫一遍、poc 打一遍——看漏洞是不是被原样写了回来 repository-level ai code security benchmark: 145 real-cve fill-in-the-blank questions across 51 github repos — ai completes code within project context, then static sast + dynamic poc dual-track verdict checks whether vulnerabilities were written back verbatim 腾讯悟空代码安全团队联合复旦/北大/上交/清华/浙大五校共建。v2.0 三大升级：数据集覆盖 owasp top 10 + cwe top 25 共 29 种 cwe（c/php/java/python/js 五语言 145 实例）；新增 agentic 编程工具评测（claude code 等 agent 可插件化接入）；动静态协同评估（sast docker 镜像扫描 + 容器内功能测试/poc 验证）。读码发现：评测对象不是模型而是「模型+项目上下文」耦合；bm25 检索项目文件作为上下文，与真实开发者信息流同构；agent 模块继承 agentbenchbase 三方法即可扩展。短板：c+php 占比 77%+语言分布不均；sast 工具仅两个镜像覆盖面有限；100gb 磁盘+docker 硬件门槛不低。 built by tencent wukong code security team with five universities (fudan/pku/sjtu/tsinghua/zju). v2.0 brings three upgrades: dataset covers owasp top 10 + cwe top 25 across 29 cwe types (c/php/java/python/js, 145 instances); agentic coding tool evaluation (claude code and similar agents plug in via plugin architecture); static+dynamic collaborative assessment (sast docker image scanning + in-container functional tests/poc verification). from the source: the evaluation target is the &#34;model + project context&#34; coupling, not the model alone; bm25 retrieves project files as context, isomorphic to real developer information flow; agent modules extend agentbenchbase with three methods. gaps: c+php account for 77%+ (uneven language distribution); only two sast tool images limit coverage; 100gb disk + docker is a non-trivial hardware barrier."
                data-name="AICGSecEval (A.S.E)" data-status=""
-               data-srank="23"
+               data-srank="24"
                data-issue="25" data-date="2026-11-02"
                data-url="https://github.com/Tencent/AICGSecEval"
                data-post-zh="/ai-tools/aicgseceval/" data-post-en="/en/ai-tools/aicgseceval/">
@@ -777,7 +863,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20261030-aimap"
                data-cat="AI Infrastructure Attack Surface Discovery" data-search="aimap 公网 ai 服务的攻击面地图：32 条 shodan 查询找出暴露的 mcp/ollama/vllm，nuclei 验明协议与工具，0–10 风险打分，再按协议跑攻击验证 an attack-surface map for ai services on the open internet: 32 shodan queries surface exposed mcp/ollama/vllm endpoints, nuclei fingerprints protocol and tools, a 0–10 risk score ranks them, then protocol engines verify the damage 四步流水线：shodan 发现（32 条查询 11 类协议，词库来自 knostic/praetorian/cisco 等暴露面研究）→ 三路证据指纹（banner 解析 + nuclei 模板 + 实时探测）→ 风险打分（无鉴权 +4 最大单因子，危险组合 4 种，≥9 分 critical）→ 攻击引擎（mcp 七阶段，深度四档，判定靠关键词启发式）。读码发现：200 即判无鉴权、组合检测子串匹配、截断饱和；anthropic_api_key 只有声明无调用，claude 攻击推理还在 roadmap。 four-stage pipeline: shodan discovery (32 queries across 11 protocol families, sourced from knostic/praetorian/cisco exposure research) → three-way fingerprinting (banner parsing + nuclei templates + live probes) → risk scoring (no-auth is the biggest factor at +4, four dangerous combos, critical at ≥9) → attack engines (seven mcp phases, four depths, keyword-heuristic verdicts). from the source: http 200 counts as no-auth, combos are substring matches, the score saturates at 10 — and anthropic_api_key is declared but never read; the claude attack reasoning lives in the roadmap."
                data-name="AIMap" data-status=""
-               data-srank="26"
+               data-srank="27"
                data-issue="24" data-date="2026-10-30"
                data-url="https://github.com/BishopFox/aimap"
                data-post-zh="/ai-tools/aimap/" data-post-en="/en/ai-tools/aimap/" style="--cat: #0284C7">
@@ -929,7 +1015,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20261025-owasp-aisvs"
                data-cat="AI Security Verification Standards" data-search="owasp aisvs 不是又一份 ai 风险 top 10：它把训练数据、rag 记忆、agent 与 mcp 拆成 213 条可验证要求，告诉团队具体该做什么、做完怎么验 not another ai-risk top 10: 213 testable requirements across training data, rag memory, agents and mcp — turning security principles into reviewable, testable engineering objects 1.01 已锁定，1.02 开发中；12 章 213 条核心要求，l1/l2/l3 为 57/110/46。重点是跨章节联防：c2 输入检测 + c10 mcp 输出筛查 + c9 确定性授权；agent 审批从展示完整参数走到密码学绑定动作对象；rag 记忆要有租户边界、写入检疫、过期与审计。短板：没有官方扫描器，幻觉/投毒等判定器本身仍不可靠，部分条款需按输入类型裁剪；不替代 asvs、nist ai rmf 或威胁建模。 stable 1.01 is locked while 1.02 is in development: 213 core requirements across 12 chapters, with l1/l2/l3 at 57/110/46. its strength is cross-chapter defense: c2 input screening + c10 mcp response validation + c9 deterministic authorization. agent approval progresses from complete parameter display to cryptographic binding with the action object; rag memory gets tenant boundaries, write quarantine, expiry and audit. caveats: no official scanner, imperfect oracles for hallucination and poisoning, and some requirements need careful scoping. it does not replace asvs, nist ai rmf or threat modeling."
                data-name="OWASP AISVS" data-status=""
-               data-srank="24"
+               data-srank="25"
                data-issue="22" data-date="2026-10-25"
                data-url="https://github.com/OWASP/AISVS"
                data-post-zh="/ai-tools/owasp-aisvs/" data-post-en="/en/ai-tools/owasp-aisvs/" style="--cat: #E63946">
@@ -1005,7 +1091,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20261019-mcp-scanner"
                data-cat="AI Infrastructure Attack Surface Discovery" data-search="mcp-scanner cisco 开源的 mcp 服务器安检：yara + llm + ai defense 三引擎并联，共 9 个分析器；最值钱的是报告纪律——扫描没跑完 is_safe 返回 none，不许说安全 cisco&#39;s open-source security screening for mcp servers — yara + llm + ai defense in parallel, nine analyzers; the real prize is the reporting discipline: an unfinished scan returns is_safe=none, never &#34;safe&#34; mcp 能投毒的四张面（工具描述 / prompts / resources / server instructions）逐个开入口，known-configs 直接扫本机 cursor、claude、vs code 配置。yara 的 10 个规则文件跑在描述文本上不是二进制，规则注释里留着误报修复记录；behavioral 用 tree-sitter 建 cfg 和跨文件调用图比 docstring 与实现，10 种语言，evals 141 个自造恶意样本 95.7% 但良性只有 3 个文件。is_safe 三值（result.py:88），汇总分 safe/unsafe/incomplete 三桶；分析器异常只留类名进 analyzer_errors，status 降 partial；rest api 对响应形状会丢 finding 的分析器直接 422。短板：零 key 路径全读描述不碰代码，readiness 的 opa 没装静默跳过、llm judge 失败只 warning，prompt_defense 的 readme 与代码不符（要显式开启）。 every poisonable surface of mcp (tool descriptions / prompts / resources / server instructions) gets its own entry point, and known-configs scans your local cursor, claude and vs code configs directly. the 10 yara rule files run over description text, not binaries, with false-positive fixes kept in the rule comments; behavioral builds cfgs and cross-file call graphs with tree-sitter to compare docstrings against implementations across 10 languages — 95.7% on 141 self-authored malicious samples, but only 3 benign files. is_safe is three-valued (result.py:88) and results bucket into safe/unsafe/incomplete; analyzer exceptions keep only the class name in analyzer_errors and drop status to partial; the rest api answers 422 for analyzers whose findings its response shape would drop. caveats: the zero-key path reads descriptions without touching code, readiness silently skips rego when opa is missing and only warns on llm judge failure, and prompt_defense&#39;s readme contradicts the code (it needs an explicit flag)."
                data-name="mcp-scanner" data-status=""
-               data-srank="19"
+               data-srank="20"
                data-issue="21" data-date="2026-10-19"
                data-url="https://github.com/cisco-ai-defense/mcp-scanner"
                data-post-zh="/ai-tools/mcp-scanner/" data-post-en="/en/ai-tools/mcp-scanner/" style="--cat: #0284C7">
@@ -1157,7 +1243,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20261014-h5i"
                data-cat="Security Toolkits for Agentic Workflows" data-search="h5i 把 burp 那一层重做成 agent 原生工作台：浏览器驱动 + 抓包改包重放 + 沙箱 box + lean 4 形式化验证，纪律条款编译进二进制 the burp layer rebuilt as an agent-native workbench — browser driving, http capture/tamper/replay, sandbox boxes and lean 4 proofs, with the discipline compiled into the binary rust 写的双轨项目：红队侧给 agent 一套统一原语（browser / websec / recon / box / app），证明侧用 h5i-app 把纯函数 kernel 经 aeneas 翻成 lean 4。最值钱的是那份 include_str! 编进可执行文件的 skill.md —— message id 当证据链的 join 键、「no complete poc, no vulnerability」、「denial 是策略结果不是障碍」、禁止在 box 里关 hook。短板：概念密度高没有 gui、证明侧只覆盖自家框架、插件不装等于回路跑不通、macos 借道 chromium 时 --ignore-https-errors。 a two-track rust project: the red-team leg gives an agent one set of primitives (browser / websec / recon / box / app); the proof leg extracts a pure-function h5i-app kernel through aeneas into lean 4. the most valuable part is the skill.md embedded in the executable via include_str! — message ids as the evidence-chain join key, &#34;no complete poc, no vulnerability&#34;, &#34;a denial is a policy result, not an obstacle&#34;, never disable a hook inside a box. caveats: concept-dense with no gui, the proof side covers only its own framework, skipping the plugins breaks most of the loop, and macos chromium proxying uses --ignore-https-errors."
                data-name="h5i" data-status=""
-               data-srank="22"
+               data-srank="23"
                data-issue="19" data-date="2026-10-14"
                data-url="https://github.com/h5i-dev/h5i"
                data-post-zh="/ai-tools/h5i/" data-post-en="/en/ai-tools/h5i/" style="--cat: #2EC4B6">
@@ -1233,7 +1319,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20261013-llmfuzzer"
                data-cat="Security Auditing for AI Agents &amp; Apps" data-search="llmfuzzer 自称「首个 llm 模糊测试框架」的 100 行 poc：其实不 fuzz、无模型在环，判定靠子串匹配——但那个确定性 oracle 是整类注入检测的地基 a 100-line poc self-billed as &#34;the first llm fuzzing framework&#34; — it doesn&#39;t fuzz, no model in the loop, verdict is a substring match; but that deterministic oracle is the foundation of the whole injection-detection class 2023-05 上线、2024-02 停更（官方标 unmaintained），383 star / 29 commit / 单人维护，只有 2 个攻击（ignore-instruction + base64 绕过）。逐行读码：headers/cookie 声明了却从不发送、output-attribute 没用（扫全 body 会误报）、reports 没实现、只实现 contains+absolute。想真跑 llm 红队请用第 013 期 garak；这篇当源码教材读。 shipped 2023-05, frozen 2024-02 (officially unmaintained), 383 stars / 29 commits / solo, only 2 attacks (ignore-instruction + base64 evasion). line by line: headers/cookie declared but never sent, output-attribute unused (scans the whole body → false positives), reports unimplemented, only contains+absolute exist. for real llm red-teaming use garak (issue 013); read this one as source-code teaching material."
                data-name="LLMFuzzer" data-status=""
-               data-srank="27"
+               data-srank="28"
                data-issue="18" data-date="2026-10-13"
                data-url="https://github.com/mnns/LLMFuzzer"
                data-post-zh="/ai-tools/llmfuzzer/" data-post-en="/en/ai-tools/llmfuzzer/" style="--cat: #06D6A0">
@@ -1390,7 +1476,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20261006-cisco-skill-scanner"
                data-cat="Security Auditing for Agent Skills" data-search="cisco skill scanner cisco ai defense 的 skill 扫描器：9 个分析引擎 + cel-go 类型化决策层，敢把 7.75% 召回率原样写进 readme cisco ai defense&#39;s skill scanner: nine analysis engines over a typed cel-go decision layer, brave enough to publish a 7.75% recall in its readme 静态 / 字节码 / 管道污点 / 关联 / ast 数据流 / llm / meta 误报过滤 / virustotal / ai defense 云九引擎并联。短板：held-out 集召回率 7.75%（漏掉 92% 恶意 skill）、所有 cel 规则还在 shadow 模式、meta-analyzer 准确性验证官方标注 remains pending、许可证标识不一致。 nine engines in parallel: static, bytecode, pipeline taint, correlation, ast dataflow, llm, meta false-positive filtering, virustotal and the ai defense cloud. caveats: 7.75% recall on the held-out set (92% of malicious skills missed), every cel rule still in shadow mode, meta-analyzer accuracy verification officially &#34;remains pending&#34;, and inconsistent license metadata."
                data-name="Cisco Skill Scanner" data-status=""
-               data-srank="14"
+               data-srank="15"
                data-issue="16" data-date="2026-10-06"
                data-url="https://github.com/cisco-ai-defense/skill-scanner"
                data-post-zh="/ai-tools/cisco-skill-scanner/" data-post-en="/en/ai-tools/cisco-skill-scanner/" style="--cat: #3A86FF">
@@ -1547,7 +1633,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20261004-rebuff"
                data-cat="Security Auditing for AI Agents &amp; Apps" data-search="rebuff prompt injection 防御史上的绕不开的一章：canary token 检测 + 向量库自我加固的四层防线（仓库已归档，按史料读） an unavoidable chapter in prompt-injection defense history: canary-token detection plus vector-store self-hardening across four layers (archived — read it as history) archived=true、最后提交 2024-08-07，不要在新项目里用它；但「让检测器把成功攻击样本变成自己的免疫记忆」这个设计至今少见。本篇按史料 + 设计解析写，不是推荐安装。 archived=true with the last commit on 2024-08-07 — do not use it in new projects; but the design of turning successful attack samples into the detector&#39;s own immune memory is still rare. written as history plus design analysis, not an install recommendation."
                data-name="Rebuff" data-status="archived"
-               data-srank="15"
+               data-srank="16"
                data-issue="14" data-date="2026-10-04"
                data-url="https://github.com/protectai/rebuff"
                data-post-zh="/ai-tools/rebuff/" data-post-en="/en/ai-tools/rebuff/" style="--cat: #06D6A0">
@@ -1709,7 +1795,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20261002-vigolium"
                data-cat="LLM-Powered Vulnerability Scanners" data-search="vigolium 双引擎漏洞扫描器：208 主动 + 117 被动 native 模块打底，go 版 agentic 运行时（autopilot / swarm）在上 a dual-engine vulnerability scanner: 208 active + 117 passive native modules underneath, a go agentic runtime (autopilot / swarm) on top native 引擎带 oast、语义感知变异、多会话 idor/bola；agentic 模式会自写攻击插件。短板：官方 security 自曝 agent 模式无沙箱（llm 对宿主机有完整 shell / 文件 / 网络权限）、扩展可执行任意命令、readme 与 api 许可证标识不一致。 the native engine brings oast, semantics-aware mutation and multi-session idor/bola; the agentic mode writes its own attack plugins. caveats: the official security section admits agent mode has no sandbox (full shell / file / network access on the host), extensions can execute arbitrary commands, and readme vs api license metadata disagree."
                data-name="Vigolium" data-status=""
-               data-srank="20"
+               data-srank="21"
                data-issue="12" data-date="2026-10-02"
                data-url="https://github.com/vigolium/vigolium"
                data-post-zh="/ai-tools/vigolium/" data-post-en="/en/ai-tools/vigolium/" style="--cat: #8338EC">
@@ -1861,7 +1947,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20260930-dark-moon"
                data-cat="AI Red Teaming Frameworks &amp; Agents" data-search="dark-moon 把真实 ip / 主机 / url / 凭证在本地换成确定性占位符、只在工具执行那一刻还原：50 个专家 agent + 140+ 真实工具的自主渗透平台 real ips, hosts, urls and credentials become deterministic local placeholders, restored only at tool-execution time: an autonomous pentest platform with 50 specialist agents and 140+ real tools privacy gateway 的可逆本地 tokenization 在主流程里而非插件位，占位符确定性所以模型仍能做关联推理；docker compose 全栈、可全本地模型跑。短板：gpl-3.0、pro 版存在感过强、57 漏洞 benchmark 是云端 claude 跑的、社区样本小。 the privacy gateway&#39;s reversible local tokenization sits in the main flow rather than a plugin slot, and deterministic placeholders let the model still correlate. docker compose full stack, runs fully on local models. caveats: gpl-3.0, heavy pro-tier presence, the 57-vuln benchmark was run on cloud claude, small community sample."
                data-name="Dark-Moon" data-status=""
-               data-srank="21"
+               data-srank="22"
                data-issue="10" data-date="2026-09-30"
                data-url="https://github.com/ASCIT31/Dark-Moon"
                data-post-zh="/ai-tools/dark-moon/" data-post-en="/en/ai-tools/dark-moon/" style="--cat: #F72585">
@@ -1937,7 +2023,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20260929-luan1ao"
                data-cat="AI Red Teaming Frameworks &amp; Agents" data-search="luan1ao 把每条渗透结论钉回证据链：p-e-o 三角色 + 三图分离 + evidence→hypothesis→vulnerability→exploit 因果链 pinning every pentest finding to evidence: planner-executor-observer roles + three graph separations + an enforced evidence → hypothesis → vulnerability → exploit chain typescript + pi sdk 重写的 v2 自主渗透 agent：证据引用是 schema 层面的硬约束（没有 evidence 引用就写不进 vulnerability / exploit 节点）。docker 出网收口在内核态，scope 校验确定性拒绝臆造网段。短板：agpl-3.0、node.js 25+、v2 benchmark 还没发、高危动作没有审批闸门。 v2 autonomous pentest agent rewritten in typescript on the pi sdk — evidence references are an enforced schema constraint (no vulnerability / exploit node without evidence). docker-based egress gating at the kernel layer, and deterministic scope checks reject any fabricated cidr. caveats: agpl-3.0, node.js 25+ required, no v2 benchmark published yet, and no human approval gate on high-risk actions."
                data-name="LuaN1ao" data-status=""
-               data-srank="16"
+               data-srank="17"
                data-issue="9" data-date="2026-09-29"
                data-url="https://github.com/SanMuzZzZz/LuaN1aoAgent"
                data-post-zh="/ai-tools/luan1ao-agent/" data-post-en="/en/ai-tools/luan1ao-agent/" style="--cat: #F72585">
@@ -2094,7 +2180,7 @@
       <article class="aitools-item aitools-item--link" id="tool-20260927-agentshield"
                data-cat="Security Auditing for AI Agents &amp; Apps" data-search="agentshield claude code 黑客松作品 / everything claude code 生态：把 ai agent 配置审计做成 0–100 分、可上 ci 的合规工具 a claude code hackathon project from the everything claude code ecosystem: a 0–100 graded audit of ai agent configurations that drops into ci as a compliance gate claude code 配置审计器，268 条规则扫 .claude/ 里的密钥、tool permission、hook 注入与 prompt injection，输出 a–f 分级 + 0–100 分。亮点是 --fix 防篡改回滚，短板是 --opus 会把 .claude/ 内容外发到 anthropic api。 claude code configuration auditor: 268 rules scan .claude/ for hardcoded secrets, tool permissions, hook injection and prompt-injection triggers, with a–f grades and a 0–100 score. standouts are --fix with tamper-evident rollback; the catch is that --opus sends .claude/ contents to the anthropic api."
                data-name="AgentShield" data-status=""
-               data-srank="18"
+               data-srank="19"
                data-issue="7" data-date="2026-09-27"
                data-url="https://github.com/affaan-m/agentshield"
                data-post-zh="/ai-tools/agentshield/" data-post-en="/en/ai-tools/agentshield/" style="--cat: #06D6A0">
@@ -2766,6 +2852,20 @@
       "position": 1,
       "item": {
         "@type": "SoftwareApplication",
+        "name": "Mantis",
+        "description": "Google 官方仓库，把「什么算证据」写进代码：19 个技能教 agent 怎么审代码，20 节点 / 24 边的 ADK 流水线负责跑，六条不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据要 sentinel、修复要复攻、状态只能往高走",
+        "url": "https://github.com/google/mantis",
+        "datePublished": "2026-12-07",
+        "applicationCategory": "SecurityApplication",
+        "author": { "@type": "Person", "name": "Wester" }
+      }
+    },
+    
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "SoftwareApplication",
         "name": "AIDA",
         "description": "不造 Agent，只造 Agent 的工作环境：把 Claude Code / Codex / Kimi / Qwen 接上 21 个 MCP 工具、宿主机与容器共享的工作目录和一份 203 行红队测试手册，发现记成带命令与原始输出的卡片；CVSS 4.0 是模型给向量、库算分",
         "url": "https://github.com/Vasco0x4/AIDA",
@@ -2777,7 +2877,7 @@
     
     {
       "@type": "ListItem",
-      "position": 2,
+      "position": 3,
       "item": {
         "@type": "SoftwareApplication",
         "name": "promptmap",
@@ -2791,7 +2891,7 @@
     
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 4,
       "item": {
         "@type": "SoftwareApplication",
         "name": "AICGSecEval (A.S.E)",
@@ -2805,7 +2905,7 @@
     
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 5,
       "item": {
         "@type": "SoftwareApplication",
         "name": "AIMap",
@@ -2819,7 +2919,7 @@
     
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 6,
       "item": {
         "@type": "SoftwareApplication",
         "name": "DeepTeam",
@@ -2833,7 +2933,7 @@
     
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 7,
       "item": {
         "@type": "SoftwareApplication",
         "name": "OWASP AISVS",
@@ -2847,7 +2947,7 @@
     
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 8,
       "item": {
         "@type": "SoftwareApplication",
         "name": "mcp-scanner",
@@ -2861,7 +2961,7 @@
     
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 9,
       "item": {
         "@type": "SoftwareApplication",
         "name": "agent-sandbox",
@@ -2875,7 +2975,7 @@
     
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 10,
       "item": {
         "@type": "SoftwareApplication",
         "name": "h5i",
@@ -2889,7 +2989,7 @@
     
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 11,
       "item": {
         "@type": "SoftwareApplication",
         "name": "LLMFuzzer",
@@ -2903,7 +3003,7 @@
     
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 12,
       "item": {
         "@type": "SoftwareApplication",
         "name": "Cloudflare security-audit-skill",
@@ -2917,7 +3017,7 @@
     
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 13,
       "item": {
         "@type": "SoftwareApplication",
         "name": "Cisco Skill Scanner",
@@ -2931,7 +3031,7 @@
     
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 14,
       "item": {
         "@type": "SoftwareApplication",
         "name": "NVIDIA SkillSpector",
@@ -2945,7 +3045,7 @@
     
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 15,
       "item": {
         "@type": "SoftwareApplication",
         "name": "Rebuff",
@@ -2959,7 +3059,7 @@
     
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 16,
       "item": {
         "@type": "SoftwareApplication",
         "name": "garak",
@@ -2973,7 +3073,7 @@
     
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 17,
       "item": {
         "@type": "SoftwareApplication",
         "name": "Vigolium",
@@ -2987,7 +3087,7 @@
     
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 18,
       "item": {
         "@type": "SoftwareApplication",
         "name": "deepsec",
@@ -3001,7 +3101,7 @@
     
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 19,
       "item": {
         "@type": "SoftwareApplication",
         "name": "Dark-Moon",
@@ -3015,7 +3115,7 @@
     
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 20,
       "item": {
         "@type": "SoftwareApplication",
         "name": "LuaN1ao",
@@ -3029,7 +3129,7 @@
     
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 21,
       "item": {
         "@type": "SoftwareApplication",
         "name": "Agent Governance Toolkit",
@@ -3043,7 +3143,7 @@
     
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 22,
       "item": {
         "@type": "SoftwareApplication",
         "name": "AgentShield",
@@ -3057,7 +3157,7 @@
     
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 23,
       "item": {
         "@type": "SoftwareApplication",
         "name": "AI-Infra-Guard",
@@ -3071,7 +3171,7 @@
     
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 24,
       "item": {
         "@type": "SoftwareApplication",
         "name": "NVIDIA OpenShell",
@@ -3085,7 +3185,7 @@
     
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 25,
       "item": {
         "@type": "SoftwareApplication",
         "name": "PentAGI",
@@ -3099,7 +3199,7 @@
     
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 26,
       "item": {
         "@type": "SoftwareApplication",
         "name": "Cairn",
@@ -3113,7 +3213,7 @@
     
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 27,
       "item": {
         "@type": "SoftwareApplication",
         "name": "Shannon",
@@ -3127,7 +3227,7 @@
     
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 28,
       "item": {
         "@type": "SoftwareApplication",
         "name": "CyberStrikeAI",

@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html" charset="UTF-8">
+  <script>
+    /* 语言：必须在样式表之前同步执行，否则首屏会先闪一下中文再切英文。
+       t() helper 输出的中英文两份文案由 CSS 按 [data-lang] 显隐，这里只负责打标记。
+       同时把 <title> / meta description / keywords 切到对应语言的版本。 */
+    (function () {
+      var lang = 'en';
+      /* 文章页以「文章自身的语言」为准：正文是单语言的（中/英各一篇），
+         若照 localStorage 走，会出现「UI 中文 + 正文英文」的错配。
+         首页/专栏页是双语渲染的，没有 page.lang，照用户偏好走。 */
+      /* 只有「有兄弟翻译的文章」才强制 —— 用 en_path/zh_path 判定，不能用 page.lang：
+         _config.yml 的 language 改成 en 后，Hexo 会让所有页面（含首页、专栏页）
+         的 page.lang 默认继承成 'en'，那些双语页必须照用户偏好走，不能强锁。 */
+      var forced = "zh";
+      /* URL 参数强制切语言：/cve/?lang=en、/blogs/xxx/?lang=zh
+         用于调试和「分享时指定语言」—— 覆盖 localStorage 里记住的偏好，并顺手把偏好改过来
+         （相当于一键重置）。文章页仍以正文语言为准，避免 UI 和正文错配。 */
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q === 'en' || q === 'zh') {
+          try { localStorage.setItem('lang', q); } catch (e) {}
+          if (!forced) lang = q;
+        }
+      } catch (e) {}
+
+      if (forced) {
+        lang = forced;
+      } else {
+        try {
+          var saved = localStorage.getItem('lang');
+          if (saved === 'en' || saved === 'zh') lang = saved;
+        } catch (e) {}
+      }
+      var root = document.documentElement;
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+
+      var SEO = {
+        en: { title: "西风微雨 · Wester's blog — Security Research & AI Tooling", desc: "Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。", kw: "Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety" },
+        zh: { title: "西风微雨 - Wester's blog", desc: "Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。", kw: "浏览器安全, Android安全, 渗透测试, 攻击性安全研究, AI安全, 人工智能安全" }
+      };
+      /* 必须带 `|| ''`：JSON.stringify(undefined) 返回的是 undefined 而不是字符串，
+         EJS 的  又把它输出成空串，于是首页/归档页（page.title 为空）会渲染出
+         一条赋值号右边空着的语句 —— 整段 <script> 直接 SyntaxError，
+         语言切换和 title 回填全挂。（别在这里写出「赋值号紧跟分号」的字面串，grep 会误报。） */
+      var pageTitle = "Mantis：Google 给 AI 代码审计装上了六道硬闸门";
+      /* 页面级全量 title 覆盖（front-matter seo_title_zh / seo_title_en）：
+         专栏页这类不希望标题后面挂站名、而要挂页面自己定位句的页面用。
+         清空 pageTitle、把全量 title 塞进 byLang，本处和 lang-toggle 的
+         拼接逻辑就都不用改。 */
+      
+      var cur = SEO[lang];
+      document.title = (pageTitle ? (pageTitle + ' | ') : '') + cur.title;
+      var metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', cur.desc);
+      var metaKw = document.querySelector('meta[name="keywords"]');
+      if (metaKw) metaKw.setAttribute('content', cur.kw);
+      // 暴露给 lang-toggle 复用
+      window.__BLOG_SEO = { pageTitle: pageTitle, byLang: SEO };
+    })();
+  </script>
+  <script>
+    /* 主题（明/暗）：同样必须在样式表之前同步执行，否则暗色用户首屏会先闪一下白。
+       优先级：localStorage 显式选择 > 系统 prefers-color-scheme > 默认 light。
+       只打 data-theme 标记，具体配色交给 CSS 里的 [data-theme="dark"] 变量覆盖。
+       color-scheme 一并设上，让滚动条 / 表单控件 / UA 默认底色也跟着走。 */
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+      } catch (e) {}
+      var root = document.documentElement;
+      root.setAttribute('data-theme', theme);
+      root.style.colorScheme = theme;
+    })();
+  </script>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+  <title>Mantis：Google 给 AI 代码审计装上了六道硬闸门 | 西风微雨 · Wester's blog — Security Research & AI Tooling</title>
+  <meta name="description" content="Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。" />
+  <meta name="keywords" content="Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="MobileOptimized" content="320" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content="hexo">
+  
+  <meta name="theme-color" content="#ffffff" />
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1796695729499" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1796695729499" />
+
+  <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
+  <link rel="canonical" href="https://we5ter.github.io/ai-tools/mantis/" />
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://we5ter.github.io/ai-tools/mantis/" />
+  <link rel="alternate" hreflang="en" href="https://we5ter.github.io/en/ai-tools/mantis/" />
+  <link rel="alternate" hreflang="x-default" href="https://we5ter.github.io/ai-tools/mantis/" />
+  
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:site_name" content="西风微雨 - Wester&#39;s blog" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Mantis：Google 给 AI 代码审计装上了六道硬闸门 | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
+  <meta property="og:description" content="Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。" />
+  <meta property="og:url" content="https://we5ter.github.io/ai-tools/mantis/" />
+  <meta property="og:image" content="https://we5ter.github.io/images/banners/mantis-banner.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mantis：Google 给 AI 代码审计装上了六道硬闸门 | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
+  <meta name="twitter:description" content="Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。" />
+  <meta name="twitter:image" content="https://we5ter.github.io/images/banners/mantis-banner.png" />
+  
+  <meta property="article:published_time" content="2026-12-07T00:00:00.000Z" />
+  <meta property="article:modified_time" content="2026-12-07T00:00:00.000Z" />
+  <meta property="article:author" content="Wester" />
+  
+  <meta property="article:tag" content="Browser security" />
+  
+  <meta property="article:tag" content="Android Security" />
+  
+  <meta property="article:tag" content="Pentest" />
+  
+  <meta property="article:tag" content="Offensive Security Research" />
+  
+  <meta property="article:tag" content="Security for AI" />
+  
+  <meta property="article:tag" content="AI safety" />
+  
+  
+
+  
+  
+  
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- YOYO Theme Styles -->
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1796695729499" />
+  <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+  
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-372913719"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-372913719');
+    gtag('config', 'G-FJF1S6XH6E');
+    
+  </script>
+  
+
+  <!-- Structured data (schema.org) -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"BlogPosting","@id":"https://we5ter.github.io/ai-tools/mantis/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-tools/mantis/"},"headline":"Mantis：Google 给 AI 代码审计装上了六道硬闸门","name":"Mantis：Google 给 AI 代码审计装上了六道硬闸门","description":"Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。","image":"https://we5ter.github.io/images/banners/mantis-banner.png","inLanguage":"zh-CN","datePublished":"2026-12-07T00:00:00.000Z","dateModified":"2026-12-07T00:00:00.000Z","author":{"@id":"https://we5ter.github.io/#publisher"},"publisher":{"@id":"https://we5ter.github.io/#publisher"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety"}]}</script>
+<link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
+</head>
+
+
+<body class="post-template layout-post">
+
+  <!-- ============ Masthead (top nav) ============ -->
+  <div class="masthead">
+    <div class="masthead__inner-wrap">
+      <nav class="site-nav" id="site-nav">
+        
+        
+        <a class="site-title" href="/">
+          <img class="site-title-logo" src="/images/static/wester-logo.svg" alt="Wester" width="610" height="166">
+          <span class="i18n-zh">的自留地</span>
+          <span class="i18n-en">&#39;s Space</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        <ul class="visible-links" id="nav-links">
+          <li class="masthead__menu-item"><a href="/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
+          <li class="masthead__menu-item"><a href="/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
+          <li class="masthead__menu-item"><a href="/#repositories"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
+          <li class="masthead__menu-item"><a href="/cve/"><span class="i18n-zh">CVE 列表</span><span class="i18n-en">CVE List</span></a></li>
+          <li class="masthead__menu-item"><a href="/contact/"><span class="i18n-zh">联系我</span><span class="i18n-en">Contact</span></a></li>
+          <li class="masthead__menu-item nav-aisec-item">
+            
+            <a class="nav-aisec" href="https://aisecwiki.github.io/" target="_blank" rel="noopener" title="AISecWiki · AI 安全百科">
+              <img class="nav-aisec-logo" src="/images/static/aisecwiki-logo.svg" alt="AISecWiki" width="16" height="16" loading="lazy" decoding="async" />
+              <span class="i18n-zh">AI安全百科</span>
+              <span class="i18n-en">AISecWiki</span>
+              <span class="nav-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="masthead__menu-item nav-ai-item">
+            
+            <a class="nav-ai" href="/ai-tools/" title="Scanners-Box 每日 AI 安全工具">
+              <img class="nav-ai-logo" src="/images/static/scanners-box-logo.png" alt="Scanners-Box" width="16" height="16" loading="lazy" decoding="async" />
+              <span class="i18n-zh">每日 AI 安全工具</span>
+              <span class="i18n-en">Daily AI Security Tools</span>
+            </a>
+          </li>
+          
+          
+          <li class="masthead__menu-item lang-toggle-item">
+            
+            
+            <button class="nav-search" id="nav-search" type="button"
+                    title="Search / 搜索 (⌘K)" aria-label="Search / 搜索">
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+              </svg>
+              <kbd class="nav-search-kbd">⌘K</kbd>
+            </button>
+            
+            <button class="theme-toggle" id="theme-toggle" type="button"
+                    title="Toggle dark mode / 切换暗色模式"
+                    aria-label="Toggle dark mode / 切换暗色模式">
+              <svg class="theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              <svg class="theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <button class="lang-toggle" id="lang-toggle" type="button" title="Switch language / 切换语言">
+              <span class="i18n-zh">EN</span><span class="i18n-en">中文</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ============ Main ============ -->
+  <div id="main" role="main">
+    <aside class="sidebar">
+      <div class="author-card">
+        <img class="author-avatar" src="/images/static/avatar.png" alt="Wester">
+        
+        <h3 class="author-name">
+          <img class="author-logo" src="/images/static/wester-logo.svg" alt="Wester" width="75" height="20">
+        </h3>
+        <ul class="author-links">
+          
+          <li>
+            <a href="https://github.com/We5ter" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span class="link-label">Github</span>
+            </a>
+          </li>
+          
+          
+          <li>
+            <a href="https://x.com/wester0x01" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span class="link-label">X</span>
+            </a>
+          </li>
+          
+          
+          <li>
+            <a href="https://www.zhihu.com/column/DataDefSecurity" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#0084ff"/>
+                <text x="12" y="17.2" text-anchor="middle" font-size="13" font-weight="700"
+                      fill="#ffffff" font-family="'PingFang SC','Microsoft YaHei',sans-serif">知</text>
+              </svg>
+              <span class="link-label">Wester的AI安全札记</span>
+            </a>
+          </li>
+          
+          
+          <li class="author-link-pop author-link-wechat">
+            <button type="button" class="wechat-trigger" aria-haspopup="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path opacity=".5" d="M8.7 3C5.4 3 2.7 5.1 2.7 7.7c0 1.4.8 2.7 2 3.6l-.5 1.9 2-1c.6.2 1.3.2 2 .2.3 0 .6 0 .9-.1-.3-.7-.5-1.4-.5-2.2 0-2.8 2.8-5.1 6.2-5.1h.4C14.7 3.8 11.9 3 8.7 3z"/>
+                <path d="M20.5 13.5c0-2.4-2.4-4.3-5.3-4.3s-5.3 1.9-5.3 4.3c0 2.4 2.4 4.3 5.3 4.3.6 0 1.2-.1 1.8-.2l1.8.9-.4-1.6c1.3-.8 2.1-2 2.1-3.4z"/>
+                <circle cx="13.9" cy="13.3" r=".95" fill="#fff"/>
+                <circle cx="17.1" cy="13.3" r=".95" fill="#fff"/>
+              </svg>
+              <span class="link-label"><span class="i18n-zh">公众号</span><span class="i18n-en">WeChat</span></span>
+              <span class="link-pop link-pop-qr" role="tooltip">
+                <span class="link-pop-name">Wester的AI安全札记</span>
+                <img src="/images/static/wechat-qr.jpg" alt="Wester的AI安全札记 二维码">
+                <span class="link-pop-hint">
+                  <span class="i18n-zh">扫码关注</span>
+                  <span class="i18n-en">Scan to follow</span>
+                </span>
+              </span>
+            </button>
+          </li>
+          
+          
+          
+          <li>
+            <a href="/atom.xml" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/></svg>
+              <span class="link-label"><span class="i18n-zh">订阅</span><span class="i18n-en">RSS</span></span>
+            </a>
+          </li>
+          
+        </ul>
+
+        
+        <div class="site-stats">
+          <div class="stat-item">
+            <span class="stat-num" id="vercount_value_site_pv">&mdash;</span>
+            <span class="stat-label"><span class="i18n-zh">次访问</span><span class="i18n-en">views</span></span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="vercount_value_site_uv">&mdash;</span>
+            <span class="stat-label"><span class="i18n-zh">位访客</span><span class="i18n-en">visitors</span></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="page-content">
+      
+
+
+
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+
+
+
+<aside class="float-qr" id="float-qr" aria-label="公众号二维码">
+  <button class="float-qr-btn" type="button" aria-expanded="false" aria-controls="float-qr-panel" aria-label="公众号二维码">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path opacity=".5" d="M8.7 3C5.4 3 2.7 5.1 2.7 7.7c0 1.4.8 2.7 2 3.6l-.5 1.9 2-1c.6.2 1.3.2 2 .2.3 0 .6 0 .9-.1-.3-.7-.5-1.4-.5-2.2 0-2.8 2.8-5.1 6.2-5.1h.4C14.7 3.8 11.9 3 8.7 3z"/>
+      <path d="M20.5 13.5c0-2.4-2.4-4.3-5.3-4.3s-5.3 1.9-5.3 4.3c0 2.4 2.4 4.3 5.3 4.3.6 0 1.2-.1 1.8-.2l1.8.9-.4-1.6c1.3-.8 2.1-2 2.1-3.4z"/>
+      <circle cx="13.9" cy="13.3" r=".95" fill="#fff"/>
+      <circle cx="17.1" cy="13.3" r=".95" fill="#fff"/>
+    </svg>
+  </button>
+  <div class="float-qr-panel" id="float-qr-panel">
+    <img src="/images/static/wechat-qr.jpg" alt="公众号二维码" width="258" height="258" loading="lazy" decoding="async">
+    <span class="float-qr-name">Wester的AI安全札记</span>
+    <span class="float-qr-hint"><span class="i18n-zh">扫码关注</span><span class="i18n-en">Scan to follow</span></span>
+  </div>
+</aside>
+<script>
+  // 只在**触摸设备**接管点击展开 / 收起。
+  // 有鼠标的设备（hover: hover）CSS 的 :hover 已经够顺手，再绑 click 会和 hover 打架
+  // （点了没反应 / 状态不一致）。大屏按钮被 CSS 隐藏，这段逻辑自然也不生效。
+  (function () {
+    var wrap = document.getElementById('float-qr');
+    var btn = wrap && wrap.querySelector('.float-qr-btn');
+    if (!btn) return;
+    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) return;
+    function setOpen(open) {
+      wrap.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!wrap.classList.contains('is-open'));
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  })();
+</script>
+
+
+
+<aside class="post-toc" id="post-toc" hidden>
+  <details class="post-toc-inner" id="post-toc-inner" open>
+    <summary class="post-toc-title">
+      <span class="i18n-zh">本页目录</span><span class="i18n-en">On this page</span>
+    </summary>
+    <nav class="post-toc-nav" id="post-toc-nav" aria-label="Table of contents"></nav>
+    
+    <div class="post-toc-qr">
+      <img src="/images/static/wechat-qr.jpg" alt="Wester的AI安全札记" width="112" height="112" loading="lazy" decoding="async">
+      <span class="post-toc-qr-name">Wester的AI安全札记</span>
+      <span class="post-toc-qr-hint"><span class="i18n-zh">扫码关注</span><span class="i18n-en">Scan to follow</span></span>
+    </div>
+    
+  </details>
+</aside>
+
+<article class="post post-detail">
+  
+  <header class="article-header article-header--banner" style="background-image:url(/images/banners/mantis-banner.png)">
+    
+    <p class="article-kicker">AI SECURITY TOOLS · ISSUE 28</p>
+    <h1 class="post-title">Mantis：Google 给 AI 代码审计装上了六道硬闸门</h1>
+    <div class="article-meta">
+      <time class="article-date" datetime="2026-12-07">
+        <span class="i18n-zh">2026年12月7日</span>
+        <span class="i18n-en">Dec 7, 2026</span>
+      </time>
+      <span class="meta-sep">&middot;</span>
+      <span class="article-readtime"><span class="i18n-zh">约 17 分钟</span><span class="i18n-en">17 min read</span></span>
+      
+      <span class="meta-sep">&middot;</span>
+      <span class="article-views">
+        <span class="stat-num" id="vercount_value_page_pv">&mdash;</span>
+        <span class="views-label"><span class="i18n-zh">次阅读</span><span class="i18n-en">views</span></span>
+      </span>
+      
+      
+      
+      <span class="meta-sep">&middot;</span>
+      <a class="post-lang-toggle"
+         href="/en/ai-tools/mantis/"
+         title="Switch to English">EN</a>
+      
+      
+      
+      <span class="meta-sep">&middot;</span>
+      <a class="post-repo-btn" href="https://github.com/google/mantis" target="_blank" rel="noopener"
+         title="在 GitHub 查看该项目">
+        <svg class="post-repo-icon" viewBox="0 0 16 16" aria-hidden="true" width="13" height="13"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>google/mantis</span>
+      </a>
+      
+    </div>
+  </header>
+  
+
+  
+  <aside class="post-disclaimer" role="note">
+    <p class="post-disclaimer-title">
+      <span aria-hidden="true">⚠️</span>
+      <span class="i18n-zh">免责声明</span>
+      <span class="i18n-en">Disclaimer</span>
+    </p>
+    <ul class="post-disclaimer-list">
+      <li>
+        <span class="i18n-zh">本文由 AI 生成，内容可能存在错误或已过时，请以官方来源为准。</span>
+        <span class="i18n-en">This article is AI-generated and may contain inaccuracies. Always verify against official sources.</span>
+      </li>
+      <li>
+        <span class="i18n-zh">文中涉及的工具与技术仅可用于自有系统或已获得明确授权的安全测试，请勿用于非授权或非法测试。</span>
+        <span class="i18n-en">Use only on systems you own or have explicit authorization to test. Never for unauthorized or illegal testing.</span>
+      </li>
+      <li>
+        <span class="i18n-zh">本文仅从技术角度做分析与推荐，不构成任何操作建议。</span>
+        <span class="i18n-en">Technical analysis and recommendation only — this is not operational advice.</span>
+      </li>
+    </ul>
+  </aside>
+  
+
+  <section class="post-content post-content--v2">
+    <div class="x-lede">
+<span class="x-label">一句话看懂</span>
+
+<p><strong>Mantis 把「什么算证据」写进了代码。</strong> 19 个技能文件负责告诉 agent 怎么找、怎么证明、怎么修；20 个节点的 ADK 参考流水线负责把流程跑起来；6 条安全不变量（INV-1 到 INV-6）由 Pydantic 校验器、工具封装和 SQL 守卫兜底。模型可以提假设，但能不能记成「已复现」、能不能标「已修复」，由代码裁定。</p>
+</div>
+
+<h2 id="一、它是什么：一套方法，加一个参考实现"><a href="#一、它是什么：一套方法，加一个参考实现" class="headerlink" title="一、它是什么：一套方法，加一个参考实现"></a>一、它是什么：一套方法，加一个参考实现</h2><p><a target="_blank" rel="noopener" href="https://github.com/google/mantis">Mantis</a> 是 Google 官方仓库，Apache-2.0，2026 年 6 月建仓。它由三块组成：</p>
+<ul>
+<li><code>skills/</code>：19 个技能，每个是一份 <code>SKILL.md</code>，agent 按需加载；</li>
+<li><code>reference/</code>：基于 Google ADK（Agent Development Kit）的流水线实现，另带 2 个配置&#x2F;启动技能；</li>
+<li><code>action/</code>：GitHub Action，作者在 README 里明说还没端到端跑过。</li>
+</ul>
+<p>它和常见「LLM 扫描器」的差别在分工。扫描器把规则或提示词塞给模型，结论基本由模型说了算；Mantis 把方法拆成技能，把判定写成代码，模型只做它擅长的部分——读代码、提假设、写 PoC。</p>
+<table>
+<thead>
+<tr>
+<th>形态</th>
+<th>谁决定结论</th>
+<th>典型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>规则扫描器</td>
+<td>规则引擎</td>
+<td>Semgrep &#x2F; CodeQL</td>
+</tr>
+<tr>
+<td>LLM 扫描器</td>
+<td>模型 + 提示词</td>
+<td>各类 AI SAST</td>
+</tr>
+<tr>
+<td><strong>Mantis</strong></td>
+<td><strong>模型提证据，代码裁定</strong></td>
+<td>本仓库</td>
+</tr>
+</tbody></table>
+<h2 id="二、方法拆成-19-个技能"><a href="#二、方法拆成-19-个技能" class="headerlink" title="二、方法拆成 19 个技能"></a>二、方法拆成 19 个技能</h2><p><code>skills/</code> 下每个目录对应一个阶段，按流水线顺序大致是：</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>技能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>盘点与上下文</td>
+<td><code>summarize</code> &#x2F; <code>structural-index</code> &#x2F; <code>history</code></td>
+</tr>
+<tr>
+<td>建模与计划</td>
+<td><code>architecture</code> &#x2F; <code>threat-model</code> &#x2F; <code>plan</code></td>
+</tr>
+<tr>
+<td>审计与收敛</td>
+<td><code>researcher</code> &#x2F; <code>dedupe</code> &#x2F; <code>review</code> &#x2F; <code>critic</code> &#x2F; <code>calibrate</code> &#x2F; <code>chain</code></td>
+</tr>
+<tr>
+<td>证明与修复</td>
+<td><code>reproduce</code> &#x2F; <code>patch</code></td>
+</tr>
+<tr>
+<td>记忆与产出</td>
+<td><code>reflect</code> &#x2F; <code>report</code> &#x2F; <code>advise</code> &#x2F; <code>meta-agent</code> &#x2F; <code>pipeline-adapter</code></td>
+</tr>
+</tbody></table>
+<p>「按需加载」是这个设计的关键：agent 只在进入对应阶段时读对应技能的 SKILL.md，而不是把几万字方法论一次性灌进上下文。配套的 <code>test_skills_integrity.py</code> 不装任何依赖就能跑，只查两件事——frontmatter 里的 <code>name</code> &#x2F; <code>description</code> 是否齐全，SKILL.md 里指向 <code>references/*.md</code> 的链接是否真实存在且被 git 跟踪。</p>
+<p>根目录的 <a target="_blank" rel="noopener" href="https://github.com/google/mantis/blob/main/AGENTS.md">AGENTS.md</a> 还给技能定了边界：技能里不许塞 bash&#x2F;git 命令、文件锁、ASCII 围栏，这些属于编排层；把内容抽到 <code>references/</code> 有三个硬条件——不能是安全关键路径上的唯一权威、不能重复声明不变量、拿不到参考时必须能安全降级。技能是「怎么审」的文档，不是「怎么保证」的代码，这条线划得很清楚。</p>
+<h2 id="三、20-个节点、24-条边"><a href="#三、20-个节点、24-条边" class="headerlink" title="三、20 个节点、24 条边"></a>三、20 个节点、24 条边</h2><p>参考实现把方法跑成图。<a target="_blank" rel="noopener" href="https://github.com/google/mantis/blob/main/reference/workflow.json"><code>workflow.json</code></a> 里是 20 个节点、24 条边，主干如下：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">history → structural_index → architect → threat_modeler → planner</span><br><span class="line">        → explorer → researcher → findings_gate → deduplicator</span><br><span class="line">        → reviewer → reviewer_classifier → critic → critic_classifier</span><br><span class="line">        → reproducer → repro_classifier → chainer → patcher</span><br><span class="line">        → calibrator → reflector → reporter</span><br></pre></td></tr></table></figure>
+
+<p>其中 4 个 <code>*_classifier</code> 节点是<strong>确定性路由</strong>，不是 LLM：</p>
+<ul>
+<li><code>findings_gate</code>：一轮下来没有任何发现，直接短路到 <code>reporter</code>，不往下烧 token；</li>
+<li><code>reviewer_classifier</code>：评审不通过就去 <code>calibrator</code>，通过才进 <code>critic</code>；</li>
+<li><code>critic_classifier</code>：生产环境不可利用的发现直接收口，可用的才进 <code>reproducer</code>；</li>
+<li><code>repro_classifier</code>：复现失败同样绕开后续的链构建与打补丁。</li>
+</ul>
+<p>另外，<code>structural_index</code> 这个节点已经不是 LLM 阶段：<code>core/structural_index.py</code> 用 tree-sitter 生成 <code>catalog.sqlite</code>，提供 <code>find_symbol</code> &#x2F; <code>find_callers</code> &#x2F; <code>find_callees</code> &#x2F; <code>get_function_boundary</code> 四个导航工具。它的设计原则写得很克制——<strong>索引只是提示，不决定范围</strong>，「没有 caller」的意思是「索引里没有 caller」，消费方拿不到索引就退回 <code>read_file</code>。</p>
+<h2 id="四、六条不变量写在代码里"><a href="#四、六条不变量写在代码里" class="headerlink" title="四、六条不变量写在代码里"></a>四、六条不变量写在代码里</h2><p>这是 Mantis 和「提示词工程式安全」最大的区别。六条不变量（INV-1 到 INV-6）不是写在提示里让模型自觉遵守，而是分别落在运行时、schema 和 SQL 里：</p>
+<table>
+<thead>
+<tr>
+<th>不变量</th>
+<th>约束</th>
+<th>由谁执行</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>INV-1 &#x2F; INV-2</td>
+<td>触达证据与复攻</td>
+<td><code>sandbox_tools.py</code> 的 sentinel 校验 + <code>schemas.py</code></td>
+</tr>
+<tr>
+<td>INV-3</td>
+<td>回归追踪</td>
+<td>finding lineage 与 <code>regression_checks</code> 表</td>
+</tr>
+<tr>
+<td>INV-4</td>
+<td>目标只读、写入受限</td>
+<td><code>research_tools.py</code> 的路径边界</td>
+</tr>
+<tr>
+<td>INV-5</td>
+<td>断点续跑与状态单调</td>
+<td><code>BudgetController</code> + <code>database.py</code></td>
+</tr>
+<tr>
+<td>INV-6</td>
+<td>向后兼容 fail-safe</td>
+<td>schema 默认值 + fail-closed 降级</td>
+</tr>
+</tbody></table>
+<p><strong>证据这一条最值得看。</strong> 复现阶段要求「触达证据」：在目标代码的 sink 处插桩，sandbox 里真实执行到它、写出哨兵文件（可带 nonce，防止拿上一次调用的证据冒充），或者目标进程自己产生 sanitizer 报告 &#x2F; 崩溃回溯且回溯帧点名 sink，才算 <code>reproduced</code>。</p>
+<p><code>sandbox_tools.py</code> 把「像崩溃」和「真崩溃」分开了——输出里出现 <code>Segmentation fault</code> 不算，要求 sanitizer 头、信号退出（128+N），或非零退出加原生回溯帧；脚本自己抛的异常栈不算。注释里的原话是 <strong>text alone is not a crash</strong>。</p>
+<p>还有一处细节：harness 截断输出后找不到 sentinel，判定不是「不存在」，而是 <code>EVIDENCE_TRUNCATED</code>——INV-1 仍然 fail-closed（截断的轨迹证明不了任何事），但理由会提示你换更窄的命令重跑，而不是写错结论。</p>
+<p><strong>「已修复」同样要过代码的关。</strong> <code>schemas.py</code> 里有个 Pydantic 校验器：<code>patch_status == &quot;VERIFIED_SECURE&quot;</code> 强制要求 <code>reattack_status == &quot;failed_to_bypass&quot;</code>，两者对不上直接抛校验错误。复攻前还必须先在当前快照上重放未打补丁的基线：如果漏洞在未打补丁的版本上已经不复现，结论只能是 <code>inconclusive_baseline_changed</code>，不能算「没打穿」。</p>
+<p><strong>状态单调由 SQL 守卫。</strong> <code>database.py</code> 里有一张确信度阶梯：<code>patch_verified</code>(5) &gt; <code>dynamic_confirmed</code> &#x2F; <code>reproduced</code>(4) &gt; <code>static_confirmed</code>(3) &gt; <code>confirmed</code> &#x2F; <code>viable</code>(2) &gt; <code>reported</code>(1)。更新语句带 <code>WHERE status NOT IN (...)</code>，低确信度的状态盖不掉高的。其中一条注释值得原样抄：</p>
+<blockquote>
+<p>A dismissal is an OPINION. It never overwrites machine-verified evidence.</p>
+</blockquote>
+<p>翻译过来就是：一次误判是「意见」，不能抹掉机器验证过的证据——否则一条糟糕的复核就能让一个已复现的漏洞消失。</p>
+<p><strong>续跑的边界也写明了。</strong> <code>--resume</code> 会保留 finding、覆盖账本和状态历史，但<strong>预算从零重新计</strong>：<code>max_tokens</code> 约束的是一个进程，不是一个 run ID 的累计花费。要硬总额度，得在 Mantis 外面自己管。这种把取舍写进文档的做法，比假装预算是全局的要诚实。</p>
+<h2 id="五、信任分层：谁能下结论"><a href="#五、信任分层：谁能下结论" class="headerlink" title="五、信任分层：谁能下结论"></a>五、信任分层：谁能下结论</h2><p><code>core/evidence.py</code> 开头有一段少见的设计说明。它不把数据源分成「可信 &#x2F; 不可信」——因为 LLM 的幻觉和人类的恶意注入走的是同一扇门——而是分成三种信任层级：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>是什么</th>
+<th>能做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TIER_CODE</code></td>
+<td>扫描根目录下的代码字节</td>
+<td>唯一能支撑「代码实际做了什么」的证据</td>
+</tr>
+<tr>
+<td><code>TIER_HISTORY</code></td>
+<td>版本控制元数据</td>
+<td>说明改了什么、什么时候改的，不说明改得对不对</td>
+</tr>
+<tr>
+<td><code>TIER_INTENT</code></td>
+<td>人类写的文档、wiki、工单</td>
+<td>指引注意力、描述系统「应该」是什么样</td>
+</tr>
+</tbody></table>
+<p>规则很硬：<strong>低于 <code>TIER_CODE</code> 的任何来源都不能写判定字段</strong>（<code>status</code>、<code>repro_status</code>、<code>reattack_status</code>、<code>patch_status</code>、<code>reached_sink</code>）。文档可以证明一个发现「与部署方式无关」，但永远不能证明它「安全」。原文两句话把边界说透了：</p>
+<blockquote>
+<p>A wiki page is not evidence of reachability-in-fact.</p>
+</blockquote>
+<blockquote>
+<p>Someone who owns the wiki can waste budget; they cannot clear a finding.</p>
+</blockquote>
+<p>也就是说，能改 wiki 的人最多浪费预算，清不掉一个 finding。对多来源审计来说，这个威胁模型比「只允许读代码」更实用。</p>
+<h2 id="六、预算、深度和上下文"><a href="#六、预算、深度和上下文" class="headerlink" title="六、预算、深度和上下文"></a>六、预算、深度和上下文</h2><p>一次 run 有两个顶层上限：<strong>12 小时 wall clock</strong>、<strong>1,000 万 token</strong>（<code>budget.py</code> 顶部注释）。这两个是真正的花费上限，跨 campaign 累计。</p>
+<p>另有一组 campaign 级“防死循环”守卫：500 个图步、单节点访问 50 次、2,000 次 LLM 调用、单次节点访问 200 次工具调用。这组数在每个 campaign 开始时重置，原因写在注释里：实测一个 campaign 恰好 16 个图步，早期的累计计数会让多 campaign 的运行每约 31 个 campaign 就暂停一次——一次 juice-shop 全量扫描约 1,168 个 campaign，按旧设计要手动续跑 37 次，换来的是零保护收益。</p>
+<p><code>--depth</code> 把 1 到 100 的滑杆映射到召回率的几个杠杆上，默认 30：</p>
+<table>
+<thead>
+<tr>
+<th><code>--depth</code></th>
+<th>档位</th>
+<th>文件覆盖</th>
+<th>推理强度</th>
+<th>遍数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1–15</td>
+<td>quick</td>
+<td>15%–30%</td>
+<td>low</td>
+<td>1</td>
+</tr>
+<tr>
+<td>16–45</td>
+<td>standard</td>
+<td>31%–62%</td>
+<td>low → medium</td>
+<td>1</td>
+</tr>
+<tr>
+<td>46–74</td>
+<td>thorough</td>
+<td>63%–94%</td>
+<td>high</td>
+<td>1</td>
+</tr>
+<tr>
+<td>75–89</td>
+<td>deep</td>
+<td>95%–100%</td>
+<td>high</td>
+<td>2</td>
+</tr>
+<tr>
+<td>90–100</td>
+<td>exhaustive</td>
+<td>100%</td>
+<td>max</td>
+<td>2（小目标 3）</td>
+</tr>
+</tbody></table>
+<p>硬上限不会因为加深而放宽：<code>--depth 100</code> 撞到 token 或时间上限照样干净暂停，给出 <code>--resume</code> 命令。</p>
+<p>上下文压缩也做了领域适配。<code>core/compactor.py</code> 的压缩提示要求显式保留「已记录的 finding（标题、路径、行号、状态）」和「已审过的组件」，并注明「不要指令 agent 重新审计或重复上报已保存的 finding」。通用摘要器压缩审计轨迹，很容易把「已经查过什么」压没了，这里专门堵了这个洞。</p>
+<h2 id="七、隔离与接入"><a href="#七、隔离与接入" class="headerlink" title="七、隔离与接入"></a>七、隔离与接入</h2><p><strong>沙箱分四档</strong>（<code>config.py</code>）：<code>static-only</code>（零虚拟化）、<code>gvisor</code>、<code>microsandbox</code>（libkrun microVM）、<code>gce</code>。microVM 那档在创建时就锁死 <code>Network.none()</code>——无出站、无 DNS、无元数据端点，目标代码复制进 guest 的 <code>/workspace</code>，打补丁后的状态在同一次执行里可见。Linux 上需要 <code>/dev/kvm</code>，Apple Silicon 能跑本地 microVM，Intel Mac 只能 <code>static-only</code>，原生 Windows 不支持。</p>
+<p><strong>MCP sidecar 不调用模型。</strong> <code>scripts/mcp_server.py</code> 给 Gemini CLI、Claude Code、Cursor 这类客户端提供一个常驻服务：Tier-1 的 <code>mantis_check_change</code> 是确定性的——读已有 finding、tree-sitter 调用图和扫描覆盖，返回 PASS &#x2F; REVIEW &#x2F; BLOCK，一行 LLM 调用都没有；Tier-2 的 <code>mantis_scan_change</code> 才在后台拉起重流水线，预算是它自己的。同一个 gate 可以塞进 pre-commit 和 CI（<code>--check</code>）。</p>
+<p><strong>GitHub Action 默认 advisory、fail-open。</strong> 扫描坏了不挡合并；信任之后再用 <code>fail-on</code> &#x2F; <code>fail-closed</code> 两级开关收紧。作者在 <a target="_blank" rel="noopener" href="https://github.com/google/mantis/blob/main/reference/docs/github-action.md">github-action.md</a> 顶部列了「还没验证」的清单：真实模型调用下的权限、GitHub runner 上的哈希锁定安装、每日计量的指标、上下文压缩路径的计量、90 分钟作业超时下的实际耗时——并写明「在这条记录被删掉之前，别用 action 卡合并」。这份自我披露本身，比多数项目的「Production Ready」徽章有用。</p>
+<h2 id="八、评测与边界"><a href="#八、评测与边界" class="headerlink" title="八、评测与边界"></a>八、评测与边界</h2><p><code>evals/</code> 的设计是「先证明尺子，再证明模型」：</p>
+<ul>
+<li><strong>Tier 1 是零 LLM 的排序基准</strong>：给 surveyor 的目录风险排序打分（recall@k、nDCG@k、MRR，外加一个把「排得晚」和「根本没切进去」分开的覆盖天花板）。改排序逻辑必跑。</li>
+<li><strong>Tier 2 是 researcher 阶段的检测评测</strong>：召回、跨文件召回、精确率、每个真 finding 的 token 成本。换工具、换提示、换模型才跑。</li>
+<li><strong>明确没有端到端 tier</strong>：全流水线分数会把每个阶段的方差揉成一个数，能说「变差了」却说不清差在哪；等语料大到能区分真实波动再说。</li>
+<li>juice-shop 只用在零 LLM 层——它的漏洞在公开报告里写烂了，拿它评 LLM 阶段会被预训练污染；而且 surveyor 的阈值本就在 juice-shop 上校准过，那组分数只是回归检查，不是泛化证据。</li>
+</ul>
+<p>风险同样直白：README 用三段警告开场——只能在隔离环境跑，生成的代码可能不稳定；所有发现的必须人工复核，不要批量给开源维护者提未验证的 AI 报告；「复现失败」不等于误报，「复现成功」也不保证在所有场景可利用。</p>
+<div class="x-verdict">
+<span class="x-label">结论</span>
+
+<p><strong>Mantis 的赌注不在模型，在账本。</strong> 它假设模型会犯错、会幻觉、会被文档误导，于是把每一件「谁能下结论」的事都搬进代码：证据要有 sentinel，修复要有复攻，状态只能往高走，文档永远不能清 finding，预算有账、续跑有界。19 个技能负责让 agent 高效地干活，六条不变量负责让它的结论可审计。它最值得抄的不是哪个 agent 提示词，而是这套「把信任写成可执行规则」的分层——拿给任何一条 AI 审计流水线都成立。代价也清楚：接入和调优的重心从写提示词挪到了配图、配预算、配沙箱；作者自己也承认，最靠近开发者的那个入口（GitHub Action）还没在真实项目上跑过。</p>
+</div>
+
+<div class="x-facts">
+<span class="x-label">关键数字</span>
+
+<ul>
+<li><strong>仓库</strong>：google&#x2F;mantis，Apache-2.0，2026-06-15 建仓，2,953 star &#x2F; 262 fork &#x2F; 19 open issues &#x2F; 358 commits，无 release</li>
+<li><strong>代码量</strong>：Python 约 14.7 万行，其中测试 6.1 万行 &#x2F; 85 个文件（<code>test_security_regression.py</code> 单文件 1 万行）</li>
+<li><strong>技能</strong>：根目录 19 个，<code>reference/</code> 另带 2 个配置&#x2F;启动技能；<code>test_skills_integrity.py</code> 零依赖校验</li>
+<li><strong>流水线</strong>：<code>workflow.json</code> 20 节点 &#x2F; 24 边，其中 4 个确定性 classifier 路由、1 个确定性 tree-sitter 索引器</li>
+<li><strong>预算</strong>：run 级 12 小时 &#x2F; 1,000 万 token；campaign 级 500 步 &#x2F; 单节点 50 次访问 &#x2F; 2,000 次 LLM 调用，按 campaign 重置</li>
+<li><strong>深度</strong>：<code>--depth 1–100</code>，默认 30；推理强度 low → max，遍数 1–3</li>
+<li><strong>沙箱</strong>：<code>static-only</code> &#x2F; <code>gvisor</code> &#x2F; <code>microsandbox</code>（libkrun，无网络）&#x2F; <code>gce</code></li>
+<li><strong>资料</strong>：<a target="_blank" rel="noopener" href="https://github.com/google/mantis">仓库</a> · <a target="_blank" rel="noopener" href="https://github.com/google/mantis/tree/main/skills">技能目录</a> · <a target="_blank" rel="noopener" href="https://github.com/google/mantis/tree/main/reference">参考实现</a> · <a target="_blank" rel="noopener" href="https://github.com/google/mantis/blob/main/reference/docs/mcp.md">MCP 说明</a> · <a target="_blank" rel="noopener" href="https://github.com/google/mantis/blob/main/reference/evals/README.md">评测说明</a></div></li>
+</ul>
+
+  </section>
+
+  
+  
+  <aside class="post-source" role="note">
+    <p class="post-source-line">
+      <span class="i18n-zh">原文地址：</span>
+      <span class="i18n-en">Original:</span>
+      <a class="post-source-link" href="https://we5ter.github.io/ai-tools/mantis/">https://we5ter.github.io/ai-tools/mantis/</a>
+    </p>
+    <p class="post-source-line">
+      <span class="i18n-zh">项目仓库：</span>
+      <span class="i18n-en">Repository:</span>
+      <a class="post-source-link" href="https://github.com/We5ter/Scanners-Box" target="_blank" rel="noopener">https://github.com/We5ter/Scanners-Box</a>
+    </p>
+  </aside>
+  
+
+  <footer class="post-footer">
+    <p class="author-byline">
+      <span class="i18n-zh">作者：<strong>Wester</strong></span>
+      <span class="i18n-en">By <strong>Wester</strong></span>
+    </p>
+    <section class="share">
+    <h4><span class="i18n-zh">分享这篇文章</span><span class="i18n-en">Share this post</span></h4>
+    <div class="share-buttons">
+        <!-- X (Twitter) -->
+        <a class="icon-x" href="https://x.com/share?url=https://we5ter.github.io//ai-tools/mantis/&text=Mantis：Google 给 AI 代码审计装上了六道硬闸门"
+           onclick="window.open(this.href, 'x-share', 'width=550,height=235');return false;" target="_blank" rel="noopener"
+           title="Share on X">
+            <img src="/images/static/x-logo.jpg" alt="X" width="22" height="22">
+        </a>
+        <!-- Weibo -->
+        <a class="icon-weibo" href="https://service.weibo.com/share/share.php?url=https://we5ter.github.io//ai-tools/mantis/&title=Mantis：Google 给 AI 代码审计装上了六道硬闸门"
+           onclick="window.open(this.href, 'weibo-share', 'width=600,height=500');return false;" target="_blank" rel="noopener"
+           title="Share on Weibo">
+            <img src="/images/static/weibo.png" alt="Weibo" width="22" height="22">
+        </a>
+        <!-- Xiaohongshu -->
+        <a class="icon-xiaohongshu" href="https://www.xiaohongshu.com/"
+           onclick="window.open(this.href, 'xhs-share', 'width=800,height=700');return false;" target="_blank" rel="noopener"
+           title="Share on Xiaohongshu">
+            <img src="/images/static/xiaohongshu.ico" alt="Xiaohongshu" width="22" height="22">
+        </a>
+        <!-- WeChat (copy link) -->
+        <a class="icon-wechat" href="javascript:void(0);"
+           onclick="var zh=document.documentElement.getAttribute('data-lang')!=='en';navigator.clipboard.writeText('https://we5ter.github.io//ai-tools/mantis/').then(function(){alert(zh?'链接已复制，快去微信分享吧！':'Link copied. Paste it in WeChat to share!');}).catch(function(){prompt(zh?'请手动复制链接：':'Copy this link manually:','https://we5ter.github.io//ai-tools/mantis/');});"
+           title="Copy link for WeChat">
+            <img src="/images/static/wechat.svg" alt="WeChat" width="24" height="24">
+        </a>
+        <!-- LinkedIn -->
+        <a class="icon-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https://we5ter.github.io//ai-tools/mantis/"
+           onclick="window.open(this.href, 'linkedin-share', 'width=550,height=500');return false;" target="_blank" rel="noopener"
+           title="Share on LinkedIn">
+            <img src="/images/static/linkedin-icon.png" alt="LinkedIn" width="22" height="22">
+        </a>
+    </div>
+</section>
+
+  </footer>
+</article>
+
+
+
+<script>
+  window.__POST_LANG = {
+    lang:  "zh",
+    other: "/en/ai-tools/mantis/"
+  };
+</script>
+
+
+
+
+
+<nav class="post-nav post-nav--series">
+  
+  <a class="post-nav-prev" href="/ai-tools/aida/">
+    <span class="post-nav-label">&larr;
+      <span class="i18n-zh">上一期 · 第 027 期</span>
+      <span class="i18n-en">Previous · No. 27</span>
+    </span>
+    <span class="post-nav-title">AIDA：把任意 LLM 变成红队 AI 智能体</span>
+  </a>
+  
+  
+  <span class="post-nav-placeholder"></span>
+  
+</nav>
+
+
+<!-- Giscus Comments -->
+
+<section class="comments-section" id="comments">
+  <div class="comments-header"><span class="i18n-zh">评论</span><span class="i18n-en">Comments</span></div>
+  <div class="giscus-wrapper">
+    <script src="https://giscus.app/client.js"
+      data-repo="We5ter/We5ter.github.io"
+      data-repo-id="MDEwOlJlcG9zaXRvcnkyNTk4MDIyMTY="
+      data-category="Announcements"
+      data-category-id="DIC_kwDOD3xEaM4C7WSs"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="bottom"
+      data-theme="light"
+      data-lang="zh-CN"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </div>
+</section>
+
+
+
+    </div>
+  </div>
+
+  <!-- ============ Footer ============ -->
+  <footer class="page__footer">
+    <div class="footer__inner">
+      
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="footer-brand-link" href="/" aria-label="Wester">
+            <img class="footer-brand-logo" src="/images/static/wester-logo.svg" alt="Wester" width="610" height="166">
+          </a>
+          <p class="footer-brand-desc">
+            <span class="i18n-zh">企业安全治理、反入侵、漏洞研究、AI 安全笔记。</span>
+            <span class="i18n-en">Notes on enterprise security governance, intrusion defense, vulnerability research and AI security.</span>
+          </p>
+          <ul class="footer-social">
+            
+            <li>
+              <a href="https://github.com/We5ter" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </li>
+            
+            
+            <li>
+              <a href="https://x.com/wester0x01" target="_blank" rel="noopener" aria-label="X" title="X">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </li>
+            
+            
+            <li>
+              <a href="/atom.xml" aria-label="RSS" title="RSS">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg>
+              </a>
+            </li>
+            
+          </ul>
+        </div>
+        <nav class="footer-col" aria-label="Footer site navigation">
+          <h4 class="footer-col-title"><span class="i18n-zh">站点</span><span class="i18n-en">Site</span></h4>
+          <ul>
+            <li><a href="/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
+            <li><a href="/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
+            <li><a href="/#repositories"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
+            <li><a href="/cve/"><span class="i18n-zh">CVE 列表</span><span class="i18n-en">CVE List</span></a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Footer more links">
+          <h4 class="footer-col-title"><span class="i18n-zh">更多</span><span class="i18n-en">More</span></h4>
+          <ul>
+            <li><a href="/ai-tools/"><span class="i18n-zh">每日 AI 安全工具</span><span class="i18n-en">Daily AI Security Tools</span></a></li>
+            <li><a href="https://aisecwiki.github.io/" target="_blank" rel="noopener"><span class="i18n-zh">AI安全百科</span><span class="i18n-en">AISecWiki</span></a></li>
+            <li><a href="/contact/"><span class="i18n-zh">联系我</span><span class="i18n-en">Contact</span></a></li>
+            <li><a href="/atom.xml" target="_blank" rel="noopener"><span class="i18n-zh">订阅</span><span class="i18n-en">RSS</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026
+          
+          <img class="footer-logo" src="/images/static/wester-logo.svg" alt="Wester" width="610" height="166">
+          
+          <span class="footer-sep">·</span>
+          <span class="i18n-zh">保留所有权利</span><span class="i18n-en">All rights reserved</span>
+        </p>
+        <p class="footer__powered">
+          <span class="i18n-zh">由 <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> 驱动</span>
+          <span class="i18n-en">Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top-btn" title="Back to top" aria-label="Back to top">&#8593;</button>
+
+  <!-- 访问统计：Vercount（不蒜子的现代替代，Go+Redis，POST+Cookie 去重）。
+       defer 保证不阻塞渲染；填数前页面上是「—」占位，不会抖布局。 -->
+  <script defer src="https://events.vercount.one/js"></script>
+  <script>
+  (function () {
+    var IDS = ['vercount_value_site_pv', 'vercount_value_site_uv', 'vercount_value_page_pv'];
+
+    // Vercount 写进来的是纯数字，上万后没有千分位。用 MutationObserver 等它
+    // 写入再格式化，别跟它抢 DOM（直接定时轮询容易覆盖它自己的更新）。
+    function fmt(el) {
+      var t = (el.textContent || '').trim();
+      if (!/^\d+$/.test(t)) return;
+      var n = Number(t);
+      if (n < 10000) return;
+      el.textContent = n.toLocaleString('en-US');
+    }
+
+    IDS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      fmt(el);
+      if (typeof MutationObserver === 'function') {
+        new MutationObserver(function () { fmt(el); })
+          .observe(el, { childList: true, characterData: true, subtree: true });
+      }
+    });
+
+    // 兜底：Vercount 是第三方公益服务，真挂了就别在首页留一条永远「—」的横条
+    setTimeout(function () {
+      var sp = document.getElementById('vercount_value_site_pv');
+      if (sp && !/^\d+$/.test((sp.textContent || '').trim())) {
+        var bar = document.querySelector('.site-stats');
+        if (bar) bar.style.display = 'none';
+      }
+    }, 8000);
+  })();
+  </script>
+
+  
+<!-- 注：GA4 已移到 head.ejs（官方推荐位置，也让 Search Console 的 GA 验证法可用） -->
+
+<!-- Giscus: keep comment widget in sync with the site theme (light/dark) -->
+<script>
+(function() {
+  var siteTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+  function syncGiscusTheme(theme) {
+    var frame = document.querySelector('.giscus iframe');
+    if (!frame) return false;
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme } } },
+      'https://giscus.app'
+    );
+    return true;
+  }
+
+  function syncWithRetry(theme, attempts) {
+    if (attempts === undefined) attempts = 0;
+    if (syncGiscusTheme(theme)) return;
+    if (attempts < 20) {
+      setTimeout(function() { syncWithRetry(theme, attempts + 1); }, 300);
+    }
+  }
+  syncWithRetry(siteTheme);
+})();
+</script>
+
+<!-- Back to Top -->
+<script>
+(function() {
+  var btn = document.getElementById('back-to-top-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  window.addEventListener('scroll', function() {
+    var st = window.pageYOffset || document.documentElement.scrollTop;
+    if (st > 300) { btn.classList.add('is-visible'); }
+    else { btn.classList.remove('is-visible'); }
+  }, { passive: true });
+})();
+</script>
+
+<!-- Language switch: 只改 <html data-lang>，文案显隐交给 CSS -->
+<script>
+(function () {
+  var KEY = 'lang';
+  var btn = document.getElementById('lang-toggle');
+
+  function apply(lang) {
+    var root = document.documentElement;
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+
+    // 同步 SEO meta：head.ejs 已经把页面级 title 拆好存到 window.__BLOG_SEO
+    try {
+      var seo = window.__BLOG_SEO;
+      if (seo && seo.byLang && seo.byLang[lang]) {
+        var cur = seo.byLang[lang];
+        var pageTitle = seo.pageTitle;
+        document.title = (pageTitle ? (pageTitle + ' | ') : '') + cur.title;
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', cur.desc);
+        var metaKw = document.querySelector('meta[name="keywords"]');
+        if (metaKw) metaKw.setAttribute('content', cur.kw);
+      }
+    } catch (e) {}
+
+    // 评论框语言跟随（已加载就立即同步，否则下次加载生效）
+    try {
+      var frame = document.querySelector('.giscus iframe');
+      if (frame) {
+        frame.contentWindow.postMessage(
+          { giscus: { setConfig: { lang: lang === 'en' ? 'en' : 'zh-CN' } } },
+          'https://giscus.app'
+        );
+      }
+    } catch (e) {}
+  }
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-lang');
+      var next = cur === 'en' ? 'zh' : 'en';
+
+      // 文章页：正文是单语言的（中/英各一篇），只翻 UI 文案会变成
+      // 「免责声明中文了、正文还是英文」的半切换状态。
+      // 所以这里直接跳到对应语言的那篇文章（post.ejs 暴露的 __POST_LANG）。
+      // 跳转时不做 UI 切换，否则会先闪一下再跳走。
+      var pl = window.__POST_LANG;
+      if (pl && pl.other && pl.lang && pl.lang !== next) {
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        window.location.href = pl.other;
+        return;
+      }
+
+      apply(next);
+    });
+  }
+})();
+</script>
+
+<!-- 主题切换（明/暗）：改 <html data-theme> + color-scheme，配色交给 CSS 变量覆盖。
+     记忆到 localStorage；系统偏好只在用户没手动选过时作为初始值（初始化在 head.ejs）。
+     顺带把 giscus 评论框的主题一起切，否则暗色页面里嵌一块亮白评论框很刺眼。 -->
+<script>
+(function () {
+  var KEY = 'theme';
+  var btn = document.getElementById('theme-toggle');
+  var root = document.documentElement;
+
+  function syncGiscus(theme) {
+    var frame = document.querySelector('.giscus iframe');
+    if (!frame) return;
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    // 初始 aria-pressed 跟当前生效主题对齐（head.ejs 已经打好 data-theme）
+    btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+    btn.addEventListener('click', function () {
+      apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 系统偏好变化时，只在用户「没手动选过」的情况下跟随，别覆盖显式选择。
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSystemChange = function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (err) {}
+      if (saved !== 'dark' && saved !== 'light') apply(e.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+    else if (mq.addListener) mq.addListener(onSystemChange);
+  }
+})();
+</script>
+
+<!-- 微信公众号二维码：触屏没有 hover，改成点击切换，点外面或 Esc 关闭 -->
+<script>
+(function () {
+  var wrap = document.querySelector('.author-link-wechat');
+  var btn = document.querySelector('.wechat-trigger');
+  if (!wrap || !btn) return;
+
+  function close() { wrap.classList.remove('is-open'); }
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    wrap.classList.toggle('is-open');
+  });
+  document.addEventListener('click', function (e) {
+    if (!wrap.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+
+<!-- Mobile nav toggle + active link highlight -->
+<script>
+(function() {
+  var toggle = document.getElementById('nav-toggle');
+  var links  = document.getElementById('nav-links');
+  if (toggle && links) {
+    toggle.addEventListener('click', function() {
+      links.classList.toggle('is-open');
+    });
+  }
+
+  // Highlight the nav item matching the current path
+  var path = window.location.pathname.replace(/index\.html$/, '');
+  var items = document.querySelectorAll('.masthead__menu-item > a');
+  for (var i = 0; i < items.length; i++) {
+    var href = items[i].getAttribute('href');
+    if (href === path || (href !== '/' && href !== '/' && path.indexOf(href) === 0)) {
+      items[i].parentNode.classList.add('is-active');
+    } else if (href === '/' && (path === '/' || path === '')) {
+      items[i].parentNode.classList.add('is-active');
+    }
+  }
+})();
+</script>
+
+<!-- 阅读进度条 + 本页目录（只在文章页有对应节点，其他页面自然空跑退出） -->
+<script>
+(function () {
+  var bar = document.getElementById('read-progress');
+  var tocAside = document.getElementById('post-toc');
+  var article = document.querySelector('article.post-detail');
+  if (!bar && !tocAside) return;
+
+  // 进度按「文章本体」算，不含评论区和页脚 —— 否则滚到评论区就早早满格，
+  // 读者会以为文章看完了。
+  function progress() {
+    if (!bar || !article) return;
+    var r = article.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    var p = total > 0 ? (-r.top) / total : (r.top <= 0 ? 1 : 0);
+    if (p < 0) p = 0; else if (p > 1) p = 1;
+    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  }
+
+  var links = [];      // { a, head }
+  var cur = -1;
+
+  function headingText(h) {
+    // Hexo 在每个标题里塞了 <a class="headerlink">，直接取 textContent 会带上锚点空白
+    var c = h.cloneNode(true);
+    var hl = c.querySelectorAll('.headerlink');
+    for (var i = 0; i < hl.length; i++) hl[i].parentNode.removeChild(hl[i]);
+    return (c.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function esc(s) {
+    return String(s).replace(/[<>&"]/g, function (c) {
+      return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c];
+    });
+  }
+
+  function buildToc() {
+    if (!tocAside || !article) return;
+    var nav = document.getElementById('post-toc-nav');
+    var det = document.getElementById('post-toc-inner');
+    var body = article.querySelector('.post-content');
+    if (!nav || !body) return;
+
+    var heads = body.querySelectorAll('h2, h3');
+    var h2n = 0, i;
+    for (i = 0; i < heads.length; i++) if (heads[i].tagName === 'H2') h2n++;
+    // 少于三个标题的短文不值得占一列，目录反而比正文长。
+    // 只看总数不单独看 h2：早期 CVE 长文整篇用 h3 分层（没有 h2），按 h2 计数会一律漏掉。
+    if (heads.length < 3) return;
+
+    var html = '<ul class="post-toc-list' + (h2n ? '' : ' is-flat') + '">';
+    for (i = 0; i < heads.length; i++) {
+      var h = heads[i];
+      if (!h.id) h.id = 'sec-' + i;
+      // 标题带 sticky masthead，滚动定位要留出它的高度，否则跳过去被压在导航底下
+      h.style.scrollMarginTop = '76px';
+      html += '<li class="post-toc-item post-toc-' + h.tagName.toLowerCase() + '">' +
+              '<a href="#' + h.id + '">' + esc(headingText(h)) + '</a></li>';
+    }
+    html += '</ul>';
+    nav.innerHTML = html;
+
+    var as = nav.querySelectorAll('a');
+    for (i = 0; i < as.length; i++) links.push({ a: as[i], head: heads[i] });
+
+    tocAside.hidden = false;
+    document.body.classList.add('has-post-toc');
+
+    // 窄屏默认收起，别一进来就占满半屏；宽屏常驻展开。
+    // 1399 是 CSS 里目录宽屏断点（min-width: 1100px）的另一半：
+    // 两处必须互补，否则 1100–1399 会出现「目录已在右侧常驻、却被脚本收起」。
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 1099px)');
+    if (det && narrow && narrow.matches) det.removeAttribute('open');
+    nav.addEventListener('click', function (e) {
+      if (det && narrow && narrow.matches && e.target && e.target.tagName === 'A') {
+        det.removeAttribute('open');
+      }
+    });
+    highlight();
+  }
+
+  // 当前小节 = 最后一个顶部已越过 masthead 下沿的标题
+  function highlight() {
+    if (!links.length) return;
+    var idx = -1;
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].head.getBoundingClientRect().top <= 90) idx = i;
+      else break;
+    }
+    if (idx === cur) return;
+    if (cur >= 0 && links[cur]) links[cur].a.classList.remove('is-active');
+    cur = idx;
+    if (cur >= 0) links[cur].a.classList.add('is-active');
+  }
+
+  buildToc();
+  progress();
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      progress();
+      highlight();
+      ticking = false;
+    });
+  }, { passive: true });
+  window.addEventListener('resize', function () { progress(); highlight(); }, { passive: true });
+})();
+</script>
+
+<!-- 代码块：语言标签 + 一键复制 + 超长折叠 -->
+<script>
+(function () {
+  var figs = document.querySelectorAll('.post-content figure.highlight');
+  if (!figs.length) return;
+
+  function codeText(fig) {
+    // 行号在 td.gutter 里，只能取 td.code；每行之间是 <br>，
+    // 直接 textContent 会把所有行粘成一坨，必须按 .line 拼。
+    var td = fig.querySelector('td.code') || fig;
+    var lines = td.querySelectorAll('.line');
+    if (lines.length) {
+      var out = [];
+      for (var i = 0; i < lines.length; i++) out.push(lines[i].textContent.replace(/\n$/, ''));
+      return out.join('\n');
+    }
+    var pre = td.querySelector('pre');
+    return pre ? pre.textContent : td.textContent;
+  }
+
+  // file:// 预览和非 https 环境拿不到 navigator.clipboard，退回 execCommand
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function zh(s) { return '<span class="i18n-zh">' + s + '</span>'; }
+  function en(s) { return '<span class="i18n-en">' + s + '</span>'; }
+
+  // 复制失败要说出来：非安全上下文 / 页面失焦时 clipboard API 和 execCommand 都会静默失败，
+  // 按钮若原地不动，读者以为已经复制上了。
+  var timers = [];
+  function paint(btn, state) {
+    btn.classList.remove('is-copied', 'is-failed');
+    if (state === 'ok') {
+      btn.classList.add('is-copied');
+      btn.innerHTML = zh('已复制') + en('Copied');
+    } else if (state === 'fail') {
+      btn.classList.add('is-failed');
+      btn.innerHTML = zh('复制失败，请手动选中') + en('Copy failed — select manually');
+    } else {
+      btn.innerHTML = zh('复制') + en('Copy');
+    }
+  }
+  function flash(btn, state) {
+    paint(btn, state);
+    timers.push(setTimeout(function () { paint(btn, false); }, 2000));
+  }
+
+  Array.prototype.forEach.call(figs, function (fig) {
+    if (fig.parentNode && fig.parentNode.classList.contains('code-box')) return;
+
+    var m = fig.className.match(/(?:^|\s)highlight(?:\s+([a-z0-9+#._-]+))?/i);
+    var lang = m && m[1] ? m[1] : '';
+    // 未标语言的围栏 Hexo 给的是 plaintext（不是 plain），别漏 —— 每块都挂个「plaintext」比不挂更吵。
+    if (/^(plain|plaintext|text|txt)$/i.test(lang)) lang = '';
+
+    // figure 自己是 overflow-x:auto 的滚动容器，工具条塞进去会跟着代码横向跑掉，
+    // 所以外面套一层 .code-box 承载工具条和折叠按钮。
+    var box = document.createElement('div');
+    box.className = 'code-box';
+    fig.parentNode.insertBefore(box, fig);
+    box.appendChild(fig);
+
+    var bar = document.createElement('div');
+    bar.className = 'code-bar';
+    var langEl = document.createElement('span');
+    langEl.className = 'code-lang';
+    if (lang) langEl.textContent = lang; else langEl.style.display = 'none';
+    bar.appendChild(langEl);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy';
+    paint(btn, false);
+    btn.addEventListener('click', function () {
+      var text = codeText(fig);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { flash(btn, 'ok'); },
+          function () { flash(btn, legacyCopy(text) ? 'ok' : 'fail'); });
+      } else {
+        flash(btn, legacyCopy(text) ? 'ok' : 'fail');
+      }
+    });
+    bar.appendChild(btn);
+    box.insertBefore(bar, fig);
+
+    // 超长代码折叠：默认只露 20 行。不折叠的话一段两百行的日志能把整篇的滚动条吃光。
+    var lines = fig.querySelectorAll('td.code .line');
+    if (lines.length > 20) {
+      box.classList.add('is-foldable', 'is-folded');
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'code-more';
+      function paintMore(folded) {
+        more.innerHTML = folded
+          ? zh('展开全部 ' + lines.length + ' 行') + en('Expand all ' + lines.length + ' lines')
+          : zh('收起') + en('Collapse');
+      }
+      paintMore(true);
+      more.addEventListener('click', function () {
+        // toggle 返回「切换后是否还带着这个 class」，正好就是折叠状态
+        paintMore(box.classList.toggle('is-folded'));
+      });
+      box.appendChild(more);
+    }
+  });
+})();
+</script>
+
+<!-- 全站 ⌘K 搜索：正文级索引（search.json 按需拉取）。
+     专栏页 /ai-tools/ 自带一份「搜工具」的面板，这里让位，不抢同一个快捷键。 -->
+<script>
+(function () {
+  if (document.body.classList.contains('layout-ai-tools')) return;
+
+  var INDEX_URL = '/search.json';
+  var KEY = 'site-search-index';
+  var pal, scrim, input, list, idx = null, loading = false;
+  var rows = [], active = -1, lastFocus = null;
+
+  var L = {
+    ph:    function () { return document.documentElement.getAttribute('data-lang') === 'en'
+             ? 'Search articles, issues and body text…'
+             : '搜索文章、期号与正文…'; },
+    kind:  function (d) {
+      var en = document.documentElement.getAttribute('data-lang') === 'en';
+      if (d.k === 'issue' && d.i !== '') return en ? 'No. ' + d.i : '第 ' + d.i + ' 期';
+      if (d.k === 'page') return en ? 'Page' : '页面';
+      return en ? 'Post' : '文章';
+    },
+    empty: function () { return document.documentElement.getAttribute('data-lang') === 'en'
+             ? 'No match.' : '没有匹配的结果。'; },
+    load:  function () { return document.documentElement.getAttribute('data-lang') === 'en'
+             ? 'Loading index…' : '索引加载中…'; }
+  };
+
+  function build() {
+    if (pal) return;
+    scrim = document.createElement('div');
+    scrim.className = 'aitools-palette-scrim';
+    scrim.id = 'site-palette-scrim';
+    scrim.hidden = true;
+
+    pal = document.createElement('div');
+    pal.className = 'aitools-palette';
+    pal.id = 'site-palette';
+    pal.setAttribute('role', 'dialog');
+    pal.setAttribute('aria-modal', 'true');
+    pal.setAttribute('aria-label', 'Site search');
+    pal.hidden = true;
+    pal.innerHTML =
+      '<div class="aitools-palette-search">' +
+        '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">' +
+          '<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>' +
+          '<line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>' +
+        '</svg>' +
+        '<input type="text" class="aitools-palette-input" id="site-palette-q" autocomplete="off" spellcheck="false">' +
+        '<kbd class="aitools-palette-esc">Esc</kbd>' +
+      '</div>' +
+      '<ul class="aitools-palette-list" id="site-palette-list" role="listbox"></ul>';
+
+    document.body.appendChild(scrim);
+    document.body.appendChild(pal);
+    input = document.getElementById('site-palette-q');
+    list = document.getElementById('site-palette-list');
+    input.placeholder = L.ph();
+
+    input.addEventListener('input', draw);
+    input.addEventListener('keydown', onNav);
+    scrim.addEventListener('click', close);
+  }
+
+  function loadIndex(cb) {
+    if (idx) return cb(idx);
+    try {
+      var cached = sessionStorage.getItem(KEY);
+      if (cached) { idx = JSON.parse(cached); return cb(idx); }
+    } catch (e) { /* 隐私模式 / 超配额：当成没缓存 */ }
+    if (loading) return;
+    loading = true;
+    msg(L.load());
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', INDEX_URL, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      loading = false;
+      if (xhr.status >= 200 && xhr.status < 400) {
+        try {
+          idx = JSON.parse(xhr.responseText);
+          try { sessionStorage.setItem(KEY, xhr.responseText); } catch (e) {}
+          cb(idx);
+        } catch (e) { msg(L.empty()); }
+      } else {
+        msg(document.documentElement.getAttribute('data-lang') === 'en'
+            ? 'Index unavailable.' : '索引加载失败。');
+      }
+    };
+    xhr.send();
+  }
+
+  function msg(text) {
+    rows = []; active = -1;
+    list.innerHTML = '<li class="aitools-palette-empty"></li>';
+    list.firstChild.textContent = text;
+  }
+
+  // 命中位置：返回该词在文本里第一次出现的位置，找不到返回 -1
+  function firstHit(hay, w) { return hay.indexOf(w); }
+
+  function snippet(text, pos) {
+    var from = Math.max(0, pos - 42);
+    var to = Math.min(text.length, pos + 96);
+    return (from > 0 ? '…' : '') + text.slice(from, to) + (to < text.length ? '…' : '');
+  }
+
+  function search(q) {
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    var uiLang = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+    var out = [];
+    idx.docs.forEach(function (d) {
+      var t = (d.t || '').toLowerCase();
+      var de = (d.d || '').toLowerCase();
+      var x = (d.x || '').toLowerCase();
+      var score = 0, hitPos = -1, ok = true;
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        var inT = t.indexOf(w), inD = de.indexOf(w), inX = x.indexOf(w);
+        if (inT < 0 && inD < 0 && inX < 0) { ok = false; break; }
+        score += (inT >= 0 ? 8 : 0) + (inD >= 0 ? 3 : 0) + (inX >= 0 ? 1 : 0);
+        if (hitPos < 0) hitPos = inX;
+      }
+      if (!ok) return;
+      if (d.l === uiLang) score += 2;
+      out.push({ d: d, score: score, pos: hitPos });
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out.slice(0, 12);
+  }
+
+  function draw() {
+    var q = input.value.trim();
+    list.innerHTML = '';
+    rows = []; active = -1;
+    if (!idx) { msg(L.load()); return; }
+    if (!q) { msg(document.documentElement.getAttribute('data-lang') === 'en'
+                   ? 'Type to search ' + idx.docs.length + ' pages.'
+                   : '输入关键词，共 ' + idx.docs.length + ' 篇可搜。'); return; }
+    var hits = search(q);
+    if (!hits.length) { msg(L.empty()); return; }
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    hits.forEach(function (h, n) {
+      var d = h.d;
+      var li = document.createElement('li');
+      li.className = 'aitools-palette-row';
+      li.setAttribute('role', 'option');
+
+      var kind = document.createElement('span');
+      kind.className = 'aitools-palette-kind';
+      kind.textContent = L.kind(d);
+
+      var box = document.createElement('span');
+      box.className = 'site-palette-main';
+      var name = document.createElement('span');
+      name.className = 'aitools-palette-name';
+      name.textContent = d.t;
+      box.appendChild(name);
+
+      // 摘要优先给正文命中那一段（标题命中时正文摘要意义不大，但仍给读者上下文）
+      var pos = h.pos;
+      if (pos < 0) {
+        for (var i = 0; i < words.length && pos < 0; i++) pos = firstHit((d.x || '').toLowerCase(), words[i]);
+      }
+      if (pos >= 0) {
+        var sn = document.createElement('span');
+        sn.className = 'site-palette-snippet';
+        markWords(sn, snippet(d.x, pos), words);
+        box.appendChild(sn);
+      }
+
+      li.appendChild(kind);
+      li.appendChild(box);
+      li.addEventListener('click', function () { go(n); });
+      list.appendChild(li);
+      rows.push({ li: li, url: d.u });
+    });
+    setActive(0);
+  }
+
+  // 用 DOM 拼接而不是 innerHTML：关键词来自用户输入，不能进 HTML 解析
+  function markWords(el, text, words) {
+    var low = text.toLowerCase();
+    var marks = [];
+    words.forEach(function (w) {
+      if (w.length < 1) return;
+      var from = 0, p;
+      while ((p = low.indexOf(w, from)) !== -1) { marks.push([p, p + w.length]); from = p + w.length; }
+    });
+    if (!marks.length) { el.textContent = text; return; }
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var cur = 0;
+    marks.forEach(function (m) {
+      if (m[0] < cur) return;
+      if (m[0] > cur) el.appendChild(document.createTextNode(text.slice(cur, m[0])));
+      var k = document.createElement('mark');
+      k.className = 'aitools-hl';
+      k.textContent = text.slice(m[0], m[1]);
+      el.appendChild(k);
+      cur = m[1];
+    });
+    if (cur < text.length) el.appendChild(document.createTextNode(text.slice(cur)));
+  }
+
+  function setActive(n) {
+    if (!rows.length) return;
+    if (active >= 0 && rows[active]) rows[active].li.classList.remove('is-active');
+    active = (n + rows.length) % rows.length;
+    rows[active].li.classList.add('is-active');
+    rows[active].li.scrollIntoView({ block: 'nearest' });
+  }
+
+  function go(n) {
+    var words = input.value.trim();
+    var url = '/' + rows[n].url;
+    if (words) url += (url.indexOf('?') === -1 ? '?' : '&') + 'hl=' + encodeURIComponent(words);
+    window.location.href = url;
+  }
+
+  function onNav(e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (rows.length) go(active < 0 ? 0 : active); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(); }
+  }
+
+  function open() {
+    build();
+    lastFocus = document.activeElement;
+    scrim.hidden = false;
+    pal.hidden = false;
+    document.body.classList.add('aitools-palette-open');
+    window.requestAnimationFrame(function () { scrim.classList.add('is-open'); pal.classList.add('is-open'); });
+    input.placeholder = L.ph();
+    input.value = '';
+    draw();
+    loadIndex(function () { draw(); });
+    input.focus();
+  }
+
+  function close() {
+    if (!pal) return;
+    scrim.classList.remove('is-open');
+    pal.classList.remove('is-open');
+    document.body.classList.remove('aitools-palette-open');
+    scrim.hidden = true;
+    pal.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      if (!pal || pal.hidden) open(); else close();
+      return;
+    }
+    // 文章页的「/」也留给搜索：正文页没有专栏页那套列表快捷键，不冲突
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && (!pal || pal.hidden)) {
+      var t = e.target, tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
+      e.preventDefault();
+      open();
+    }
+  });
+
+  var trigger = document.getElementById('nav-search');
+  if (trigger) trigger.addEventListener('click', open);
+})();
+</script>
+
+<!-- 从搜索结果跳进来时高亮正文命中：?hl=关键词，标出第一处并滚过去。
+     用完就把参数从地址栏抹掉，免得分享出去的链接自带一个高亮。 -->
+<script>
+(function () {
+  var q;
+  try { q = new URLSearchParams(location.search).get('hl'); } catch (e) { return; }
+  if (!q) return;
+  var body = document.querySelector('.post-content');
+  if (!body) return;
+
+  var words = q.toLowerCase().split(/\s+/).filter(function (w) { return w.length >= 2; });
+  if (!words.length) return;
+
+  var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) {
+      if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentNode;
+      // 代码块和高亮脚本里不插 mark：会破坏缩进，也可能被复制走
+      while (p && p !== body) {
+        var tag = p.nodeName ? p.nodeName.toLowerCase() : '';
+        if (tag === 'code' || tag === 'pre' || tag === 'script' || tag === 'mark') return NodeFilter.FILTER_REJECT;
+        p = p.parentNode;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  var node, hit = null;
+  while ((node = walker.nextNode())) {
+    var low = node.nodeValue.toLowerCase();
+    for (var i = 0; i < words.length; i++) {
+      var at = low.indexOf(words[i]);
+      if (at !== -1) { hit = { node: node, at: at, len: words[i].length }; break; }
+    }
+    if (hit) break;
+  }
+
+  if (hit) {
+    var k = document.createElement('mark');
+    k.className = 'search-hl';
+    k.textContent = hit.node.nodeValue.substr(hit.at, hit.len);
+    hit.node.splitText(hit.at);
+    hit.node.nextSibling.parentNode.insertBefore(k, hit.node.nextSibling);
+    if (k.scrollIntoView) k.scrollIntoView({ block: 'center' });
+  }
+
+  try {
+    var p = new URLSearchParams(location.search);
+    p.delete('hl');
+    var s = p.toString();
+    history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
