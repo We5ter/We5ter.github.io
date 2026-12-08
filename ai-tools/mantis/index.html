@@ -40,8 +40,8 @@
       root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
 
       var SEO = {
-        en: { title: "西风微雨 · Wester's blog — Security Research & AI Tooling", desc: "Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。", kw: "Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety" },
-        zh: { title: "西风微雨 - Wester's blog", desc: "Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。", kw: "浏览器安全, Android安全, 渗透测试, 攻击性安全研究, AI安全, 人工智能安全" }
+        en: { title: "西风微雨 · Wester's blog — Security Research & AI Tooling", desc: "Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫，以及 --depth 的档位映射。", kw: "Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety" },
+        zh: { title: "西风微雨 - Wester's blog", desc: "Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫，以及 --depth 的档位映射。", kw: "浏览器安全, Android安全, 渗透测试, 攻击性安全研究, AI安全, 人工智能安全" }
       };
       /* 必须带 `|| ''`：JSON.stringify(undefined) 返回的是 undefined 而不是字符串，
          EJS 的  又把它输出成空串，于是首页/归档页（page.title 为空）会渲染出
@@ -82,7 +82,7 @@
   </script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
   <title>Mantis：Google 给 AI 代码审计装上了六道硬闸门 | 西风微雨 · Wester's blog — Security Research & AI Tooling</title>
-  <meta name="description" content="Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。" />
+  <meta name="description" content="Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫，以及 --depth 的档位映射。" />
   <meta name="keywords" content="Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety" />
   <meta name="HandheldFriendly" content="True" />
   <meta name="MobileOptimized" content="320" />
@@ -91,8 +91,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1796695729499" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1796695729499" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1796696084837" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1796696084837" />
 
   <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
   <link rel="canonical" href="https://we5ter.github.io/ai-tools/mantis/" />
@@ -106,14 +106,14 @@
   <meta property="og:site_name" content="西风微雨 - Wester&#39;s blog" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Mantis：Google 给 AI 代码审计装上了六道硬闸门 | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
-  <meta property="og:description" content="Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。" />
+  <meta property="og:description" content="Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫，以及 --depth 的档位映射。" />
   <meta property="og:url" content="https://we5ter.github.io/ai-tools/mantis/" />
   <meta property="og:image" content="https://we5ter.github.io/images/banners/mantis-banner.png" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Mantis：Google 给 AI 代码审计装上了六道硬闸门 | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
-  <meta name="twitter:description" content="Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。" />
+  <meta name="twitter:description" content="Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫，以及 --depth 的档位映射。" />
   <meta name="twitter:image" content="https://we5ter.github.io/images/banners/mantis-banner.png" />
   
   <meta property="article:published_time" content="2026-12-07T00:00:00.000Z" />
@@ -143,7 +143,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1796695729499" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1796696084837" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -161,7 +161,7 @@
   
 
   <!-- Structured data (schema.org) -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"BlogPosting","@id":"https://we5ter.github.io/ai-tools/mantis/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-tools/mantis/"},"headline":"Mantis：Google 给 AI 代码审计装上了六道硬闸门","name":"Mantis：Google 给 AI 代码审计装上了六道硬闸门","description":"Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫、--depth 1–100 的映射，以及作者自己承认「GitHub Action 还没端到端跑过」。Apache-2.0，Python，2,953 star。","image":"https://we5ter.github.io/images/banners/mantis-banner.png","inLanguage":"zh-CN","datePublished":"2026-12-07T00:00:00.000Z","dateModified":"2026-12-07T00:00:00.000Z","author":{"@id":"https://we5ter.github.io/#publisher"},"publisher":{"@id":"https://we5ter.github.io/#publisher"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"BlogPosting","@id":"https://we5ter.github.io/ai-tools/mantis/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-tools/mantis/"},"headline":"Mantis：Google 给 AI 代码审计装上了六道硬闸门","name":"Mantis：Google 给 AI 代码审计装上了六道硬闸门","description":"Mantis（google/mantis）不赌更聪明的模型：19 个技能文件教 agent 怎么审代码，20 个节点的 Google ADK 流水线负责跑，六条安全不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据、状态、权限、预算都不交给提示词。本文读码拆解：sentinel 如何证明漏洞真被触达（nonce、sidecar、截断即失败）、VERIFIED_SECURE 为什么必须搭配 failed_to_bypass、状态单调的 SQL 守卫，以及 --depth 的档位映射。","image":"https://we5ter.github.io/images/banners/mantis-banner.png","inLanguage":"zh-CN","datePublished":"2026-12-07T00:00:00.000Z","dateModified":"2026-12-07T00:00:00.000Z","author":{"@id":"https://we5ter.github.io/#publisher"},"publisher":{"@id":"https://we5ter.github.io/#publisher"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety"}]}</script>
 <link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
 </head>
 
@@ -402,7 +402,7 @@
         <span class="i18n-en">Dec 7, 2026</span>
       </time>
       <span class="meta-sep">&middot;</span>
-      <span class="article-readtime"><span class="i18n-zh">约 17 分钟</span><span class="i18n-en">17 min read</span></span>
+      <span class="article-readtime"><span class="i18n-zh">约 15 分钟</span><span class="i18n-en">15 min read</span></span>
       
       <span class="meta-sep">&middot;</span>
       <span class="article-views">
@@ -461,12 +461,8 @@
 <p><strong>Mantis 把「什么算证据」写进了代码。</strong> 19 个技能文件负责告诉 agent 怎么找、怎么证明、怎么修；20 个节点的 ADK 参考流水线负责把流程跑起来；6 条安全不变量（INV-1 到 INV-6）由 Pydantic 校验器、工具封装和 SQL 守卫兜底。模型可以提假设，但能不能记成「已复现」、能不能标「已修复」，由代码裁定。</p>
 </div>
 
-<h2 id="一、它是什么：一套方法，加一个参考实现"><a href="#一、它是什么：一套方法，加一个参考实现" class="headerlink" title="一、它是什么：一套方法，加一个参考实现"></a>一、它是什么：一套方法，加一个参考实现</h2><p><a target="_blank" rel="noopener" href="https://github.com/google/mantis">Mantis</a> 是 Google 官方仓库，Apache-2.0，2026 年 6 月建仓。它由三块组成：</p>
-<ul>
-<li><code>skills/</code>：19 个技能，每个是一份 <code>SKILL.md</code>，agent 按需加载；</li>
-<li><code>reference/</code>：基于 Google ADK（Agent Development Kit）的流水线实现，另带 2 个配置&#x2F;启动技能；</li>
-<li><code>action/</code>：GitHub Action，作者在 README 里明说还没端到端跑过。</li>
-</ul>
+<h2 id="一、它是什么：一套方法，加一个参考实现"><a href="#一、它是什么：一套方法，加一个参考实现" class="headerlink" title="一、它是什么：一套方法，加一个参考实现"></a>一、它是什么：一套方法，加一个参考实现</h2><p><a target="_blank" rel="noopener" href="https://github.com/google/mantis">Mantis</a> 是 Google 开源的一套代码审计方法。它要回答的是一个老问题：让 AI 去找漏洞，怎么知道它说的是真的？</p>
+<p>答案是把「什么算证据」从提示词里拿出来，写进代码。agent 仍然负责读代码、提假设、写 PoC，但一条发现能不能记成「已复现」、一个补丁能不能标「已修复」，由校验器、工具封装和数据库守卫裁定。方法本身拆成 19 个技能，每个是一份按需加载的 <code>SKILL.md</code>；<code>reference/</code> 里有一条基于 Google ADK 的参考流水线，把技能串成能跑的图。</p>
 <p>它和常见「LLM 扫描器」的差别在分工。扫描器把规则或提示词塞给模型，结论基本由模型说了算；Mantis 把方法拆成技能，把判定写成代码，模型只做它擅长的部分——读代码、提假设、写 PoC。</p>
 <table>
 <thead>
@@ -677,22 +673,8 @@
 <div class="x-verdict">
 <span class="x-label">结论</span>
 
-<p><strong>Mantis 的赌注不在模型，在账本。</strong> 它假设模型会犯错、会幻觉、会被文档误导，于是把每一件「谁能下结论」的事都搬进代码：证据要有 sentinel，修复要有复攻，状态只能往高走，文档永远不能清 finding，预算有账、续跑有界。19 个技能负责让 agent 高效地干活，六条不变量负责让它的结论可审计。它最值得抄的不是哪个 agent 提示词，而是这套「把信任写成可执行规则」的分层——拿给任何一条 AI 审计流水线都成立。代价也清楚：接入和调优的重心从写提示词挪到了配图、配预算、配沙箱；作者自己也承认，最靠近开发者的那个入口（GitHub Action）还没在真实项目上跑过。</p>
+<p><strong>Mantis 的赌注不在模型，在账本。</strong> 它假设模型会犯错、会幻觉、会被文档误导，于是把每一件「谁能下结论」的事都搬进代码：证据要有 sentinel，修复要有复攻，状态只能往高走，文档永远不能清 finding，预算有账、续跑有界。19 个技能负责让 agent 高效地干活，六条不变量负责让它的结论可审计。它最值得抄的不是哪个 agent 提示词，而是这套「把信任写成可执行规则」的分层——拿给任何一条 AI 审计流水线都成立。代价也清楚：接入和调优的重心从写提示词挪到了配图、配预算、配沙箱。</p>
 </div>
-
-<div class="x-facts">
-<span class="x-label">关键数字</span>
-
-<ul>
-<li><strong>仓库</strong>：google&#x2F;mantis，Apache-2.0，2026-06-15 建仓，2,953 star &#x2F; 262 fork &#x2F; 19 open issues &#x2F; 358 commits，无 release</li>
-<li><strong>代码量</strong>：Python 约 14.7 万行，其中测试 6.1 万行 &#x2F; 85 个文件（<code>test_security_regression.py</code> 单文件 1 万行）</li>
-<li><strong>技能</strong>：根目录 19 个，<code>reference/</code> 另带 2 个配置&#x2F;启动技能；<code>test_skills_integrity.py</code> 零依赖校验</li>
-<li><strong>流水线</strong>：<code>workflow.json</code> 20 节点 &#x2F; 24 边，其中 4 个确定性 classifier 路由、1 个确定性 tree-sitter 索引器</li>
-<li><strong>预算</strong>：run 级 12 小时 &#x2F; 1,000 万 token；campaign 级 500 步 &#x2F; 单节点 50 次访问 &#x2F; 2,000 次 LLM 调用，按 campaign 重置</li>
-<li><strong>深度</strong>：<code>--depth 1–100</code>，默认 30；推理强度 low → max，遍数 1–3</li>
-<li><strong>沙箱</strong>：<code>static-only</code> &#x2F; <code>gvisor</code> &#x2F; <code>microsandbox</code>（libkrun，无网络）&#x2F; <code>gce</code></li>
-<li><strong>资料</strong>：<a target="_blank" rel="noopener" href="https://github.com/google/mantis">仓库</a> · <a target="_blank" rel="noopener" href="https://github.com/google/mantis/tree/main/skills">技能目录</a> · <a target="_blank" rel="noopener" href="https://github.com/google/mantis/tree/main/reference">参考实现</a> · <a target="_blank" rel="noopener" href="https://github.com/google/mantis/blob/main/reference/docs/mcp.md">MCP 说明</a> · <a target="_blank" rel="noopener" href="https://github.com/google/mantis/blob/main/reference/evals/README.md">评测说明</a></div></li>
-</ul>
 
   </section>
 
