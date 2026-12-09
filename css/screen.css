@@ -1329,6 +1329,113 @@ pre { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; 
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
+
+/* ---- 工具精选带：hero 和博客列表之间的一条推荐栏 ----
+   两行：眉标 + 两个出口 / 最新 3 期（期号 + 名称 + 一句话钩子）。
+   沿用 UPDATES 条的 hairline 语言，不加卡片底纹、不加影，
+   观感是编辑精选，不是广告位；整条都链站内期文章。 */
+.home-picks {
+  /* 上负值：视觉上贴着 hero 卡片，像它的延伸而不是独立区块 */
+  margin: -1.15rem 0 2.1rem;
+  padding: 0 0 .8rem;
+  border-bottom: 1px solid var(--border);
+}
+.home-picks-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: .55rem;
+}
+.home-picks-kicker {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.home-picks-links {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .2rem 1.1rem;
+}
+.home-picks-more {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.home-picks-more:hover { color: var(--accent); text-decoration: none; }
+.home-picks-more svg { transition: transform .18s ease; }
+.home-picks-more:hover svg { transform: translateX(2px); }
+
+.home-picks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.home-pick {
+  display: flex;
+  flex-direction: column;
+  gap: .18rem;
+  min-width: 0;
+  padding: 0 1.1rem;
+  border-left: 1px solid var(--border);
+}
+.home-pick:first-child { padding-left: 0; border-left: 0; }
+.home-pick:hover { text-decoration: none; }
+.home-pick-meta {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  min-width: 0;
+}
+.home-pick-issue {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.home-pick-name {
+  overflow: hidden;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.home-pick:hover .home-pick-name { color: var(--accent); }
+.home-pick-date {
+  flex: none;
+  margin-left: auto;
+  padding-left: .6rem;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.home-pick-hook {
+  overflow: hidden;
+  font-size: .75rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .home-picks { margin-top: -.9rem; }
+  .home-picks-grid { grid-template-columns: 1fr; gap: .6rem; }
+  .home-pick { padding: 0; border-left: 0; }
+}
+
 .section-heading {
   display: flex;
   align-items: center;
