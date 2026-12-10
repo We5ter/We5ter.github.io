@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 40 40">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#39c0dc"/>
-      <stop offset="1" stop-color="#2f7d95"/>
+      <stop offset="0" stop-color="#ecd6a4"/>
+      <stop offset="1" stop-color="#b8893f"/>
     </linearGradient>
   </defs>
-  <path d="M24 3l17 6.2V22c0 10.9-7.1 18.4-17 23C14.1 40.4 7 32.9 7 22V9.2L24 3z" fill="url(#g)"/>
-  <path d="M24 17c-3-2-7.1-2.7-10.5-2.1v17c3.4-.6 7.5.1 10.5 2.1V17z" fill="#fff" opacity=".95"/>
-  <path d="M24 17c3-2 7.1-2.7 10.5-2.1v17c-3.4-.6-7.5.1-10.5 2.1V17z" fill="#fff" opacity=".78"/>
+  <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#g)"/>
+  <path d="M24 16.5c-3.1-2.1-7.3-2.8-10.9-2.1v17.2c3.6-.7 7.8 0 10.9 2.1V16.5z" fill="#141210" opacity=".92"/>
+  <path d="M24 16.5c3.1-2.1 7.3-2.8 10.9-2.1v17.2c-3.6-.7-7.8 0-10.9 2.1V16.5z" fill="#141210" opacity=".72"/>
 </svg>
