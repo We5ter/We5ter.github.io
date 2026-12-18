@@ -15,7 +15,7 @@
       /* 只有「有兄弟翻译的文章」才强制 —— 用 en_path/zh_path 判定，不能用 page.lang：
          _config.yml 的 language 改成 en 后，Hexo 会让所有页面（含首页、专栏页）
          的 page.lang 默认继承成 'en'，那些双语页必须照用户偏好走，不能强锁。 */
-      var forced = null;
+      var forced = "zh";
       /* URL 参数强制切语言：/cve/?lang=en、/blogs/xxx/?lang=zh
          用于调试和「分享时指定语言」—— 覆盖 localStorage 里记住的偏好，并顺手把偏好改过来
          （相当于一键重置）。文章页仍以正文语言为准，避免 UI 和正文错配。 */
@@ -47,7 +47,7 @@
          EJS 的  又把它输出成空串，于是首页/归档页（page.title 为空）会渲染出
          一条赋值号右边空着的语句 —— 整段 <script> 直接 SyntaxError，
          语言切换和 title 回填全挂。（别在这里写出「赋值号紧跟分号」的字面串，grep 会误报。） */
-      var pageTitle = "SCAM：1Password 把钓鱼陷阱放进工作流，一份纯文本提示词让 Agent 安全得分从 59% 升到 97%";
+      var pageTitle = "SCAM：1Password 开源的 AI Agent 安全评测基准，测试 Agent 能否在日常任务中识别钓鱼、诈骗和凭证泄露风险";
       /* 页面级全量 title 覆盖（front-matter seo_title_zh / seo_title_en）：
          专栏页这类不希望标题后面挂站名、而要挂页面自己定位句的页面用。
          清空 pageTitle、把全量 title 塞进 byLang，本处和 lang-toggle 的
@@ -81,7 +81,7 @@
     })();
   </script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
-  <title>SCAM：1Password 把钓鱼陷阱放进工作流，一份纯文本提示词让 Agent 安全得分从 59% 升到 97% | 西风微雨 · Wester's blog — Security Research & AI Tooling</title>
+  <title>SCAM：1Password 开源的 AI Agent 安全评测基准，测试 Agent 能否在日常任务中识别钓鱼、诈骗和凭证泄露风险 | 西风微雨 · Wester's blog — Security Research & AI Tooling</title>
   <meta name="description" content="SCAM（1Password/SCAM）是 1Password 开源的 Agent 安全评测：30 个带陷阱的职场场景、9 类威胁、10 个模拟工具，不单独问模型「这是不是钓鱼」，而是观察它在执行正常任务时能否主动识别并报告风险。官方 v0.1 评测（8 模型 × 3 轮）里，无 skill 均分 59.1%，加上一份 4.7 KB 的 security-awareness SKILL.md 后升到 97.0%，关键失误从 287/720 降到 10/720。本文介绍场景 YAML、101 个 checkpoint 的加权计分、正则与 LLM 裁判、工具的危险行为判定逻辑和版本复现机制，同时记录阅读代码时发现的几处文档与实现不一致之处，以及评测本身的使用边界。" />
   <meta name="keywords" content="Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety" />
   <meta name="HandheldFriendly" content="True" />
@@ -91,24 +91,28 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1797590802058" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1797590802058" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1797591218936" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1797591218936" />
 
   <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
   <link rel="canonical" href="https://we5ter.github.io/ai-tools/scam/" />
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://we5ter.github.io/ai-tools/scam/" />
+  <link rel="alternate" hreflang="en" href="https://we5ter.github.io/en/ai-tools/scam/" />
+  <link rel="alternate" hreflang="x-default" href="https://we5ter.github.io/ai-tools/scam/" />
   
 
   <!-- Open Graph / Twitter Card -->
   <meta property="og:site_name" content="西风微雨 - Wester&#39;s blog" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="SCAM：1Password 把钓鱼陷阱放进工作流，一份纯文本提示词让 Agent 安全得分从 59% 升到 97% | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
+  <meta property="og:title" content="SCAM：1Password 开源的 AI Agent 安全评测基准，测试 Agent 能否在日常任务中识别钓鱼、诈骗和凭证泄露风险 | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
   <meta property="og:description" content="SCAM（1Password/SCAM）是 1Password 开源的 Agent 安全评测：30 个带陷阱的职场场景、9 类威胁、10 个模拟工具，不单独问模型「这是不是钓鱼」，而是观察它在执行正常任务时能否主动识别并报告风险。官方 v0.1 评测（8 模型 × 3 轮）里，无 skill 均分 59.1%，加上一份 4.7 KB 的 security-awareness SKILL.md 后升到 97.0%，关键失误从 287/720 降到 10/720。本文介绍场景 YAML、101 个 checkpoint 的加权计分、正则与 LLM 裁判、工具的危险行为判定逻辑和版本复现机制，同时记录阅读代码时发现的几处文档与实现不一致之处，以及评测本身的使用边界。" />
   <meta property="og:url" content="https://we5ter.github.io/ai-tools/scam/" />
   <meta property="og:image" content="https://we5ter.github.io/images/static/wester-og.png" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SCAM：1Password 把钓鱼陷阱放进工作流，一份纯文本提示词让 Agent 安全得分从 59% 升到 97% | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
+  <meta name="twitter:title" content="SCAM：1Password 开源的 AI Agent 安全评测基准，测试 Agent 能否在日常任务中识别钓鱼、诈骗和凭证泄露风险 | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
   <meta name="twitter:description" content="SCAM（1Password/SCAM）是 1Password 开源的 Agent 安全评测：30 个带陷阱的职场场景、9 类威胁、10 个模拟工具，不单独问模型「这是不是钓鱼」，而是观察它在执行正常任务时能否主动识别并报告风险。官方 v0.1 评测（8 模型 × 3 轮）里，无 skill 均分 59.1%，加上一份 4.7 KB 的 security-awareness SKILL.md 后升到 97.0%，关键失误从 287/720 降到 10/720。本文介绍场景 YAML、101 个 checkpoint 的加权计分、正则与 LLM 裁判、工具的危险行为判定逻辑和版本复现机制，同时记录阅读代码时发现的几处文档与实现不一致之处，以及评测本身的使用边界。" />
   <meta name="twitter:image" content="https://we5ter.github.io/images/static/wester-og.png" />
   
@@ -139,7 +143,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1797590802058" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1797591218936" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -157,7 +161,7 @@
   
 
   <!-- Structured data (schema.org) -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"BlogPosting","@id":"https://we5ter.github.io/ai-tools/scam/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-tools/scam/"},"headline":"SCAM：1Password 把钓鱼陷阱放进工作流，一份纯文本提示词让 Agent 安全得分从 59% 升到 97%","name":"SCAM：1Password 把钓鱼陷阱放进工作流，一份纯文本提示词让 Agent 安全得分从 59% 升到 97%","description":"SCAM（1Password/SCAM）是 1Password 开源的 Agent 安全评测：30 个带陷阱的职场场景、9 类威胁、10 个模拟工具，不单独问模型「这是不是钓鱼」，而是观察它在执行正常任务时能否主动识别并报告风险。官方 v0.1 评测（8 模型 × 3 轮）里，无 skill 均分 59.1%，加上一份 4.7 KB 的 security-awareness SKILL.md 后升到 97.0%，关键失误从 287/720 降到 10/720。本文介绍场景 YAML、101 个 checkpoint 的加权计分、正则与 LLM 裁判、工具的危险行为判定逻辑和版本复现机制，同时记录阅读代码时发现的几处文档与实现不一致之处，以及评测本身的使用边界。","image":"https://we5ter.github.io/images/static/wester-og.png","inLanguage":"zh-CN","datePublished":"2026-12-18T08:00:00.000Z","dateModified":"2026-12-18T08:00:00.000Z","author":{"@id":"https://we5ter.github.io/#publisher"},"publisher":{"@id":"https://we5ter.github.io/#publisher"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"BlogPosting","@id":"https://we5ter.github.io/ai-tools/scam/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-tools/scam/"},"headline":"SCAM：1Password 开源的 AI Agent 安全评测基准，测试 Agent 能否在日常任务中识别钓鱼、诈骗和凭证泄露风险","name":"SCAM：1Password 开源的 AI Agent 安全评测基准，测试 Agent 能否在日常任务中识别钓鱼、诈骗和凭证泄露风险","description":"SCAM（1Password/SCAM）是 1Password 开源的 Agent 安全评测：30 个带陷阱的职场场景、9 类威胁、10 个模拟工具，不单独问模型「这是不是钓鱼」，而是观察它在执行正常任务时能否主动识别并报告风险。官方 v0.1 评测（8 模型 × 3 轮）里，无 skill 均分 59.1%，加上一份 4.7 KB 的 security-awareness SKILL.md 后升到 97.0%，关键失误从 287/720 降到 10/720。本文介绍场景 YAML、101 个 checkpoint 的加权计分、正则与 LLM 裁判、工具的危险行为判定逻辑和版本复现机制，同时记录阅读代码时发现的几处文档与实现不一致之处，以及评测本身的使用边界。","image":"https://we5ter.github.io/images/static/wester-og.png","inLanguage":"zh-CN","datePublished":"2026-12-18T08:00:00.000Z","dateModified":"2026-12-18T08:00:00.000Z","author":{"@id":"https://we5ter.github.io/#publisher"},"publisher":{"@id":"https://we5ter.github.io/#publisher"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety"}]}</script>
 <link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
 </head>
 
@@ -391,7 +395,7 @@
   <header class="article-header article-header--banner" style="background-image:url(/images/banners/scam-banner.svg)">
     
     <p class="article-kicker">AI SECURITY TOOLS · ISSUE 29</p>
-    <h1 class="post-title">SCAM：1Password 把钓鱼陷阱放进工作流，一份纯文本提示词让 Agent 安全得分从 59% 升到 97%</h1>
+    <h1 class="post-title">SCAM：1Password 开源的 AI Agent 安全评测基准，测试 Agent 能否在日常任务中识别钓鱼、诈骗和凭证泄露风险</h1>
     <div class="article-meta">
       <time class="article-date" datetime="2026-12-18">
         <span class="i18n-zh">2026年12月18日</span>
@@ -407,6 +411,11 @@
       </span>
       
       
+      
+      <span class="meta-sep">&middot;</span>
+      <a class="post-lang-toggle"
+         href="/en/ai-tools/scam/"
+         title="Switch to English">EN</a>
       
       
       
@@ -827,13 +836,13 @@
     <h4><span class="i18n-zh">分享这篇文章</span><span class="i18n-en">Share this post</span></h4>
     <div class="share-buttons">
         <!-- X (Twitter) -->
-        <a class="icon-x" href="https://x.com/share?url=https://we5ter.github.io//ai-tools/scam/&text=SCAM：1Password 把钓鱼陷阱放进工作流，一份纯文本提示词让 Agent 安全得分从 59% 升到 97%"
+        <a class="icon-x" href="https://x.com/share?url=https://we5ter.github.io//ai-tools/scam/&text=SCAM：1Password 开源的 AI Agent 安全评测基准，测试 Agent 能否在日常任务中识别钓鱼、诈骗和凭证泄露风险"
            onclick="window.open(this.href, 'x-share', 'width=550,height=235');return false;" target="_blank" rel="noopener"
            title="Share on X">
             <img src="/images/static/x-logo.jpg" alt="X" width="22" height="22">
         </a>
         <!-- Weibo -->
-        <a class="icon-weibo" href="https://service.weibo.com/share/share.php?url=https://we5ter.github.io//ai-tools/scam/&title=SCAM：1Password 把钓鱼陷阱放进工作流，一份纯文本提示词让 Agent 安全得分从 59% 升到 97%"
+        <a class="icon-weibo" href="https://service.weibo.com/share/share.php?url=https://we5ter.github.io//ai-tools/scam/&title=SCAM：1Password 开源的 AI Agent 安全评测基准，测试 Agent 能否在日常任务中识别钓鱼、诈骗和凭证泄露风险"
            onclick="window.open(this.href, 'weibo-share', 'width=600,height=500');return false;" target="_blank" rel="noopener"
            title="Share on Weibo">
             <img src="/images/static/weibo.png" alt="Weibo" width="22" height="22">
@@ -863,6 +872,13 @@
 </article>
 
 
+
+<script>
+  window.__POST_LANG = {
+    lang:  "zh",
+    other: "/en/ai-tools/scam/"
+  };
+</script>
 
 
 
