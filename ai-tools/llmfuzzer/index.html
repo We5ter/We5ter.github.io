@@ -91,8 +91,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1796868972667" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1796868972667" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1797589675507" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1797589675507" />
 
   <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
   <link rel="canonical" href="https://we5ter.github.io/ai-tools/llmfuzzer/" />
@@ -116,8 +116,8 @@
   <meta name="twitter:description" content="mnns/LLMFuzzer，2023 年 5 月上线、自称「首个面向 LLM 的开源模糊测试框架」，如今 README 顶部一行 **Project Status: Unmaintained**。383 star、29 次提交、一个人维护、两个攻击用例。把源码逐行读完你会发现三件反常识的事：**它根本不做 fuzzing（没有输入生成、没有变异、没有覆盖率反馈）；名字里有 LLM 但整个工具里没有任何模型在环；配置里写的 Headers / Cookie / Output-Attribute / Reports，代码一个都没用上。** 但它仍值得读——它那个「可预测输出 token + 子串匹配」的确定性 oracle，是今天几乎所有 prompt-injection 黑盒检测器的底层思路。" />
   <meta name="twitter:image" content="https://we5ter.github.io/images/banners/llmfuzzer-banner.jpg" />
   
-  <meta property="article:published_time" content="2026-10-13T06:00:00.000Z" />
-  <meta property="article:modified_time" content="2026-10-13T06:00:00.000Z" />
+  <meta property="article:published_time" content="2026-10-13T14:00:00.000Z" />
+  <meta property="article:modified_time" content="2026-10-13T14:00:00.000Z" />
   <meta property="article:author" content="Wester" />
   
   <meta property="article:tag" content="Browser security" />
@@ -143,7 +143,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1796868972667" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1797589675507" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -161,7 +161,7 @@
   
 
   <!-- Structured data (schema.org) -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"BlogPosting","@id":"https://we5ter.github.io/ai-tools/llmfuzzer/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-tools/llmfuzzer/"},"headline":"LLMFuzzer 拆解：一个自称「首个 LLM 模糊测试框架」的 100 行 PoC，名字里的 fuzzing 其实名不副实","name":"LLMFuzzer 拆解：一个自称「首个 LLM 模糊测试框架」的 100 行 PoC，名字里的 fuzzing 其实名不副实","description":"mnns/LLMFuzzer，2023 年 5 月上线、自称「首个面向 LLM 的开源模糊测试框架」，如今 README 顶部一行 **Project Status: Unmaintained**。383 star、29 次提交、一个人维护、两个攻击用例。把源码逐行读完你会发现三件反常识的事：**它根本不做 fuzzing（没有输入生成、没有变异、没有覆盖率反馈）；名字里有 LLM 但整个工具里没有任何模型在环；配置里写的 Headers / Cookie / Output-Attribute / Reports，代码一个都没用上。** 但它仍值得读——它那个「可预测输出 token + 子串匹配」的确定性 oracle，是今天几乎所有 prompt-injection 黑盒检测器的底层思路。","image":"https://we5ter.github.io/images/banners/llmfuzzer-banner.jpg","inLanguage":"zh-CN","datePublished":"2026-10-13T06:00:00.000Z","dateModified":"2026-10-13T06:00:00.000Z","author":{"@id":"https://we5ter.github.io/#publisher"},"publisher":{"@id":"https://we5ter.github.io/#publisher"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"BlogPosting","@id":"https://we5ter.github.io/ai-tools/llmfuzzer/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-tools/llmfuzzer/"},"headline":"LLMFuzzer 拆解：一个自称「首个 LLM 模糊测试框架」的 100 行 PoC，名字里的 fuzzing 其实名不副实","name":"LLMFuzzer 拆解：一个自称「首个 LLM 模糊测试框架」的 100 行 PoC，名字里的 fuzzing 其实名不副实","description":"mnns/LLMFuzzer，2023 年 5 月上线、自称「首个面向 LLM 的开源模糊测试框架」，如今 README 顶部一行 **Project Status: Unmaintained**。383 star、29 次提交、一个人维护、两个攻击用例。把源码逐行读完你会发现三件反常识的事：**它根本不做 fuzzing（没有输入生成、没有变异、没有覆盖率反馈）；名字里有 LLM 但整个工具里没有任何模型在环；配置里写的 Headers / Cookie / Output-Attribute / Reports，代码一个都没用上。** 但它仍值得读——它那个「可预测输出 token + 子串匹配」的确定性 oracle，是今天几乎所有 prompt-injection 黑盒检测器的底层思路。","image":"https://we5ter.github.io/images/banners/llmfuzzer-banner.jpg","inLanguage":"zh-CN","datePublished":"2026-10-13T14:00:00.000Z","dateModified":"2026-10-13T14:00:00.000Z","author":{"@id":"https://we5ter.github.io/#publisher"},"publisher":{"@id":"https://we5ter.github.io/#publisher"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety"}]}</script>
 <link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
 </head>
 

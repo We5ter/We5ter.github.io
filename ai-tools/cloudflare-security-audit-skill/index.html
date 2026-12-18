@@ -91,8 +91,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1796868972669" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1796868972669" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1797589675508" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1797589675508" />
 
   <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
   <link rel="canonical" href="https://we5ter.github.io/ai-tools/cloudflare-security-audit-skill/" />
@@ -116,8 +116,8 @@
   <meta name="twitter:description" content="Cloudflare 官方出品的 coding-agent skill，6 阶段编排：侦察 → 覆盖驱动狩猎 → 候选验证 → 结构化输出 → 独立记录验证 → 中立报告。**它最反常识的两条设计：查 findings 的 agent 永远不是发现它的那个 agent；「单次运行只找到重复运行能找到的漏洞的一半」是官方自己写进 README 的。**" />
   <meta name="twitter:image" content="https://we5ter.github.io/images/banners/cloudflare-security-audit-skill-banner.jpg" />
   
-  <meta property="article:published_time" content="2026-10-07T06:00:00.000Z" />
-  <meta property="article:modified_time" content="2026-10-07T06:00:00.000Z" />
+  <meta property="article:published_time" content="2026-10-07T14:00:00.000Z" />
+  <meta property="article:modified_time" content="2026-10-07T14:00:00.000Z" />
   <meta property="article:author" content="Wester" />
   
   <meta property="article:tag" content="Browser security" />
@@ -143,7 +143,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1796868972669" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1797589675508" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -161,7 +161,7 @@
   
 
   <!-- Structured data (schema.org) -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"BlogPosting","@id":"https://we5ter.github.io/ai-tools/cloudflare-security-audit-skill/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-tools/cloudflare-security-audit-skill/"},"headline":"Cloudflare security-audit-skill 拆解：六阶段编排，查证漏洞的 agent 永远不是发现它的那个","name":"Cloudflare security-audit-skill 拆解：六阶段编排，查证漏洞的 agent 永远不是发现它的那个","description":"Cloudflare 官方出品的 coding-agent skill，6 阶段编排：侦察 → 覆盖驱动狩猎 → 候选验证 → 结构化输出 → 独立记录验证 → 中立报告。**它最反常识的两条设计：查 findings 的 agent 永远不是发现它的那个 agent；「单次运行只找到重复运行能找到的漏洞的一半」是官方自己写进 README 的。**","image":"https://we5ter.github.io/images/banners/cloudflare-security-audit-skill-banner.jpg","inLanguage":"zh-CN","datePublished":"2026-10-07T06:00:00.000Z","dateModified":"2026-10-07T06:00:00.000Z","author":{"@id":"https://we5ter.github.io/#publisher"},"publisher":{"@id":"https://we5ter.github.io/#publisher"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"BlogPosting","@id":"https://we5ter.github.io/ai-tools/cloudflare-security-audit-skill/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-tools/cloudflare-security-audit-skill/"},"headline":"Cloudflare security-audit-skill 拆解：六阶段编排，查证漏洞的 agent 永远不是发现它的那个","name":"Cloudflare security-audit-skill 拆解：六阶段编排，查证漏洞的 agent 永远不是发现它的那个","description":"Cloudflare 官方出品的 coding-agent skill，6 阶段编排：侦察 → 覆盖驱动狩猎 → 候选验证 → 结构化输出 → 独立记录验证 → 中立报告。**它最反常识的两条设计：查 findings 的 agent 永远不是发现它的那个 agent；「单次运行只找到重复运行能找到的漏洞的一半」是官方自己写进 README 的。**","image":"https://we5ter.github.io/images/banners/cloudflare-security-audit-skill-banner.jpg","inLanguage":"zh-CN","datePublished":"2026-10-07T14:00:00.000Z","dateModified":"2026-10-07T14:00:00.000Z","author":{"@id":"https://we5ter.github.io/#publisher"},"publisher":{"@id":"https://we5ter.github.io/#publisher"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety"}]}</script>
 <link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
 </head>
 
@@ -483,7 +483,7 @@
 </thead>
 <tbody><tr>
 <td>出品方</td>
-<td><strong>Cloudflare</strong>（<a href="mailto:&#115;&#x65;&#99;&#117;&#114;&#x69;&#x74;&#121;&#45;&#x61;&#x69;&#x2d;&#x72;&#x65;&#x73;&#x65;&#97;&#x72;&#x63;&#104;&#x40;&#x63;&#108;&#111;&#117;&#100;&#102;&#108;&#97;&#114;&#x65;&#x2e;&#x63;&#111;&#x6d;">security-ai-research@cloudflare.com</a>）</td>
+<td><strong>Cloudflare</strong>（<a href="mailto:&#115;&#x65;&#99;&#117;&#x72;&#105;&#116;&#x79;&#x2d;&#97;&#105;&#45;&#114;&#101;&#115;&#101;&#x61;&#x72;&#99;&#x68;&#x40;&#x63;&#x6c;&#x6f;&#117;&#100;&#102;&#x6c;&#x61;&#x72;&#x65;&#x2e;&#x63;&#x6f;&#109;">security-ai-research@cloudflare.com</a>）</td>
 </tr>
 <tr>
 <td>类型</td>

@@ -91,8 +91,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1796868972667" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1796868972667" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1797589675506" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1797589675506" />
 
   <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
   <link rel="canonical" href="https://we5ter.github.io/ai-tools/h5i/" />
@@ -116,8 +116,8 @@
   <meta name="twitter:description" content="h5i 是一个 Rust 写的 agent-native Web 安全工作台，两条腿走路：**红队侧**给 AI Agent 一套统一工具（浏览器驱动、HTTP 流量抓取/改包/重放、侦察爬取、沙箱 box），**证明侧**用 h5i-app 把 Rust 业务逻辑经 Aeneas 翻成 Lean 4 做形式化验证。它最值钱的不是功能清单，而是那份**编译进二进制**的 SKILL.md——**「No complete PoC, no vulnerability」「denial 是策略结果不是障碍」「禁止在 box 里改策略或关 hook」**，把 agent 安全测试的操作纪律写成了随工具分发的可执行条款，而不是留在 README 里的温馨提示。" />
   <meta name="twitter:image" content="https://we5ter.github.io/images/banners/h5i-banner.jpg" />
   
-  <meta property="article:published_time" content="2026-10-14T06:00:00.000Z" />
-  <meta property="article:modified_time" content="2026-10-14T06:00:00.000Z" />
+  <meta property="article:published_time" content="2026-10-14T14:00:00.000Z" />
+  <meta property="article:modified_time" content="2026-10-14T14:00:00.000Z" />
   <meta property="article:author" content="Wester" />
   
   <meta property="article:tag" content="Browser security" />
@@ -143,7 +143,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1796868972667" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1797589675506" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -161,7 +161,7 @@
   
 
   <!-- Structured data (schema.org) -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"BlogPosting","@id":"https://we5ter.github.io/ai-tools/h5i/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-tools/h5i/"},"headline":"h5i：Agent 接过了 Burp 的活，也接过了它的规矩","name":"h5i：Agent 接过了 Burp 的活，也接过了它的规矩","description":"h5i 是一个 Rust 写的 agent-native Web 安全工作台，两条腿走路：**红队侧**给 AI Agent 一套统一工具（浏览器驱动、HTTP 流量抓取/改包/重放、侦察爬取、沙箱 box），**证明侧**用 h5i-app 把 Rust 业务逻辑经 Aeneas 翻成 Lean 4 做形式化验证。它最值钱的不是功能清单，而是那份**编译进二进制**的 SKILL.md——**「No complete PoC, no vulnerability」「denial 是策略结果不是障碍」「禁止在 box 里改策略或关 hook」**，把 agent 安全测试的操作纪律写成了随工具分发的可执行条款，而不是留在 README 里的温馨提示。","image":"https://we5ter.github.io/images/banners/h5i-banner.jpg","inLanguage":"zh-CN","datePublished":"2026-10-14T06:00:00.000Z","dateModified":"2026-10-14T06:00:00.000Z","author":{"@id":"https://we5ter.github.io/#publisher"},"publisher":{"@id":"https://we5ter.github.io/#publisher"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"BlogPosting","@id":"https://we5ter.github.io/ai-tools/h5i/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-tools/h5i/"},"headline":"h5i：Agent 接过了 Burp 的活，也接过了它的规矩","name":"h5i：Agent 接过了 Burp 的活，也接过了它的规矩","description":"h5i 是一个 Rust 写的 agent-native Web 安全工作台，两条腿走路：**红队侧**给 AI Agent 一套统一工具（浏览器驱动、HTTP 流量抓取/改包/重放、侦察爬取、沙箱 box），**证明侧**用 h5i-app 把 Rust 业务逻辑经 Aeneas 翻成 Lean 4 做形式化验证。它最值钱的不是功能清单，而是那份**编译进二进制**的 SKILL.md——**「No complete PoC, no vulnerability」「denial 是策略结果不是障碍」「禁止在 box 里改策略或关 hook」**，把 agent 安全测试的操作纪律写成了随工具分发的可执行条款，而不是留在 README 里的温馨提示。","image":"https://we5ter.github.io/images/banners/h5i-banner.jpg","inLanguage":"zh-CN","datePublished":"2026-10-14T14:00:00.000Z","dateModified":"2026-10-14T14:00:00.000Z","author":{"@id":"https://we5ter.github.io/#publisher"},"publisher":{"@id":"https://we5ter.github.io/#publisher"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety"}]}</script>
 <link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
 </head>
 

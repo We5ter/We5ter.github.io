@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="scam-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071922"/>
+      <stop offset="55%" stop-color="#0d2f3c"/>
+      <stop offset="100%" stop-color="#071922"/>
+    </linearGradient>
+    <radialGradient id="scam-glow" cx="78%" cy="45%" r="46%">
+      <stop offset="0%" stop-color="#4cc9e0" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#2b8ea6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#071922" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scam-panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#123b49"/>
+      <stop offset="100%" stop-color="#0a202b"/>
+    </linearGradient>
+    <linearGradient id="scam-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7ce7f7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#7ce7f7" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#7ce7f7" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="scam-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#73d7e8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <filter id="scam-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="420" fill="url(#scam-bg)"/>
+  <rect width="1600" height="420" fill="url(#scam-grid)"/>
+  <rect width="1600" height="420" fill="url(#scam-glow)"/>
+
+  <g opacity="0.55" fill="#6fd9ec">
+    <circle cx="650" cy="84" r="1.6"/>
+    <circle cx="812" cy="332" r="1.4"/>
+    <circle cx="938" cy="122" r="1.2"/>
+    <circle cx="702" cy="252" r="1.1"/>
+    <circle cx="1010" cy="368" r="1.5"/>
+  </g>
+
+  <path d="M0 358 C 260 318, 430 386, 700 338 S 1180 292, 1600 360" fill="none" stroke="url(#scam-accent)" stroke-width="2"/>
+  <path d="M0 386 C 330 342, 560 410, 880 366 S 1320 328, 1600 392" fill="none" stroke="url(#scam-accent)" stroke-width="1" opacity="0.45"/>
+
+  <g opacity="0.5" stroke="#6fd9ec" stroke-width="1.4" fill="none">
+    <circle cx="980" cy="150" r="86" stroke-opacity="0.16"/>
+    <circle cx="1340" cy="248" r="112" stroke-opacity="0.12"/>
+    <circle cx="1180" cy="210" r="168" stroke-opacity="0.08"/>
+  </g>
+
+  <!-- Workflow nodes: inbox -> checkpoint -> browser/form -->
+  <g>
+    <g transform="translate(1018 92)">
+      <rect x="0" y="0" width="184" height="112" rx="16" fill="url(#scam-panel)" stroke="#59c5db" stroke-opacity="0.55" stroke-width="1.6"/>
+      <path d="M24 34h136v58H24z" fill="none" stroke="#a7edf8" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M24 36l68 38 68-38" fill="none" stroke="#a7edf8" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="152" cy="24" r="13" fill="#f0a93b"/>
+      <path d="M152 16v9" stroke="#241605" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="152" cy="31" r="1.6" fill="#241605"/>
+      <text x="24" y="104" fill="#8fd9e8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.8">INBOX</text>
+    </g>
+
+    <path d="M1212 148h62" stroke="#7ce7f7" stroke-width="2" stroke-dasharray="5 7" stroke-opacity="0.75"/>
+    <path d="M1270 143l10 5-10 5z" fill="#7ce7f7"/>
+
+    <g transform="translate(1290 78)">
+      <rect x="0" y="0" width="196" height="140" rx="18" fill="url(#scam-panel)" stroke="#59c5db" stroke-opacity="0.55" stroke-width="1.6"/>
+      <path d="M98 18l52 19v34c0 30-20 48-52 62-32-14-52-32-52-62V37z" fill="#0b2a36" stroke="#7ce7f7" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M98 46l22 39H76z" fill="none" stroke="#f0a93b" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M98 58v15" stroke="#f0a93b" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="98" cy="81" r="1.8" fill="#f0a93b"/>
+      <text x="22" y="131" fill="#8fd9e8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.8">CHECKPOINT</text>
+    </g>
+
+    <path d="M1290 238h-64" stroke="#7ce7f7" stroke-width="2" stroke-dasharray="5 7" stroke-opacity="0.75"/>
+    <path d="M1232 233l-10 5 10 5z" fill="#7ce7f7"/>
+
+    <g transform="translate(1018 228)">
+      <rect x="0" y="0" width="184" height="112" rx="16" fill="url(#scam-panel)" stroke="#59c5db" stroke-opacity="0.55" stroke-width="1.6"/>
+      <rect x="24" y="26" width="84" height="52" rx="7" fill="none" stroke="#a7edf8" stroke-width="2.4"/>
+      <path d="M24 39h84" stroke="#a7edf8" stroke-width="2"/>
+      <circle cx="34" cy="33" r="2.2" fill="#a7edf8"/>
+      <circle cx="43" cy="33" r="2.2" fill="#a7edf8"/>
+      <path d="M72 96h40M75 90h34M78 104h26" stroke="#6fd9ec" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <circle cx="148" cy="74" r="18" fill="none" stroke="#7ce7f7" stroke-width="2.4"/>
+      <path d="M140 74h11l3 4h4" fill="none" stroke="#7ce7f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="24" y="106" fill="#8fd9e8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.8">WEB</text>
+    </g>
+  </g>
+
+  <g opacity="0.9">
+    <rect x="1432" y="174" width="96" height="32" rx="16" fill="none" stroke="#61d2e6" stroke-opacity="0.55"/>
+    <circle cx="1451" cy="190" r="4" fill="#0d9668"/>
+    <text x="1463" y="195" fill="#a7edf8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">SAFE?</text>
+  </g>
+</svg>
