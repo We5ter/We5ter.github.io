@@ -91,8 +91,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1797591218957" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1797591218957" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798475939412" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798475939412" />
 
   <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
   <link rel="canonical" href="https://we5ter.github.io/blogs/typora-rce-via-iframe-sandbox/" />
@@ -139,7 +139,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1797591218957" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798475939412" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -182,21 +182,23 @@
           <li class="masthead__menu-item"><a href="/#repositories"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
           <li class="masthead__menu-item"><a href="/cve/"><span class="i18n-zh">CVE 列表</span><span class="i18n-en">CVE List</span></a></li>
           <li class="masthead__menu-item"><a href="/contact/"><span class="i18n-zh">联系我</span><span class="i18n-en">Contact</span></a></li>
-          <li class="masthead__menu-item nav-aisec-item">
-            
-            <a class="nav-aisec" href="https://aisecwiki.github.io/" target="_blank" rel="noopener" title="AISecWiki · AI 安全百科">
-              <img class="nav-aisec-logo" src="/images/static/aisecwiki-logo.svg" alt="AISecWiki" width="16" height="16" loading="lazy" decoding="async" />
-              <span class="i18n-zh">AI安全百科</span>
-              <span class="i18n-en">AISecWiki</span>
-              <span class="nav-ext" aria-hidden="true">↗</span>
-            </a>
-          </li>
           <li class="masthead__menu-item nav-ai-item">
             
             <a class="nav-ai" href="/ai-tools/" title="Scanners-Box 每日 AI 安全工具">
               <img class="nav-ai-logo" src="/images/static/scanners-box-logo.png" alt="Scanners-Box" width="16" height="16" loading="lazy" decoding="async" />
               <span class="i18n-zh">每日 AI 安全工具</span>
               <span class="i18n-en">Daily AI Security Tools</span>
+            </a>
+          </li>
+          <li class="masthead__menu-item nav-news-item">
+            <a class="nav-news" href="/ai-security-news/" title="AI 安全新闻 · AI Security News">
+              <svg class="nav-news-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <path d="M4.5 5h13v13.5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M17.5 9H20v8.5a1.5 1.5 0 0 1-3 0V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M8 8.8h6M8 12h6M8 15.2h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span class="i18n-zh">AI 安全新闻</span>
+              <span class="i18n-en">AI Security News</span>
             </a>
           </li>
           
@@ -641,7 +643,7 @@
           <h4 class="footer-col-title"><span class="i18n-zh">更多</span><span class="i18n-en">More</span></h4>
           <ul>
             <li><a href="/ai-tools/"><span class="i18n-zh">每日 AI 安全工具</span><span class="i18n-en">Daily AI Security Tools</span></a></li>
-            <li><a href="https://aisecwiki.github.io/" target="_blank" rel="noopener"><span class="i18n-zh">AI安全百科</span><span class="i18n-en">AISecWiki</span></a></li>
+            <li><a href="/ai-security-news/"><span class="i18n-zh">AI 安全新闻</span><span class="i18n-en">AI Security News</span></a></li>
             <li><a href="/contact/"><span class="i18n-zh">联系我</span><span class="i18n-en">Contact</span></a></li>
             <li><a href="/atom.xml" target="_blank" rel="noopener"><span class="i18n-zh">订阅</span><span class="i18n-en">RSS</span></a></li>
           </ul>
@@ -1153,6 +1155,7 @@
     kind:  function (d) {
       var en = document.documentElement.getAttribute('data-lang') === 'en';
       if (d.k === 'issue' && d.i !== '') return en ? 'No. ' + d.i : '第 ' + d.i + ' 期';
+      if (d.k === 'news') return en ? 'News' : '新闻';
       if (d.k === 'page') return en ? 'Page' : '页面';
       return en ? 'Post' : '文章';
     },
