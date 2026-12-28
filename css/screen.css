@@ -2882,6 +2882,88 @@ a.aitools-cat:hover { text-decoration: none; filter: brightness(.92); }
   text-decoration-color: currentColor;
 }
 .about-sep { margin: 0 .45rem; color: var(--text-muted); }
+.about .about-record {
+  margin-top: 2.25rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+}
+.about .about-record-title {
+  margin: 0 0 .25rem;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0;
+}
+.about .about-record-meta {
+  margin: 0 0 .9rem;
+  font-size: .76rem;
+  color: var(--text-muted);
+}
+.about-cve-groups { margin: 0; }
+.about-cve-row {
+  display: grid;
+  grid-template-columns: 2.85rem minmax(0, 1fr);
+  gap: .25rem .75rem;
+  padding: .42rem 0;
+  border-top: 1px solid var(--border);
+}
+.about-cve-row:last-child { border-bottom: 1px solid var(--border); }
+.about-cve-year {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  padding-top: .08rem;
+}
+.about-cve-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .65rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-cve-list li {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.about-ack { margin-top: 1.4rem; }
+.about .about-ack-title {
+  margin: 0 0 .35rem;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.about .about-ack-list {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+.about .about-ack-list a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
+}
+.about .about-ack-list a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.about-ack-sep {
+  margin: 0 .4rem;
+  color: var(--border-strong);
+}
+.about .about-record-note {
+  margin: .65rem 0 0;
+  font-size: .74rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
 
 /* ---- 标题 banner 背景图 ----
    只在 front-matter 里显式写了 `banner: /images/xxx.jpg` 时才加 --banner 类，
