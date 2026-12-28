@@ -2854,88 +2854,34 @@ a.aitools-cat:hover { text-decoration: none; filter: brightness(.92); }
   .visible-links { flex-basis: 100%; }
 }
 
-/* ---- CVE 档案（/cve/）----
-   这页是「秀肌肉」用的：一句话战绩 + 一整面编号，不分平台、不标类型，密度本身就是说服力。
-   编号用等宽字体紧密排布；厂商致谢放在编号面下面，描边胶囊素一点，不抢戏。
-   hover 沿用全站规矩 —— 底色加深 + 描边，文字不反色。 */
-.cve-brag {
-  margin: .55rem 0 1.35rem;
+/* ---- About page（/about/）----
+   低调纯文字页：短简介 + 两个入口，不放按钮、卡片和徽标。 */
+.about { max-width: 720px; }
+.about p {
+  margin: .75rem 0;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.about p.about-lead {
+  margin-top: 1.25rem;
   font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.7;
   color: var(--text);
 }
-.cve-idwall {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .35rem;
+.about-links {
+  margin-top: 1.5rem;
+  font-size: .9rem;
 }
-/* 编号不可点（不带链接）：不伪装成可交互元素，去掉 hover 反馈 */
-.cve-chip {
-  padding: .26rem .55rem;
-  background: var(--accent-soft);
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  font-family: var(--font-mono);
-  font-size: .8125rem;
-  font-weight: 500;
-  letter-spacing: -.01em;
-  color: var(--accent);
-  cursor: default;
-}
-/* 每次刷新随机隐藏掉的那部分（JS 加 class） */
-.cve-chip.is-hidden { display: none; }
-/* 末尾省略号：暗示「这只是其中一部分」 */
-.cve-ellipsis {
-  align-self: center;
-  padding: 0 .15rem;
-  font-size: 1.1rem;
-  line-height: 1;
-  color: var(--text-muted);
-  letter-spacing: .1em;
-}
-
-/* 厂商致谢：编号墙下面另起一块，描边素底，只留厂商名 */
-.cve-hofblock { margin-top: 1.75rem; }
-.cve-hof-title {
-  margin: 0 0 .5rem;
-  font-size: .8125rem;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-.cve-hofwall {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .35rem;
-}
-.cve-hof {
-  padding: .24rem .65rem;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: .8125rem;
-  font-weight: 600;
+.about-links a {
   color: var(--text);
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
 }
-a.cve-hof:hover {
-  background: #d6e6ea;
-  border-color: var(--accent);
+.about-links a:hover {
   color: var(--accent);
-  text-decoration: none;
+  text-decoration-color: currentColor;
 }
-/* 没有可核验外链的致谢：不伪装成链接 */
-.cve-hof.is-static { cursor: default; color: var(--text-muted); }
-.cve-hof.is-static:hover { background: var(--bg); border-color: var(--border); color: var(--text-muted); }
-
-.cvewall-foot {
-  margin: 1.5rem 0 0;
-  font-size: .8125rem;
-  color: var(--text-muted);
-}
-.cvewall-empty { color: var(--text-muted); }
+.about-sep { margin: 0 .45rem; color: var(--text-muted); }
 
 /* ---- 标题 banner 背景图 ----
    只在 front-matter 里显式写了 `banner: /images/xxx.jpg` 时才加 --banner 类，
@@ -3479,8 +3425,7 @@ a.cve-hof:hover {
 
 /* 各种 hover 浅蓝底 (#d6e6ea) → 暗色 hover 底 */
 [data-theme="dark"] .aitools-drawer-btn:hover,
-[data-theme="dark"] .post-lang-toggle:hover,
-[data-theme="dark"] a.cve-hof:hover { background: #24343a; }
+[data-theme="dark"] .post-lang-toggle:hover { background: #24343a; }
 
 /* 淡青描边 (#d6e9ef)：订阅带 / 二维码框 / 侧栏小组件 / 分隔虚线 → 暗色描边 */
 [data-theme="dark"] .aitools-subscribe,
