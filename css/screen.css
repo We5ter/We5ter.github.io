@@ -5115,10 +5115,6 @@ html:not([data-lang="en"]) .hnr-media.has-image.is-zh-broken .hnr-media-fallback
   font-weight: 700;
   line-height: 1.38;
   letter-spacing: -.01em;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .hnr-story-title a { color: var(--text); }
 .hnr-story-title a:hover { color: var(--accent); text-decoration: none; }
