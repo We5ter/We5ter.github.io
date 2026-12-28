@@ -91,8 +91,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798483186066" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798483186066" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798486171663" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798486171663" />
 
   <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
   <link rel="canonical" href="https://we5ter.github.io/ai-security-news/cisco-sec-ace-benchmark/" />
@@ -143,7 +143,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798483186066" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798486171663" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -179,7 +179,7 @@
           <span class="i18n-zh">的自留地</span>
           <span class="i18n-en">&#39;s Space</span>
         </a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         <ul class="visible-links" id="nav-links">
           <li class="masthead__menu-item"><a href="/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
           <li class="masthead__menu-item"><a href="/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
@@ -394,7 +394,12 @@
 
 <article class="post post-detail">
   
-  <header class="article-header article-header--banner" style="background-image:url(/images/banners/cisco-sec-ace-benchmark-banner.jpg)">
+  <header class="article-header article-header--cover">
+    
+    <figure class="article-cover">
+      <img class="article-cover-img" src="/images/banners/cisco-sec-ace-benchmark-banner.jpg" alt="" width="1200" height="630" loading="eager" decoding="async">
+    </figure>
+    
     
     <p class="article-kicker">AI SECURITY NEWS</p>
     <h1 class="post-title">Cisco Foundation AI 发布 Sec-ACE 开源安全 Agent 基准</h1>
@@ -551,19 +556,15 @@
 
 
 
-<!-- Post Navigation: Previous / Next -->
-<nav class="post-nav">
+<nav class="post-nav post-nav--news">
   
-  <a class="post-nav-prev" href="/en/ai-security-news/cisco-sec-ace-benchmark/">
+  <a class="post-nav-prev" href="/ai-security-news/eu-ai-act-nudification-ban/">
     <span class="post-nav-label">&larr; <span class="i18n-zh">上一篇</span><span class="i18n-en">Previous</span></span>
-    <span class="post-nav-title">Cisco Foundation AI Releases Sec-ACE, an Open Benchmark for Security Agents</span>
+    <span class="post-nav-title">欧盟 AI 法案「去衣」禁令生效：应用商店与搜索引擎面临 DSA 质询</span>
   </a>
   
   
-  <a class="post-nav-next" href="/en/ai-tools/promptmap/">
-    <span class="post-nav-label"><span class="i18n-zh">下一篇</span><span class="i18n-en">Next</span> &rarr;</span>
-    <span class="post-nav-title">promptmap: A Prompt Injection Scanner with Separated Attack and Judgment</span>
-  </a>
+  <span class="post-nav-placeholder"></span>
   
 </nav>
 
@@ -892,7 +893,8 @@
   var links  = document.getElementById('nav-links');
   if (toggle && links) {
     toggle.addEventListener('click', function() {
-      links.classList.toggle('is-open');
+      var open = links.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
 
