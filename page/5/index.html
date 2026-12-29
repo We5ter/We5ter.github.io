@@ -91,8 +91,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798513536414" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798513536414" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798513985849" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798513985849" />
 
   <!-- Canonical + hreflang：有中英兄弟页的文章互指；单 URL 双语页面自引用 -->
   <link rel="canonical" href="https://we5ter.github.io/page/5/" />
@@ -130,7 +130,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798513536414" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798513985849" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -1555,6 +1555,58 @@
       <span class="portal-promo-cta"><span class="i18n-zh">查看作品索引</span><span class="i18n-en">View all works</span> <span aria-hidden="true">&rarr;</span></span>
     </a>
   </section>
+<script>
+(function () {
+  var imgs = document.querySelectorAll('#portal-feed .pf-thumb-img');
+  if (!imgs.length) return;
+  function isLowContrast(img) {
+    try {
+      var c = document.createElement('canvas');
+      c.width = 24;
+      c.height = 14;
+      var ctx = c.getContext('2d');
+      if (!ctx) return false;
+      ctx.drawImage(img, 0, 0, 24, 14);
+      var d = ctx.getImageData(0, 0, 24, 14).data;
+      var n = 0, sum = 0, sumSq = 0, bright = 0;
+      for (var i = 0; i < d.length; i += 4) {
+        var l = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+        sum += l;
+        sumSq += l * l;
+        n++;
+        if (l > 235) bright++;
+      }
+      var mean = sum / n;
+      var std = Math.sqrt(Math.max(0, sumSq / n - mean * mean));
+      return bright / n > 0.9 && std < 20;
+    } catch (e) {
+      return false;
+    }
+  }
+  function mark(img, failed) {
+    var thumb = img.parentNode;
+    if (failed) {
+      img.classList.add('pf-thumb-img--error');
+      if (thumb && thumb.classList) thumb.classList.add('pf-thumb--fallback');
+      return;
+    }
+    if (!img.naturalWidth) return;
+    if (isLowContrast(img)) {
+      img.classList.add('pf-thumb-img--lowcontrast');
+      if (thumb && thumb.classList) thumb.classList.add('pf-thumb--lowcontrast');
+    }
+  }
+  Array.prototype.forEach.call(imgs, function (img) {
+    if (img.complete) {
+      if (img.naturalWidth) mark(img, false);
+      else mark(img, true);
+    } else {
+      img.addEventListener('load', function () { mark(img, false); });
+      img.addEventListener('error', function () { mark(img, true); });
+    }
+  });
+})();
+</script>
 
 
     </div>

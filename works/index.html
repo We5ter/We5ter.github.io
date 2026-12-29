@@ -95,8 +95,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798513536371" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798513536371" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798513985600" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798513985600" />
 
   <!-- Canonical + hreflang：有中英兄弟页的文章互指；单 URL 双语页面自引用 -->
   <link rel="canonical" href="https://we5ter.github.io/works/" />
@@ -134,7 +134,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798513536371" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798513985600" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -820,9 +820,34 @@
     if (emptyEl) emptyEl.hidden = shown !== 0;
   }
 
+  var known = sections.map(function (sec) { return sec.getAttribute('data-works-section'); });
+
+  function normalizeHash(raw) {
+    var h = String(raw || '').replace(/^#/, '');
+    if (h === 'repos') h = 'repositories';
+    if (h === '' || h === 'works' || h === 'all') return 'all';
+    return known.indexOf(h) !== -1 ? h : 'all';
+  }
+
+  function syncFromLocation() {
+    var filter = normalizeHash(location.hash);
+    applySection(filter);
+    var target = filter === 'all' ? root : document.getElementById(filter);
+    if (target && target.scrollIntoView) target.scrollIntoView();
+  }
+
   tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      applySection(tab.getAttribute('data-works-filter') || 'all');
+    tab.addEventListener('click', function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      var filter = tab.getAttribute('data-works-filter') || 'all';
+      applySection(filter);
+      var href = tab.getAttribute('href') || ('#' + (filter === 'all' ? 'works' : filter));
+      if (location.hash !== href) {
+        if (window.history && history.pushState) history.pushState(null, '', href);
+        else location.hash = href;
+      }
+      var target = filter === 'all' ? root : document.getElementById(filter);
+      if (target && target.scrollIntoView) target.scrollIntoView();
     });
   });
   chips.forEach(function (chip) {
@@ -831,17 +856,15 @@
     });
   });
 
-  var hash = String(location.hash || '').replace(/^#/, '');
-  if (hash === 'repos') hash = 'repositories';
-  var known = sections.map(function (sec) { return sec.getAttribute('data-works-section'); });
-  if (known.indexOf(hash) !== -1) {
-    applySection(hash);
-    var target = document.getElementById(hash);
-    if (target) window.requestAnimationFrame(function () { target.scrollIntoView(); });
-  } else {
-    applySection('all');
+  var initialFilter = normalizeHash(location.hash);
+  applySection(initialFilter);
+  if (initialFilter !== 'all') {
+    var initialTarget = document.getElementById(initialFilter);
+    if (initialTarget) window.requestAnimationFrame(function () { initialTarget.scrollIntoView(); });
   }
   applyTag('');
+  window.addEventListener('hashchange', syncFromLocation);
+  window.addEventListener('popstate', syncFromLocation);
 })();
 </script>
 

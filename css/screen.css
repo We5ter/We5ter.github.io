@@ -5692,6 +5692,10 @@ body.layout-works .page-content { width: 100%; min-width: 0; }
 [data-theme="dark"] .works-chip.is-active,
 [data-theme="dark"] .works-tab.is-active .works-tab-count { color: #0c2229; }
 
+@media (max-width: 860px) {
+  .works-post-list .post { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+}
+
 @media (max-width: 700px) {
   body.layout-works #main { padding: 1.25rem 1rem 3rem; }
   .works-hero { padding: 1.7rem 1.3rem 1.5rem; }
@@ -5909,6 +5913,8 @@ html[data-lang="en"] .pf-thumb-img--solo { display: block; }
   letter-spacing: .14em;
   color: rgba(255, 255, 255, .28);
 }
+html[data-lang] .pf-thumb .pf-thumb-img--lowcontrast,
+html[data-lang] .pf-thumb .pf-thumb-img--error { display: none; }
 .pf-body { flex: 1 1 auto; min-width: 0; }
 .pf-meta {
   display: flex;
