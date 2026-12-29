@@ -91,11 +91,17 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798487567734" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798487567734" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798512266175" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798512266175" />
 
-  <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
+  <!-- Canonical + hreflang：有中英兄弟页的文章互指；单 URL 双语页面自引用 -->
   <link rel="canonical" href="https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/" />
+  
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/" />
+  <link rel="alternate" hreflang="en" href="https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/" />
+  <link rel="alternate" hreflang="x-default" href="https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/" />
+  
   
 
   <!-- Open Graph / Twitter Card -->
@@ -105,12 +111,14 @@
   <meta property="og:description" content="Mature turnkey pentest agents, plus foundational frameworks you can build your own on. The interesting parts are the orchestration — roles, state graphs, blackboards — and the stopping condition: what makes it believe it is done." />
   <meta property="og:url" content="https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/" />
   <meta property="og:image" content="https://we5ter.github.io/images/static/wester-og.png" />
+  <meta property="og:image:alt" content="AI 红队测试框架与 Agent | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI 红队测试框架与 Agent | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
   <meta name="twitter:description" content="Mature turnkey pentest agents, plus foundational frameworks you can build your own on. The interesting parts are the orchestration — roles, state graphs, blackboards — and the stopping condition: what makes it believe it is done." />
   <meta name="twitter:image" content="https://we5ter.github.io/images/static/wester-og.png" />
+  <meta name="twitter:image:alt" content="AI 红队测试框架与 Agent | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
   
 
   
@@ -122,7 +130,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798487567734" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798512266175" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -140,7 +148,7 @@
   
 
   <!-- Structured data (schema.org) -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}},{"@type":"CollectionPage","@id":"https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/#collection","url":"https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/","name":"AI 红队测试框架与 Agent | 西风微雨 · Wester's blog — Security Research & AI Tooling","description":"Mature turnkey pentest agents, plus foundational frameworks you can build your own on. The interesting parts are the orchestration — roles, state graphs, blackboards — and the stopping condition: what makes it believe it is done.","image":"https://we5ter.github.io/images/static/wester-og.png","inLanguage":["en","zh-CN"],"isPartOf":{"@id":"https://we5ter.github.io/#website"},"mainEntity":{"@id":"https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/#tool-list"}},{"@type":"ItemList","@id":"https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/#tool-list","name":"AI 红队测试框架与 Agent | 西风微雨 · Wester's blog — Security Research & AI Tooling","description":"Mature turnkey pentest agents, plus foundational frameworks you can build your own on. The interesting parts are the orchestration — roles, state graphs, blackboards — and the stopping condition: what makes it believe it is done.","numberOfItems":10,"isPartOf":{"@id":"https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/#collection"},"itemListElement":[{"@type":"ListItem","position":1,"url":"https://we5ter.github.io/ai-tools/scam/","name":"29. SCAM","description":"1Password's open-source security benchmark for AI agents: 30 workplace scenarios, 9 threat categories and 10 simulated tools test whether an agent spots phishing, scams and credential leaks during normal tasks; in official v0.1, one 4.7 KB plain-text skill lifts the 8-model average from 59.1% to 97."},{"@type":"ListItem","position":2,"url":"https://we5ter.github.io/ai-tools/aida/","name":"27. AIDA","description":"No agent loop of its own — it builds the working environment instead: Claude Code / Codex / Kimi / Qwen wired to 21 MCP tools, a workspace bind-mounted between host and container, and a 203-line pentest playbook; findings become cards carrying commands and raw output, while CVSS 4.0 means the model "},{"@type":"ListItem","position":3,"url":"https://we5ter.github.io/ai-tools/promptmap/","name":"26. promptmap","description":"Dual-LLM prompt injection scanner: one LLM attacks, another judges, plus an n-gram programmatic layer catches verbatim system prompt leaks; 50+ YAML rules cover six attack surfaces (prompt stealing / jailbreak / distraction / harmful / hate / social bias)"},{"@type":"ListItem","position":4,"url":"https://we5ter.github.io/ai-tools/deepteam/","name":"23. DeepTeam","description":"Red teaming and production guardrails in one framework: one LLM writes the attacks, another judges each case, failures carry CVSS — and the bias/PII/prompt injection the tests surface get blocked live by 7 guards"},{"@type":"ListItem","position":5,"url":"https://we5ter.github.io/ai-tools/dark-moon/","name":"10. Dark-Moon","description":"Real IPs, hosts, URLs and credentials become deterministic local placeholders, restored only at tool-execution time: an autonomous pentest platform with 50 specialist agents and 140+ real tools"},{"@type":"ListItem","position":6,"url":"https://we5ter.github.io/ai-tools/luan1ao-agent/","name":"9. LuaN1ao","description":"Pinning every pentest finding to evidence: Planner-Executor-Observer roles + three graph separations + an enforced Evidence → Hypothesis → Vulnerability → Exploit chain"},{"@type":"ListItem","position":7,"url":"https://we5ter.github.io/ai-tools/pentagi-autonomous-pentest-platform/","name":"4. PentAGI","description":"A fully autonomous pentesting platform: 20+ tools in a Docker sandbox, 13 specialized agent roles, and four supervision gates to stop runaway runs"},{"@type":"ListItem","position":8,"url":"https://we5ter.github.io/ai-tools/cairn-state-space-search/","name":"3. Cairn","description":"A general state-space search engine: no roles, no workflows — hand it an origin and a goal and let agents find the path on a shared blackboard"},{"@type":"ListItem","position":9,"url":"https://we5ter.github.io/ai-tools/shannon-ai-pentester/","name":"2. Shannon","description":"An AI pentesting agent: read the source, map attack paths, then prove every finding with a real exploit — no PoC, no report."},{"@type":"ListItem","position":10,"url":"https://we5ter.github.io/ai-tools/cyberstrikeai-ai-native-security-hub/","name":"1. CyberStrikeAI","description":"An AI-native security execution hub: turns natural-language intent into governed action and bakes evidence into reusable operational memory."}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://we5ter.github.io/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://we5ter.github.io/#organization","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","url":"https://we5ter.github.io/","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","logo":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"Person","@id":"https://we5ter.github.io/#person","name":"Wester","url":"https://we5ter.github.io/about/","jobTitle":"Security Researcher","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"CollectionPage","@id":"https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/#collection","url":"https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/","name":"AI 红队测试框架与 Agent | 西风微雨 · Wester's blog — Security Research & AI Tooling","description":"Mature turnkey pentest agents, plus foundational frameworks you can build your own on. The interesting parts are the orchestration — roles, state graphs, blackboards — and the stopping condition: what makes it believe it is done.","image":"https://we5ter.github.io/images/static/wester-og.png","inLanguage":["en","zh-CN"],"isPartOf":{"@id":"https://we5ter.github.io/#website"},"mainEntity":{"@id":"https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/#tool-list"}},{"@type":"ItemList","@id":"https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/#tool-list","name":"AI 红队测试框架与 Agent | 西风微雨 · Wester's blog — Security Research & AI Tooling","description":"Mature turnkey pentest agents, plus foundational frameworks you can build your own on. The interesting parts are the orchestration — roles, state graphs, blackboards — and the stopping condition: what makes it believe it is done.","numberOfItems":10,"isPartOf":{"@id":"https://we5ter.github.io/ai-tools/cat/ai-red-teaming-frameworks-agents/#collection"},"itemListElement":[{"@type":"ListItem","position":1,"url":"https://we5ter.github.io/ai-tools/scam/","name":"29. SCAM","description":"1Password's open-source security benchmark for AI agents: 30 workplace scenarios, 9 threat categories and 10 simulated tools test whether an agent spots phishing, scams and credential leaks during normal tasks; in official v0.1, one 4.7 KB plain-text skill lifts the 8-model average from 59.1% to 97."},{"@type":"ListItem","position":2,"url":"https://we5ter.github.io/ai-tools/aida/","name":"27. AIDA","description":"No agent loop of its own — it builds the working environment instead: Claude Code / Codex / Kimi / Qwen wired to 21 MCP tools, a workspace bind-mounted between host and container, and a 203-line pentest playbook; findings become cards carrying commands and raw output, while CVSS 4.0 means the model "},{"@type":"ListItem","position":3,"url":"https://we5ter.github.io/ai-tools/promptmap/","name":"26. promptmap","description":"Dual-LLM prompt injection scanner: one LLM attacks, another judges, plus an n-gram programmatic layer catches verbatim system prompt leaks; 50+ YAML rules cover six attack surfaces (prompt stealing / jailbreak / distraction / harmful / hate / social bias)"},{"@type":"ListItem","position":4,"url":"https://we5ter.github.io/ai-tools/deepteam/","name":"23. DeepTeam","description":"Red teaming and production guardrails in one framework: one LLM writes the attacks, another judges each case, failures carry CVSS — and the bias/PII/prompt injection the tests surface get blocked live by 7 guards"},{"@type":"ListItem","position":5,"url":"https://we5ter.github.io/ai-tools/dark-moon/","name":"10. Dark-Moon","description":"Real IPs, hosts, URLs and credentials become deterministic local placeholders, restored only at tool-execution time: an autonomous pentest platform with 50 specialist agents and 140+ real tools"},{"@type":"ListItem","position":6,"url":"https://we5ter.github.io/ai-tools/luan1ao-agent/","name":"9. LuaN1ao","description":"Pinning every pentest finding to evidence: Planner-Executor-Observer roles + three graph separations + an enforced Evidence → Hypothesis → Vulnerability → Exploit chain"},{"@type":"ListItem","position":7,"url":"https://we5ter.github.io/ai-tools/pentagi-autonomous-pentest-platform/","name":"4. PentAGI","description":"A fully autonomous pentesting platform: 20+ tools in a Docker sandbox, 13 specialized agent roles, and four supervision gates to stop runaway runs"},{"@type":"ListItem","position":8,"url":"https://we5ter.github.io/ai-tools/cairn-state-space-search/","name":"3. Cairn","description":"A general state-space search engine: no roles, no workflows — hand it an origin and a goal and let agents find the path on a shared blackboard"},{"@type":"ListItem","position":9,"url":"https://we5ter.github.io/ai-tools/shannon-ai-pentester/","name":"2. Shannon","description":"An AI pentesting agent: read the source, map attack paths, then prove every finding with a real exploit — no PoC, no report."},{"@type":"ListItem","position":10,"url":"https://we5ter.github.io/ai-tools/cyberstrikeai-ai-native-security-hub/","name":"1. CyberStrikeAI","description":"An AI-native security execution hub: turns natural-language intent into governed action and bakes evidence into reusable operational memory."}]}]}</script>
 <link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
 </head>
 
@@ -160,9 +168,7 @@
         </a>
         <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         <ul class="visible-links" id="nav-links">
-          <li class="masthead__menu-item"><a href="/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
-          <li class="masthead__menu-item"><a href="/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
-          <li class="masthead__menu-item"><a href="/#repositories"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
+          <li class="masthead__menu-item"><a href="/works/"><span class="i18n-zh">作品</span><span class="i18n-en">Works</span></a></li>
           <li class="masthead__menu-item"><a href="/about/"><span class="i18n-zh">关于我</span><span class="i18n-en">About Me</span></a></li>
           <li class="masthead__menu-item"><a href="/contact/"><span class="i18n-zh">联系我</span><span class="i18n-en">Contact</span></a></li>
           <li class="masthead__menu-item nav-ai-item">
@@ -950,9 +956,10 @@
         <nav class="footer-col" aria-label="Footer site navigation">
           <h4 class="footer-col-title"><span class="i18n-zh">站点</span><span class="i18n-en">Site</span></h4>
           <ul>
-            <li><a href="/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
-            <li><a href="/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
-            <li><a href="/#repositories"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
+            <li><a href="/works/"><span class="i18n-zh">作品集</span><span class="i18n-en">Works</span></a></li>
+            <li><a href="/works/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
+            <li><a href="/works/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
+            <li><a href="/works/#repositories"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
             <li><a href="/about/"><span class="i18n-zh">关于我</span><span class="i18n-en">About Me</span></a></li>
           </ul>
         </nav>
@@ -1723,6 +1730,17 @@
 
   var trigger = document.getElementById('nav-search');
   if (trigger) trigger.addEventListener('click', open);
+
+  // SearchAction 目标：/?q=关键词 直接拉起搜索面板并预填，
+  // 让 JSON-LD 里的 SearchAction 对应真实可用的搜索入口。
+  try {
+    var q0 = new URLSearchParams(location.search).get('q');
+    if (q0) {
+      open();
+      input.value = q0;
+      draw();
+    }
+  } catch (e) {}
 })();
 </script>
 

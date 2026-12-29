@@ -1,14 +1,46 @@
-# Scanners-Box 每日 AI 安全工具 (Scanners-Box Daily AI Security Tools)
+# 西风微雨 · Wester's blog — Security Research, AI Tools & Open Source
 
+> 安全研究员的个人站点：技术博客、AI 安全新闻、Scanners-Box 每日 AI 安全工具、学术演讲与开源项目。
+> Personal site of a security researcher: technical blog posts, AI security news, the Scanners-Box daily AI security tool directory, conference talks and open-source projects.
 > 面向极客、企业与 AI 智能体的全域开源网络安全工具矩阵：每天精选一个开源 AI 安全工具，附中英文深度点评、能力短板与适用边界。
 > The Ultimate Open-Source Security Arsenal for Hackers, Enterprises, and AI Agents: one curated open-source AI security tool per day, with in-depth bilingual notes, honest caveats and fitness boundaries.
 
 本文件为 AI/LLM 爬虫提供站点结构摘要。完整站点地图见 https://we5ter.github.io/sitemap.xml。
 This file summarizes the site structure for AI/LLM crawlers. Full sitemap: https://we5ter.github.io/sitemap.xml.
 
+## 站点与作品 / Site & Works
+
+- [作品索引 / Works — Blog, Talks & Open Source](https://we5ter.github.io/works/): 技术博客、学术演讲与开源项目的完整索引。The complete index of technical writing, conference talks and open-source work.
+- [博客 / Blog](https://we5ter.github.io/works/#blog): 安全技术笔记、漏洞分析与研究记录。Security notes, vulnerability analysis and research logs.
+- [学术演讲 / Talks](https://we5ter.github.io/works/#talks): 会议演讲、技术分享与幻灯片。Conference presentations, technical sharing and slides.
+- [开源项目 / Open Source](https://we5ter.github.io/works/#repositories): 开源安全工具与研究项目。Open-source security tools and research projects.
+- [关于我 / About](https://we5ter.github.io/about/): 作者简介与研究方向。About the author and research focus.
+- [联系我 / Contact](https://we5ter.github.io/contact/): 联系方式与合作入口。Contact information.
+
 ## 工具目录 / Directory
 
 - [每日 AI 安全工具总览 / Daily AI Security Tools index](https://we5ter.github.io/ai-tools/): 全部已发布期号，支持分类筛选、按日期/热度/GitHub star 排序与全文搜索。All published issues with category filters, date/trending/star sorting and full-text search.
+
+## 技术博客 / Technical Blog
+
+- [CVE-2020-16040:Analysis of Chromium V8 engine integer overflow vulnerability](https://we5ter.github.io/blogs/CVE-2020-16040/) — 2024-08-08
+- [Roundcube 1.2.2: Command Execution via Email](https://we5ter.github.io/blogs/roundcube-122-command-execution-via-email/) — 2019-05-18
+- [一个曾经的 Zabbix SQL 注入漏洞分析](https://we5ter.github.io/blogs/zabbix-jsrpc-sqli-analysis/) — 2019-05-18
+- [如何在 Typora 编辑器上实现远程命令执行](https://we5ter.github.io/blogs/typora-rce-via-iframe-sandbox/) — 2018-12-19
+- [威胁快讯 | 腾讯 Tencent Blade Team 首度公开，恶意代码威胁全球摄像头](https://we5ter.github.io/blogs/peekaboo-cve-2018-1149-camera-malware/) — 2018-09-26
+- [Local file inclusion in cmsmadesimple <=2.2.1](https://we5ter.github.io/blogs/local-file-inclusion-in-cmsmadesimple/) — 2017-05-22
+- [(CVE-2017-2500)Address bar spoofing on macOS Safari](https://we5ter.github.io/blogs/cve-2017-2500/) — 2017-02-25
+- [phpMyAdmin SQL注入漏洞(CVE-2016-5703)分析](https://we5ter.github.io/blogs/phpmyadmin-sql-injection-cve-2016-5703/) — 2016-08-24
+
+## 学术演讲 / Talks
+
+- [A New Era of One-Click Attacks: How to Break Install-Less Apps](https://we5ter.github.iofiles/bh-2021-one-click-attacks.pdf) — Black Hat Asia 2021 · Zhiyang Zeng (@Wester)
+- [Safari Adventure: A Dive into Apple Browser Internals](https://we5ter.github.iofiles/poc-2019-safari-adventure.pdf) — PowerOfCommunity Korea 2019 · Zhiyang Zeng (@Wester)
+- [猫鼠游戏： 持续渗透中的高级命令混淆对抗](https://we5ter.github.iofiles/cis-2019-cat-mouse-game.pdf) — FreeBuf CIS 2019 · Yao Zhang & Zhiyang Zeng
+
+## 开源项目 / Open Source
+
+- [Scanners-Box](https://github.com/We5ter/Scanners-Box): 面向极客、企业与 AI 智能体的全域开源网络安全工具矩阵 · The Ultimate Open-Source Security Arsenal for Hackers, Enterprises, and AI Agents · GitHub stars: 9.1k
 
 ## AI 安全新闻 / AI Security News
 

@@ -91,11 +91,17 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798487567726" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798487567726" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798512266170" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798512266170" />
 
-  <!-- Canonical + hreflang（有中英兄弟页的文章才发 hreflang）-->
+  <!-- Canonical + hreflang：有中英兄弟页的文章互指；单 URL 双语页面自引用 -->
   <link rel="canonical" href="https://we5ter.github.io/tags/AI-Regulation/" />
+  
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://we5ter.github.io/tags/AI-Regulation/" />
+  <link rel="alternate" hreflang="en" href="https://we5ter.github.io/tags/AI-Regulation/" />
+  <link rel="alternate" hreflang="x-default" href="https://we5ter.github.io/tags/AI-Regulation/" />
+  
   
 
   <!-- Open Graph / Twitter Card -->
@@ -105,12 +111,14 @@
   <meta property="og:description" content="Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance." />
   <meta property="og:url" content="https://we5ter.github.io/tags/AI-Regulation/" />
   <meta property="og:image" content="https://we5ter.github.io/images/static/wester-og.png" />
+  <meta property="og:image:alt" content="西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
   <meta name="twitter:description" content="Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance." />
   <meta name="twitter:image" content="https://we5ter.github.io/images/static/wester-og.png" />
+  <meta name="twitter:image:alt" content="西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
   
 
   
@@ -122,7 +130,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798487567726" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798512266170" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -140,7 +148,7 @@
   
 
   <!-- Structured data (schema.org) -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#publisher"}},{"@type":"Person","@id":"https://we5ter.github.io/#publisher","name":"Wester","url":"https://we5ter.github.io/","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://we5ter.github.io/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://we5ter.github.io/#organization","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","url":"https://we5ter.github.io/","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","logo":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"Person","@id":"https://we5ter.github.io/#person","name":"Wester","url":"https://we5ter.github.io/about/","jobTitle":"Security Researcher","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]}]}</script>
 <link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
 </head>
 
@@ -160,9 +168,7 @@
         </a>
         <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         <ul class="visible-links" id="nav-links">
-          <li class="masthead__menu-item"><a href="/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
-          <li class="masthead__menu-item"><a href="/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
-          <li class="masthead__menu-item"><a href="/#repositories"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
+          <li class="masthead__menu-item"><a href="/works/"><span class="i18n-zh">作品</span><span class="i18n-en">Works</span></a></li>
           <li class="masthead__menu-item"><a href="/about/"><span class="i18n-zh">关于我</span><span class="i18n-en">About Me</span></a></li>
           <li class="masthead__menu-item"><a href="/contact/"><span class="i18n-zh">联系我</span><span class="i18n-en">Contact</span></a></li>
           <li class="masthead__menu-item nav-ai-item">
@@ -386,9 +392,10 @@
         <nav class="footer-col" aria-label="Footer site navigation">
           <h4 class="footer-col-title"><span class="i18n-zh">站点</span><span class="i18n-en">Site</span></h4>
           <ul>
-            <li><a href="/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
-            <li><a href="/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
-            <li><a href="/#repositories"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
+            <li><a href="/works/"><span class="i18n-zh">作品集</span><span class="i18n-en">Works</span></a></li>
+            <li><a href="/works/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
+            <li><a href="/works/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
+            <li><a href="/works/#repositories"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
             <li><a href="/about/"><span class="i18n-zh">关于我</span><span class="i18n-en">About Me</span></a></li>
           </ul>
         </nav>
@@ -1159,6 +1166,17 @@
 
   var trigger = document.getElementById('nav-search');
   if (trigger) trigger.addEventListener('click', open);
+
+  // SearchAction 目标：/?q=关键词 直接拉起搜索面板并预填，
+  // 让 JSON-LD 里的 SearchAction 对应真实可用的搜索入口。
+  try {
+    var q0 = new URLSearchParams(location.search).get('q');
+    if (q0) {
+      open();
+      input.value = q0;
+      draw();
+    }
+  } catch (e) {}
 })();
 </script>
 
