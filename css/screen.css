@@ -2929,22 +2929,6 @@ a.aitools-cat:hover { text-decoration: none; filter: brightness(.92); }
   font-size: .76rem;
   color: var(--text-muted);
 }
-.about-cve-groups { margin: 0; }
-.about-cve-row {
-  display: grid;
-  grid-template-columns: 2.85rem minmax(0, 1fr);
-  gap: .25rem .75rem;
-  padding: .42rem 0;
-  border-top: 1px solid var(--border);
-}
-.about-cve-row:last-child { border-bottom: 1px solid var(--border); }
-.about-cve-year {
-  font-family: var(--font-mono);
-  font-size: .72rem;
-  line-height: 1.55;
-  color: var(--text-muted);
-  padding-top: .08rem;
-}
 .about-cve-list {
   display: flex;
   flex-wrap: wrap;
