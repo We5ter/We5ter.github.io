@@ -190,7 +190,7 @@ th { background: var(--bg-soft); font-weight: 600; }
 html[data-lang="en"] .i18n-zh { display: none; }
 html[data-lang="en"] .i18n-en { display: inline; }
 
-.lang-toggle-item { display: flex; align-items: center; margin-left: 8.25rem; }
+.lang-toggle-item { display: flex; align-items: center; }
 .lang-toggle {
   padding: .3rem .55rem;
   background: none;
@@ -2859,8 +2859,10 @@ a.aitools-cat:hover { text-decoration: none; filter: brightness(.92); }
 /* 桌面端收紧列间距与左右内边距，保留 15px 字号，让中英文导航都能单行显示 */
 @media (min-width: 861px) {
   .site-nav { gap: 1rem; }
-  .visible-links { gap: .2rem; }
+  /* 导航占满页头剩余宽度，工具组用 auto 外边距贴齐内容右缘（首页即下方内容容器右缘） */
+  .visible-links { flex: 1 1 auto; gap: .2rem; }
   .masthead__menu-item > a { padding: .5rem .65rem; }
+  .lang-toggle-item { margin-left: auto; }
 }
 /* 汉堡菜单之上、1040px 以下：英文文案比中文长一截，默认间距下最后一组
    按钮会被挤到第二行、贴着左边，看着像错位。收紧间距和字号保证单行。 */
