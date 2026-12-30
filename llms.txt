@@ -46,6 +46,9 @@ This file summarizes the site structure for AI/LLM crawlers. Full sitemap: https
 
 - [AI 安全新闻专栏 / AI Security News desk](https://we5ter.github.io/ai-security-news/): 大模型、AI 智能体与 AI 基础设施的安全新闻、漏洞披露、攻防研究与产业动态。Bilingual AI security newsroom covering vulnerabilities, offense & defense research, policy and industry moves across LLMs, AI agents and AI infrastructure.
 
+- [Google 披露 Gemini 测试环境遭入侵，两款模型代码被复制](https://we5ter.github.io/ai-security-news/google-gemini-testing-environment-exfiltration/) (EN: https://we5ter.github.io/en/ai-security-news/google-gemini-testing-environment-exfiltration/) — 2026-12-29
+- [Rein 研究：Amazon Health AI 助手可被诱导泄露内部指令并调用工具](https://we5ter.github.io/ai-security-news/amazon-health-ai-agent-rein-research/) (EN: https://we5ter.github.io/en/ai-security-news/amazon-health-ai-agent-rein-research/) — 2026-12-28
+- [Mistral 承认 Vibe 云沙箱遭未授权访问，源码与密钥可能暴露](https://we5ter.github.io/ai-security-news/mistral-vibe-sandbox-breach/) (EN: https://we5ter.github.io/en/ai-security-news/mistral-vibe-sandbox-breach/) — 2026-12-28
 - [Ivanti 云 ITSM 遭 AI 驱动攻击全面下线，客户集成凭据泄露](https://we5ter.github.io/ai-security-news/ivanti-itsm-ai-driven-attack/) (EN: https://we5ter.github.io/en/ai-security-news/ivanti-itsm-ai-driven-attack/) — 2026-12-23
 - [Google DeepMind 为 AI Agent 引入实时安全监督 Agent](https://we5ter.github.io/ai-security-news/deepmind-security-oversight-agent/) (EN: https://we5ter.github.io/en/ai-security-news/deepmind-security-oversight-agent/) — 2026-12-21
 - [Palo Alto Networks 宣布收购 Clutch Security，补强 AI Agent 身份安全](https://we5ter.github.io/ai-security-news/palo-alto-clutch-security/) (EN: https://we5ter.github.io/en/ai-security-news/palo-alto-clutch-security/) — 2026-12-17
