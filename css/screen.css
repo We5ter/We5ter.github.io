@@ -2773,6 +2773,10 @@ a.aitools-cat:hover { text-decoration: none; filter: brightness(.92); }
   font-size: .875rem;
   color: #6b4e0a;
 }
+/* AI 安全新闻：免责声明放在「本文地址」之后（正文 → 原始来源 → 本文地址 → 免责声明） */
+.post-source + .post-disclaimer {
+  margin: 1.5rem 0 0;
+}
 .post-disclaimer-title { margin: 0 0 .4rem; font-weight: 700; }
 .post-disclaimer-list { margin: 0; padding-left: 1.15rem; }
 .post-disclaimer-list li { margin-bottom: .3rem; line-height: 1.6; }
