@@ -91,8 +91,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798644528847" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798644528847" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798648068558" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798648068558" />
 
   <!-- Canonical + hreflang：有中英兄弟页的文章互指；单 URL 双语页面自引用 -->
   <link rel="canonical" href="https://we5ter.github.io/ai-security-news/mistral-vibe-sandbox-breach/" />
@@ -121,7 +121,7 @@
   <meta name="twitter:image:alt" content="Mistral 承认 Vibe 云沙箱遭未授权访问，源码与密钥可能暴露 | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
   
   <meta property="article:published_time" content="2026-12-28T16:00:00.000Z" />
-  <meta property="article:modified_time" content="2026-12-30T04:02:23.263Z" />
+  <meta property="article:modified_time" content="2026-12-30T16:27:03.813Z" />
   <meta property="article:author" content="Wester" />
   
   <meta property="article:tag" content="Browser security" />
@@ -147,7 +147,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798644528847" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798648068558" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -165,7 +165,7 @@
   
 
   <!-- Structured data (schema.org) -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://we5ter.github.io/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://we5ter.github.io/#organization","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","url":"https://we5ter.github.io/","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","logo":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"Person","@id":"https://we5ter.github.io/#person","name":"Wester","url":"https://we5ter.github.io/about/","jobTitle":"Security Researcher","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"NewsArticle","@id":"https://we5ter.github.io/ai-security-news/mistral-vibe-sandbox-breach/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-security-news/mistral-vibe-sandbox-breach/"},"headline":"Mistral 承认 Vibe 云沙箱遭未授权访问，源码与密钥可能暴露","name":"Mistral 承认 Vibe 云沙箱遭未授权访问，源码与密钥可能暴露","description":"Mistral 12 月 24 日邮件通知部分 Vibe 用户：一名不明第三方访问了 11 月 3 日至 4 日创建、攻击期间仍活跃的少量云沙箱。沙箱内可能存有 GitHub 源码、上传文件、会话历史与密钥；公司称无法确认实际被复制的内容。","image":"https://we5ter.github.io/images/banners/mistral-vibe-sandbox-breach-banner.jpg","inLanguage":"zh-CN","datePublished":"2026-12-28T16:00:00.000Z","dateModified":"2026-12-30T04:02:23.263Z","author":{"@id":"https://we5ter.github.io/#person"},"publisher":{"@id":"https://we5ter.github.io/#organization"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety","url":"https://we5ter.github.io/ai-security-news/mistral-vibe-sandbox-breach/","isAccessibleForFree":true,"articleSection":"AI 安全新闻"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://we5ter.github.io/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://we5ter.github.io/#organization","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","url":"https://we5ter.github.io/","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","logo":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"Person","@id":"https://we5ter.github.io/#person","name":"Wester","url":"https://we5ter.github.io/about/","jobTitle":"Security Researcher","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"NewsArticle","@id":"https://we5ter.github.io/ai-security-news/mistral-vibe-sandbox-breach/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-security-news/mistral-vibe-sandbox-breach/"},"headline":"Mistral 承认 Vibe 云沙箱遭未授权访问，源码与密钥可能暴露","name":"Mistral 承认 Vibe 云沙箱遭未授权访问，源码与密钥可能暴露","description":"Mistral 12 月 24 日邮件通知部分 Vibe 用户：一名不明第三方访问了 11 月 3 日至 4 日创建、攻击期间仍活跃的少量云沙箱。沙箱内可能存有 GitHub 源码、上传文件、会话历史与密钥；公司称无法确认实际被复制的内容。","image":"https://we5ter.github.io/images/banners/mistral-vibe-sandbox-breach-banner.jpg","inLanguage":"zh-CN","datePublished":"2026-12-28T16:00:00.000Z","dateModified":"2026-12-30T16:27:03.813Z","author":{"@id":"https://we5ter.github.io/#person"},"publisher":{"@id":"https://we5ter.github.io/#organization"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety","url":"https://we5ter.github.io/ai-security-news/mistral-vibe-sandbox-breach/","isAccessibleForFree":true,"articleSection":"AI 安全新闻"}]}</script>
 <link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
 </head>
 
@@ -468,11 +468,11 @@
   
 
   <section class="post-content">
-    <p>12 月 24 日，Mistral AI 向部分 Vibe 用户发送邮件称，内部调查「刚刚确认」一名身份不明的第三方未经授权访问了有限数量的 Vibe 云沙箱。这些沙箱创建于 2026 年 11 月 3 日和 4 日；只有攻击期间仍活跃的沙箱可能被触及，此前或之后创建的沙箱，以及 11 月 4 日之后与 Vibe 共享的内容不受影响。法国媒体 Fuites Infos 公开了这封通知邮件，并附上邮件截图。</p>
+    <p>12 月 24 日，Mistral AI 向部分 Vibe 用户发送邮件称，内部调查「刚刚确认」一名身份不明的第三方<strong>未经授权访问了有限数量的 Vibe 云沙箱</strong>。这些沙箱创建于 2026 年 11 月 3 日和 4 日；只有攻击期间仍活跃的沙箱可能被触及，此前或之后创建的沙箱，以及 11 月 4 日之后与 Vibe 共享的内容不受影响。法国媒体 Fuites Infos 公开了这封通知邮件，并附上邮件截图。</p>
 <p>Vibe Code 与 Vibe Work 会在 Mistral 托管的临时隔离环境中运行任务，任务结束后即删除。Mistral 在邮件中表示，无法准确确认每个沙箱里有哪些数据，也无法确认实际被复制了什么；按用户的使用方式，可能包括 GitHub 仓库源码、上传到 Vibe 的文件、会话内容与历史，以及在环境中存放的密码、API 密钥和令牌。公司建议受影响用户撤销并更换相关凭据，并检查账号异常活动。</p>
 <p>12 月 27 日，Mistral 向法新社确认此事，称未授权访问在数小时内得到控制，被盗的系统凭据已撤销，受影响沙箱已停用，平台已加固并致歉。但公司未说明何时发现入侵、攻击者如何进入以及受影响用户数量；截至 27 日，其公开安全公告页没有这条记录——此时距那批沙箱活跃的 11 月 4 日已过去 50 天。</p>
 <p><img src="/images/posts/mistral-vibe-sandbox-breach-01.png" alt="Mistral Vibe 沙箱事件：时间线、可能暴露内容与自查步骤"></p>
-<p>编码 Agent 的沙箱里同时有代码和凭据：按 Vibe Code Web 文档，工作区以用户名义持有 GitHub 访问权限，范围限于用户选定的仓库，供应商被攻破时两者一起暴露。「临时、隔离、用完即删」并不等于安全边界，托管型 Agent 平台的信任边界与凭证生命周期需要重新评估。50 天的通知间隔与未披露的发现时间也让受影响用户难以判断是否被利用——GitHub 组织审计日志对 Git 事件仅保留 7 天，11 月初的记录在通知前早已过期。</p>
+<p>编码 Agent 的沙箱里同时有代码和凭据：按 Vibe Code Web 文档，工作区以用户名义持有 GitHub 访问权限，范围限于用户选定的仓库，供应商被攻破时两者一起暴露。<strong>「临时、隔离、用完即删」并不等于安全边界</strong>，托管型 Agent 平台的信任边界与凭证生命周期需要重新评估。50 天的通知间隔与未披露的发现时间也让受影响用户难以判断是否被利用——GitHub 组织审计日志对 Git 事件仅保留 7 天，11 月初的记录在通知前早已过期。</p>
 <h2 id="原始来源"><a href="#原始来源" class="headerlink" title="原始来源"></a>原始来源</h2><ul>
 <li><a target="_blank" rel="noopener" href="https://fuitesinfos.fr/article/2026-12-24-mistral-ai">Fuites Infos 报道（含通知邮件截图）</a></li>
 <li><a target="_blank" rel="noopener" href="https://mirlabs.fr/en/blog/mistral-ai-an-intruder-in-vibe-workspaces-in-early-november-users-told-on-december-24">MirLabs 报道</a></li>
