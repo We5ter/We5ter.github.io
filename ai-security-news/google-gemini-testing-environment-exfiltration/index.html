@@ -91,8 +91,8 @@
   
   <meta name="theme-color" content="#ffffff" />
   
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798597614290" />
-  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798597614290" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798601375689" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798601375689" />
 
   <!-- Canonical + hreflang：有中英兄弟页的文章互指；单 URL 双语页面自引用 -->
   <link rel="canonical" href="https://we5ter.github.io/ai-security-news/google-gemini-testing-environment-exfiltration/" />
@@ -121,7 +121,7 @@
   <meta name="twitter:image:alt" content="Google 披露 Gemini 测试环境遭入侵，两款模型代码被复制 | 西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
   
   <meta property="article:published_time" content="2026-12-29T18:00:00.000Z" />
-  <meta property="article:modified_time" content="2026-12-30T01:08:12.815Z" />
+  <meta property="article:modified_time" content="2026-12-30T03:29:01.121Z" />
   <meta property="article:author" content="Wester" />
   
   <meta property="article:tag" content="Browser security" />
@@ -147,7 +147,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- YOYO Theme Styles -->
-  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798597614290" />
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798601375689" />
   <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   
@@ -165,7 +165,7 @@
   
 
   <!-- Structured data (schema.org) -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://we5ter.github.io/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://we5ter.github.io/#organization","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","url":"https://we5ter.github.io/","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","logo":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"Person","@id":"https://we5ter.github.io/#person","name":"Wester","url":"https://we5ter.github.io/about/","jobTitle":"Security Researcher","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"NewsArticle","@id":"https://we5ter.github.io/ai-security-news/google-gemini-testing-environment-exfiltration/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-security-news/google-gemini-testing-environment-exfiltration/"},"headline":"Google 披露 Gemini 测试环境遭入侵，两款模型代码被复制","name":"Google 披露 Gemini 测试环境遭入侵，两款模型代码被复制","description":"Google 称 12 月 24 日至 25 日一名攻击者利用涉及员工凭据的漏洞进入托管 Gemini 的独立云端测试环境，复制了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 相关版本的代码。公司称未发现模型篡改，也没有客户、用户或训练数据被未经授权访问。","image":"https://we5ter.github.io/images/banners/google-gemini-testing-environment-exfiltration-banner.jpg","inLanguage":"zh-CN","datePublished":"2026-12-29T18:00:00.000Z","dateModified":"2026-12-30T01:08:12.815Z","author":{"@id":"https://we5ter.github.io/#person"},"publisher":{"@id":"https://we5ter.github.io/#organization"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety","url":"https://we5ter.github.io/ai-security-news/google-gemini-testing-environment-exfiltration/","isAccessibleForFree":true,"articleSection":"AI 安全新闻"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://we5ter.github.io/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://we5ter.github.io/#organization","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","url":"https://we5ter.github.io/","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","logo":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"Person","@id":"https://we5ter.github.io/#person","name":"Wester","url":"https://we5ter.github.io/about/","jobTitle":"Security Researcher","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"NewsArticle","@id":"https://we5ter.github.io/ai-security-news/google-gemini-testing-environment-exfiltration/#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://we5ter.github.io/ai-security-news/google-gemini-testing-environment-exfiltration/"},"headline":"Google 披露 Gemini 测试环境遭入侵，两款模型代码被复制","name":"Google 披露 Gemini 测试环境遭入侵，两款模型代码被复制","description":"Google 称 12 月 24 日至 25 日一名攻击者利用涉及员工凭据的漏洞进入托管 Gemini 的独立云端测试环境，复制了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 相关版本的代码。公司称未发现模型篡改，也没有客户、用户或训练数据被未经授权访问。","image":"https://we5ter.github.io/images/banners/google-gemini-testing-environment-exfiltration-banner.jpg","inLanguage":"zh-CN","datePublished":"2026-12-29T18:00:00.000Z","dateModified":"2026-12-30T03:29:01.121Z","author":{"@id":"https://we5ter.github.io/#person"},"publisher":{"@id":"https://we5ter.github.io/#organization"},"keywords":"Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety","url":"https://we5ter.github.io/ai-security-news/google-gemini-testing-environment-exfiltration/","isAccessibleForFree":true,"articleSection":"AI 安全新闻"}]}</script>
 <link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
 </head>
 
@@ -468,7 +468,7 @@
   
 
   <section class="post-content">
-    <h2 id="发生了什么"><a href="#发生了什么" class="headerlink" title="发生了什么"></a>发生了什么</h2><p>12 月 29 日，Google 在官方博客披露，12 月 24 日至 25 日，公司一个托管 Gemini 模型的独立云端测试环境遭未经授权访问。攻击者利用一处涉及员工凭据的漏洞，取得了两个已广泛提供的模型——Gemini 4 Hydrogen 与 Gemini 4 Carbon——相关版本的代码副本。Google 安全工程副总裁 Heather Adkins 与 Google Cloud CISO Chris Betz 联名发布说明，称安全团队已阻断攻击者对测试环境的访问，正与执法部门合作调查并追查攻击者。</p>
+    <p>12 月 29 日，Google 在官方博客披露，12 月 24 日至 25 日，公司一个托管 Gemini 模型的独立云端测试环境遭未经授权访问：攻击者利用一处涉及员工凭据的漏洞，取得了两个已广泛提供的模型——Gemini 4 Hydrogen 与 Gemini 4 Carbon——相关版本的代码副本。Google 安全工程副总裁 Heather Adkins 与 Google Cloud CISO Chris Betz 联名发布说明称，安全团队已阻断攻击者对测试环境的访问，正与执法部门合作调查并追查攻击者。</p>
 <p>Google 表示，目前没有迹象显示模型遭到篡改、存在内部人员参与，或客户、用户与训练数据被未经授权访问；也没有迹象表明攻击者接触了其他模型，包括尚未发布的下一代产品。当天，Alphabet 向美国证券交易委员会提交 8-K 表格，按 Item 1.05 报告了这起网络安全事件。</p>
 <p>Google 还称，更广泛地看，公司已发现多起试图访问、蒸馏或窃取 Google 及其他 AI 公司模型代码的行为，并以自动化检测、反蒸馏采样、快速账号处置，配合其安全 AI 框架（SAIF）的分层控制来应对。</p>
 <p><img src="/images/posts/google-gemini-testing-environment-exfiltration-01.png" alt="Google Gemini 测试环境入侵事件：时间线与已知事实"></p>
@@ -481,11 +481,6 @@
 <li><a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google 官方博客：Unauthorized exfiltration from a testing environment</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm">Alphabet Form 8-K（Item 1.05，2026-12-29）</a></li>
 <li><a target="_blank" rel="noopener" href="https://ppc.land/google-had-a-christmas-break-in-code-for-two-gemini-models-was-copied/">PPC Land 报道</a></li>
-</ul>
-<h2 id="防御建议"><a href="#防御建议" class="headerlink" title="防御建议"></a>防御建议</h2><ul>
-<li>将测试与预发环境按生产资产对待：隔离网络、限制对模型代码与权重的访问，并记录全部出站流量。</li>
-<li>对能接触敏感资产的员工凭据启用抗钓鱼多因素认证、短时令牌与设备绑定，定期审计异常登录。</li>
-<li>监控大规模提示、蒸馏与代码外传行为，对异常账号及时封禁；事件发生后按重大网络安全事件流程评估披露义务。</li>
 </ul>
 
   </section>
