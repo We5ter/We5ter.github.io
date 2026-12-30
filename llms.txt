@@ -8,12 +8,12 @@
 本文件为 AI/LLM 爬虫提供站点结构摘要。完整站点地图见 https://we5ter.github.io/sitemap.xml。
 This file summarizes the site structure for AI/LLM crawlers. Full sitemap: https://we5ter.github.io/sitemap.xml.
 
-## 站点与作品 / Site & Works
+## 站点与个人主页 / Site & Personal
 
-- [作品索引 / Works — Blog, Talks & Open Source](https://we5ter.github.io/works/): 技术博客、学术演讲与开源项目的完整索引。The complete index of technical writing, conference talks and open-source work.
-- [博客 / Blog](https://we5ter.github.io/works/#blog): 安全技术笔记、漏洞分析与研究记录。Security notes, vulnerability analysis and research logs.
-- [学术演讲 / Talks](https://we5ter.github.io/works/#talks): 会议演讲、技术分享与幻灯片。Conference presentations, technical sharing and slides.
-- [开源项目 / Open Source](https://we5ter.github.io/works/#repositories): 开源安全工具与研究项目。Open-source security tools and research projects.
+- [个人主页 / Personal — Blog, Talks & Open Source](https://we5ter.github.io/personal/): 技术博客、学术演讲与开源项目的完整索引。The complete index of technical writing, conference talks and open-source work.
+- [博客 / Blog](https://we5ter.github.io/personal/#blog): 安全技术笔记、漏洞分析与研究记录。Security notes, vulnerability analysis and research logs.
+- [学术演讲 / Talks](https://we5ter.github.io/personal/#talks): 会议演讲、技术分享与幻灯片。Conference presentations, technical sharing and slides.
+- [开源项目 / Open Source](https://we5ter.github.io/personal/#repositories): 开源安全工具与研究项目。Open-source security tools and research projects.
 - [关于我 / About](https://we5ter.github.io/about/): 作者简介与研究方向。About the author and research focus.
 - [联系我 / Contact](https://we5ter.github.io/contact/): 联系方式与合作入口。Contact information.
 
