@@ -46,6 +46,9 @@ This file summarizes the site structure for AI/LLM crawlers. Full sitemap: https
 
 - [AI 安全新闻专栏 / AI Security News desk](https://we5ter.github.io/ai-security-news/): 大模型、AI 智能体与 AI 基础设施的安全新闻、漏洞披露、攻防研究与产业动态。Bilingual AI security newsroom covering vulnerabilities, offense & defense research, policy and industry moves across LLMs, AI agents and AI infrastructure.
 
+- [签名 macOS 恶意软件 RPG Stealer 伪装 Chrome 更新，瞄准 AI 编码工具凭据](https://we5ter.github.io/ai-security-news/rpg-stealer-macos-ai-coding-credentials/) (EN: https://we5ter.github.io/en/ai-security-news/rpg-stealer-macos-ai-coding-credentials/) — 2026-12-30
+- [Anthropic 移除 Claude 桌面端隐藏指纹模块，并停用移动端同类代码](https://we5ter.github.io/ai-security-news/anthropic-claude-desktop-fingerprinting-module/) (EN: https://we5ter.github.io/en/ai-security-news/anthropic-claude-desktop-fingerprinting-module/) — 2026-12-29
+- [ByteDance UI-TARS 满分漏洞 CVE-2026-81735 遭在野利用，npm 包仍未修复](https://we5ter.github.io/ai-security-news/bytedance-ui-tars-cve-2026-81735-mcp-exploited/) (EN: https://we5ter.github.io/en/ai-security-news/bytedance-ui-tars-cve-2026-81735-mcp-exploited/) — 2026-12-29
 - [Google 披露 Gemini 测试环境遭入侵，两款模型代码被复制](https://we5ter.github.io/ai-security-news/google-gemini-testing-environment-exfiltration/) (EN: https://we5ter.github.io/en/ai-security-news/google-gemini-testing-environment-exfiltration/) — 2026-12-29
 - [Rein 研究：Amazon Health AI 助手可被诱导泄露内部指令并调用工具](https://we5ter.github.io/ai-security-news/amazon-health-ai-agent-rein-research/) (EN: https://we5ter.github.io/en/ai-security-news/amazon-health-ai-agent-rein-research/) — 2026-12-28
 - [Mistral 承认 Vibe 云沙箱遭未授权访问，源码与密钥可能暴露](https://we5ter.github.io/ai-security-news/mistral-vibe-sandbox-breach/) (EN: https://we5ter.github.io/en/ai-security-news/mistral-vibe-sandbox-breach/) — 2026-12-28
