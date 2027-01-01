@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html" charset="UTF-8">
+  <script>
+    /* 语言：必须在样式表之前同步执行，否则首屏会先闪一下中文再切英文。
+       t() helper 输出的中英文两份文案由 CSS 按 [data-lang] 显隐，这里只负责打标记。
+       同时把 <title> / meta description / keywords 切到对应语言的版本。 */
+    (function () {
+      var lang = 'en';
+      /* 文章页以「文章自身的语言」为准：正文是单语言的（中/英各一篇），
+         若照 localStorage 走，会出现「UI 中文 + 正文英文」的错配。
+         首页/专栏页是双语渲染的，没有 page.lang，照用户偏好走。 */
+      /* 只有「有兄弟翻译的文章」才强制 —— 用 en_path/zh_path 判定，不能用 page.lang：
+         _config.yml 的 language 改成 en 后，Hexo 会让所有页面（含首页、专栏页）
+         的 page.lang 默认继承成 'en'，那些双语页必须照用户偏好走，不能强锁。 */
+      var forced = null;
+      /* URL 参数强制切语言：/about/?lang=en、/blogs/xxx/?lang=zh
+         用于调试和「分享时指定语言」—— 覆盖 localStorage 里记住的偏好，并顺手把偏好改过来
+         （相当于一键重置）。文章页仍以正文语言为准，避免 UI 和正文错配。 */
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q === 'en' || q === 'zh') {
+          try { localStorage.setItem('lang', q); } catch (e) {}
+          if (!forced) lang = q;
+        }
+      } catch (e) {}
+
+      if (forced) {
+        lang = forced;
+      } else {
+        try {
+          var saved = localStorage.getItem('lang');
+          if (saved === 'en' || saved === 'zh') lang = saved;
+        } catch (e) {}
+      }
+      var root = document.documentElement;
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+
+      var SEO = {
+        en: { title: "西风微雨 · Wester's blog — Security Research & AI Tooling", desc: "Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.", kw: "Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety" },
+        zh: { title: "西风微雨 - Wester's blog", desc: "安全研究员，研究方向：AI 红队 · 移动安全 · agent安全治理", kw: "浏览器安全, Android安全, 渗透测试, 攻击性安全研究, AI安全, 人工智能安全" }
+      };
+      /* 必须带 `|| ''`：JSON.stringify(undefined) 返回的是 undefined 而不是字符串，
+         EJS 的  又把它输出成空串，于是首页/归档页（page.title 为空）会渲染出
+         一条赋值号右边空着的语句 —— 整段 <script> 直接 SyntaxError，
+         语言切换和 title 回填全挂。（别在这里写出「赋值号紧跟分号」的字面串，grep 会误报。） */
+      var pageTitle = "";
+      /* 页面级全量 title 覆盖（front-matter seo_title_zh / seo_title_en）：
+         专栏页这类不希望标题后面挂站名、而要挂页面自己定位句的页面用。
+         清空 pageTitle、把全量 title 塞进 byLang，本处和 lang-toggle 的
+         拼接逻辑就都不用改。 */
+      
+      var cur = SEO[lang];
+      document.title = (pageTitle ? (pageTitle + ' | ') : '') + cur.title;
+      var metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', cur.desc);
+      var metaKw = document.querySelector('meta[name="keywords"]');
+      if (metaKw) metaKw.setAttribute('content', cur.kw);
+      // 暴露给 lang-toggle 复用
+      window.__BLOG_SEO = { pageTitle: pageTitle, byLang: SEO };
+    })();
+  </script>
+  <script>
+    /* 主题（明/暗）：同样必须在样式表之前同步执行，否则暗色用户首屏会先闪一下白。
+       优先级：localStorage 显式选择 > 系统 prefers-color-scheme > 默认 light。
+       只打 data-theme 标记，具体配色交给 CSS 里的 [data-theme="dark"] 变量覆盖。
+       color-scheme 一并设上，让滚动条 / 表单控件 / UA 默认底色也跟着走。 */
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+      } catch (e) {}
+      var root = document.documentElement;
+      root.setAttribute('data-theme', theme);
+      root.style.colorScheme = theme;
+    })();
+  </script>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+  <title>西风微雨 · Wester's blog — Security Research & AI Tooling</title>
+  <meta name="description" content="Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance." />
+  <meta name="keywords" content="Browser security, Android Security, Pentest, Offensive Security Research, Security for AI, AI safety" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="MobileOptimized" content="320" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content="hexo">
+  
+  <meta name="theme-color" content="#ffffff" />
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/static/wester-favicon-32.png?v=1798766701272" />
+  <link rel="apple-touch-icon" href="/images/static/wester-apple-touch.png?v=1798766701272" />
+
+  <!-- Canonical + hreflang：有中英兄弟页的文章互指；单 URL 双语页面自引用 -->
+  <link rel="canonical" href="https://we5ter.github.io/page/10/" />
+  
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://we5ter.github.io/page/10/" />
+  <link rel="alternate" hreflang="en" href="https://we5ter.github.io/page/10/" />
+  <link rel="alternate" hreflang="x-default" href="https://we5ter.github.io/page/10/" />
+  
+  
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:site_name" content="西风微雨 - Wester&#39;s blog" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
+  <meta property="og:description" content="Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance." />
+  <meta property="og:url" content="https://we5ter.github.io/page/10/" />
+  <meta property="og:image" content="https://we5ter.github.io/images/static/wester-og.png" />
+  <meta property="og:image:alt" content="西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
+  <meta name="twitter:description" content="Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance." />
+  <meta name="twitter:image" content="https://we5ter.github.io/images/static/wester-og.png" />
+  <meta name="twitter:image:alt" content="西风微雨 · Wester&#39;s blog — Security Research &amp; AI Tooling" />
+  
+
+  
+  
+  
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- YOYO Theme Styles -->
+  <link rel="stylesheet" type="text/css" href="/css/screen.css?v=1798766701272" />
+  <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+  
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-372913719"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-372913719');
+    gtag('config', 'G-FJF1S6XH6E');
+    
+  </script>
+  
+
+  <!-- Structured data (schema.org) -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://we5ter.github.io/#website","url":"https://we5ter.github.io/","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","inLanguage":["en","zh-CN"],"publisher":{"@id":"https://we5ter.github.io/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://we5ter.github.io/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://we5ter.github.io/#organization","name":"西风微雨 · Wester's blog — Security Research & AI Tooling","alternateName":"西风微雨 - Wester's blog","url":"https://we5ter.github.io/","description":"Security Researcher. Research focus: AI Red Teaming, Mobile Security, Agent Security Governance.","logo":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]},{"@type":"Person","@id":"https://we5ter.github.io/#person","name":"Wester","url":"https://we5ter.github.io/about/","jobTitle":"Security Researcher","image":{"@type":"ImageObject","url":"https://we5ter.github.io/images/static/avatar.png"},"sameAs":["https://github.com/We5ter","https://x.com/wester0x01","https://www.zhihu.com/column/DataDefSecurity"]}]}</script>
+<link rel="alternate" href="/atom.xml" title="西风微雨 - Wester's blog" type="application/rss+xml">
+</head>
+
+
+<body class="home-template">
+
+  <!-- ============ Masthead (top nav) ============ -->
+  <div class="masthead">
+    <div class="masthead__inner-wrap">
+      <nav class="site-nav" id="site-nav">
+        
+        
+        <a class="site-title" href="/">
+          <img class="site-title-logo" src="/images/static/wester-logo.svg" alt="Wester" width="610" height="166">
+          <span class="i18n-zh">的自留地</span>
+          <span class="i18n-en">&#39;s Space</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+        <ul class="visible-links" id="nav-links">
+          <li class="masthead__menu-item"><a href="/personal/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
+          <li class="masthead__menu-item"><a href="/personal/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
+          <li class="masthead__menu-item"><a href="/personal/#repos"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
+          <li class="masthead__menu-item"><a href="/about/"><span class="i18n-zh">关于我</span><span class="i18n-en">About Me</span></a></li>
+          <li class="masthead__menu-item"><a href="/contact/"><span class="i18n-zh">联系我</span><span class="i18n-en">Contact</span></a></li>
+          <li class="masthead__menu-item nav-ai-item">
+            
+            <a class="nav-ai" href="/ai-tools/" title="Scanners-Box 每日 AI 安全工具">
+              <img class="nav-ai-logo" src="/images/static/scanners-box-logo.png" alt="Scanners-Box" width="16" height="16" loading="lazy" decoding="async" />
+              <span class="i18n-zh">AI 安全工具</span>
+              <span class="i18n-en">AI Security Tools</span>
+            </a>
+          </li>
+          <li class="masthead__menu-item nav-news-item">
+            <a class="nav-news" href="/ai-security-news/" title="AI 安全新闻 · AI Security News">
+              <svg class="nav-news-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <path d="M4.5 5h13v13.5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M17.5 9H20v8.5a1.5 1.5 0 0 1-3 0V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M8 8.8h6M8 12h6M8 15.2h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span class="i18n-zh">AI 安全新闻</span>
+              <span class="i18n-en">AI Security News</span>
+            </a>
+          </li>
+          
+          
+          <li class="masthead__menu-item lang-toggle-item">
+            
+            
+            <button class="nav-search" id="nav-search" type="button"
+                    title="Search / 搜索 (⌘K)" aria-label="Search / 搜索">
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+              </svg>
+              <kbd class="nav-search-kbd">⌘K</kbd>
+            </button>
+            
+            <button class="theme-toggle" id="theme-toggle" type="button"
+                    title="Toggle dark mode / 切换暗色模式"
+                    aria-label="Toggle dark mode / 切换暗色模式">
+              <svg class="theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              <svg class="theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <button class="lang-toggle" id="lang-toggle" type="button" title="Switch language / 切换语言">
+              <span class="i18n-zh">EN</span><span class="i18n-en">中文</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ============ Main ============ -->
+  <div id="main" role="main">
+    <aside class="sidebar">
+      <div class="author-card">
+        <img class="author-avatar" src="/images/static/avatar.png" alt="Wester">
+        
+        <h3 class="author-name">
+          <img class="author-logo" src="/images/static/wester-logo.svg" alt="Wester" width="75" height="20">
+        </h3>
+        <ul class="author-links">
+          
+          <li>
+            <a href="https://github.com/We5ter" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span class="link-label">Github</span>
+            </a>
+          </li>
+          
+          
+          <li>
+            <a href="https://x.com/wester0x01" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span class="link-label">X</span>
+            </a>
+          </li>
+          
+          
+          <li>
+            <a href="https://www.zhihu.com/column/DataDefSecurity" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#0084ff"/>
+                <text x="12" y="17.2" text-anchor="middle" font-size="13" font-weight="700"
+                      fill="#ffffff" font-family="'PingFang SC','Microsoft YaHei',sans-serif">知</text>
+              </svg>
+              <span class="link-label">Wester的AI安全札记</span>
+            </a>
+          </li>
+          
+          
+          <li class="author-link-pop author-link-wechat">
+            <button type="button" class="wechat-trigger" aria-haspopup="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path opacity=".5" d="M8.7 3C5.4 3 2.7 5.1 2.7 7.7c0 1.4.8 2.7 2 3.6l-.5 1.9 2-1c.6.2 1.3.2 2 .2.3 0 .6 0 .9-.1-.3-.7-.5-1.4-.5-2.2 0-2.8 2.8-5.1 6.2-5.1h.4C14.7 3.8 11.9 3 8.7 3z"/>
+                <path d="M20.5 13.5c0-2.4-2.4-4.3-5.3-4.3s-5.3 1.9-5.3 4.3c0 2.4 2.4 4.3 5.3 4.3.6 0 1.2-.1 1.8-.2l1.8.9-.4-1.6c1.3-.8 2.1-2 2.1-3.4z"/>
+                <circle cx="13.9" cy="13.3" r=".95" fill="#fff"/>
+                <circle cx="17.1" cy="13.3" r=".95" fill="#fff"/>
+              </svg>
+              <span class="link-label"><span class="i18n-zh">公众号</span><span class="i18n-en">WeChat</span></span>
+              <span class="link-pop link-pop-qr" role="tooltip">
+                <span class="link-pop-name">Wester的AI安全札记</span>
+                <img src="/images/static/wechat-qr.jpg" alt="Wester的AI安全札记 二维码">
+                <span class="link-pop-hint">
+                  <span class="i18n-zh">扫码关注</span>
+                  <span class="i18n-en">Scan to follow</span>
+                </span>
+              </span>
+            </button>
+          </li>
+          
+          
+          
+          <li>
+            <a href="/atom.xml" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/></svg>
+              <span class="link-label"><span class="i18n-zh">订阅</span><span class="i18n-en">RSS</span></span>
+            </a>
+          </li>
+          
+        </ul>
+
+        
+        <div class="site-stats">
+          <div class="stat-item">
+            <span class="stat-num" id="vercount_value_site_pv">&mdash;</span>
+            <span class="stat-label"><span class="i18n-zh">次访问</span><span class="i18n-en">views</span></span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="vercount_value_site_uv">&mdash;</span>
+            <span class="stat-label"><span class="i18n-zh">位访客</span><span class="i18n-en">visitors</span></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="page-content">
+      
+  
+  <h1 class="sr-only">
+    <span class="i18n-zh">西风微雨 · 企业安全治理、漏洞研究与 AI 安全情报</span>
+    <span class="i18n-en">Wester — Enterprise security, vulnerability research &amp; AI security intelligence</span>
+  </h1>
+  
+
+
+<aside id="news" class="site-update">
+  <span class="site-update-label"><span class="i18n-zh">更新</span><span class="i18n-en">UPDATES</span></span>
+
+  <ul class="site-update-list">
+    
+      
+    <li>
+      <time datetime="2026-09-17">2026.9.17</time>
+      <span class="i18n-zh">lightrains.org 已弃用，后续均使用 we5ter.github.io 访问</span>
+      <span class="i18n-en">lightrains.org has been retired. Please use we5ter.github.io from now on.</span>
+    </li>
+    
+  </ul>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Article",
+        "headline": "lightrains.org 已弃用，后续均使用 we5ter.github.io 访问 / lightrains.org has been retired. Please use we5ter.github.io from now on.",
+        "datePublished": "2026-09-17",
+        "url": "https://we5ter.github.io/#news",
+        "author": { "@type": "Person", "name": "Wester" }
+      }
+    }
+    
+  ]
+}
+  </script>
+</aside>
+
+
+
+  
+  <section id="portal-news" class="portal-focus" aria-label="头条新闻 / Top Stories">
+    
+<section id="home-newsroom" class="home-newsroom" aria-labelledby="hnr-heading">
+  <div class="hnr-head">
+    <div class="hnr-head-main">
+      <p class="hnr-kicker">
+        <span class="hnr-live-dot" aria-hidden="true"></span>
+        <span class="i18n-zh">AI 安全新闻 · 编辑部</span>
+        <span class="i18n-en">AI SECURITY NEWSROOM</span>
+      </p>
+      <h2 id="hnr-heading" class="hnr-heading">
+        <span class="i18n-zh">最新报道</span>
+        <span class="i18n-en">Latest coverage</span>
+      </h2>
+    </div>
+    <div class="hnr-head-side">
+      
+      <span class="hnr-total">
+        
+        <span class="i18n-zh">最新 5 篇 · 共 15 篇</span>
+        <span class="i18n-en">Latest 5 of 15</span>
+        
+      </span>
+      
+      <a class="hnr-more" href="/ai-security-news/">
+        <span class="i18n-zh">进入新闻专栏</span>
+        <span class="i18n-en">Visit the newsroom</span>
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+
+  
+  <div class="hnr-carousel" data-hnr-carousel data-interval="6000">
+    <div class="hnr-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="AI 安全新闻 · AI Security News">
+      <div class="hnr-progress" aria-hidden="true"><span data-hnr-progress></span></div>
+      <div class="hnr-track">
+        
+        <article class="hnr-slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 5">
+          <div class="hnr-media has-image" aria-hidden="true">
+            
+            <img class="hnr-media-img hnr-media-img--zh" src="/images/banners/numa-ai-agent-halopsa-anonymous-tickets-banner.jpg" alt="" loading="eager" decoding="async" draggable="false">
+            <img class="hnr-media-img hnr-media-img--en" src="/images/banners/numa-ai-agent-halopsa-anonymous-tickets-banner-en.jpg" alt="" loading="eager" decoding="async" draggable="false">
+            
+            <div class="hnr-media-fallback">
+              <span class="hnr-media-kicker">AI SECURITY NEWS</span>
+              <span class="hnr-media-mark">AISN</span>
+              <span class="hnr-media-foot">INDEPENDENT &middot; RESEARCH &middot; ANALYSIS</span>
+            </div>
+          </div>
+          <div class="hnr-body">
+            <div class="hnr-meta">
+              <time class="hnr-date" datetime="2026-12-31">
+                <span class="i18n-zh">2026年12月31日</span>
+                <span class="i18n-en">Dec 31, 2026</span>
+              </time>
+              
+              <span class="hnr-sep" aria-hidden="true"></span>
+              <span class="hnr-tag"><span class="i18n-zh">Agent 安全</span><span class="i18n-en">Agent Security</span></span>
+              
+            </div>
+            <h3 class="hnr-story-title">
+              <span class="i18n-zh"><a href="/ai-security-news/numa-ai-agent-halopsa-anonymous-tickets/">AI 辅助团伙 Numa 在 Halo2Shell 公开前 24 天滥用 HaloPSA 匿名工单</a></span>
+              <span class="i18n-en"><a href="/en/ai-security-news/numa-ai-agent-halopsa-anonymous-tickets/">Numa AI Crew Abused HaloPSA Anonymous Tickets Before Halo2Shell</a></span>
+            </h3>
+            <p class="hnr-desc">
+              <span class="i18n-zh">Lupovis 披露，AI Agent 团伙 Numa 于 12 月 3 日通过匿名 POST /api/Tickets 向托管 HaloPSA 实例写入测试工单，比 Halo2Shell 公开早 24 天；其 API 遍历重放了 1,506 个无凭证请求。Halo 称未发现令牌或客户数据被访问证据。</span>
+              <span class="i18n-en">Lupovis says the Numa AI agent crew used anonymous POST /api/Tickets on a hosted HaloPSA tenant on December 3, 24 days before Halo2Shell became public, after replaying 1,506 unauthenticated API requests.</span>
+            </p>
+            <div class="hnr-foot">
+              <div class="hnr-tags">
+                <span class="hnr-tag-chip"><span class="i18n-zh">Agent 安全</span><span class="i18n-en">Agent Security</span></span><span class="hnr-tag-chip"><span class="i18n-zh">安全事件</span><span class="i18n-en">Security Incident</span></span>
+              </div>
+              <span class="i18n-zh"><a class="hnr-read" href="/ai-security-news/numa-ai-agent-halopsa-anonymous-tickets/">阅读全文 <span class="hnr-arrow" aria-hidden="true">&rarr;</span></a></span>
+              <span class="i18n-en"><a class="hnr-read" href="/en/ai-security-news/numa-ai-agent-halopsa-anonymous-tickets/">Read story <span class="hnr-arrow" aria-hidden="true">&rarr;</span></a></span>
+            </div>
+          </div>
+        </article>
+        
+        <article class="hnr-slide" role="group" aria-roledescription="slide" aria-label="2 / 5" aria-hidden="true" inert>
+          <div class="hnr-media has-image" aria-hidden="true">
+            
+            <img class="hnr-media-img hnr-media-img--zh" src="/images/banners/anthropic-blocked-ai-model-code-theft-attacks-banner.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+            <img class="hnr-media-img hnr-media-img--en" src="/images/banners/anthropic-blocked-ai-model-code-theft-attacks-banner-en.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+            
+            <div class="hnr-media-fallback">
+              <span class="hnr-media-kicker">AI SECURITY NEWS</span>
+              <span class="hnr-media-mark">AISN</span>
+              <span class="hnr-media-foot">INDEPENDENT &middot; RESEARCH &middot; ANALYSIS</span>
+            </div>
+          </div>
+          <div class="hnr-body">
+            <div class="hnr-meta">
+              <time class="hnr-date" datetime="2026-12-30">
+                <span class="i18n-zh">2026年12月30日</span>
+                <span class="i18n-en">Dec 30, 2026</span>
+              </time>
+              
+              <span class="hnr-sep" aria-hidden="true"></span>
+              <span class="hnr-tag"><span class="i18n-zh">安全事件</span><span class="i18n-en">Model Security</span></span>
+              
+            </div>
+            <h3 class="hnr-story-title">
+              <span class="i18n-zh"><a href="/ai-security-news/anthropic-blocked-ai-model-code-theft-attacks/">Anthropic 称已拦下类似 Gemini 代码窃取的网络攻击</a></span>
+              <span class="i18n-en"><a href="/en/ai-security-news/anthropic-blocked-ai-model-code-theft-attacks/">Anthropic Says It Blocked Attacks Similar to Gemini 4 Code Theft</a></span>
+            </h3>
+            <p class="hnr-desc">
+              <span class="i18n-zh">Anthropic 表示已检测并阻断类似 Google Gemini 测试环境遭入侵的网络攻击，未发现源代码、客户或员工数据、模型及权重被窃取；CEO Dario Amodei 称安全将成为新年首要任务。</span>
+              <span class="i18n-en">Anthropic says it detected and blocked cyberattacks similar to the one that let an intruder copy Gemini 4 code from Google, with no evidence that source code, customer data, models or weights were taken.</span>
+            </p>
+            <div class="hnr-foot">
+              <div class="hnr-tags">
+                <span class="hnr-tag-chip"><span class="i18n-zh">安全事件</span><span class="i18n-en">Model Security</span></span><span class="hnr-tag-chip"><span class="i18n-zh">模型安全</span><span class="i18n-en">Security Incident</span></span>
+              </div>
+              <span class="i18n-zh"><a class="hnr-read" href="/ai-security-news/anthropic-blocked-ai-model-code-theft-attacks/">阅读全文 <span class="hnr-arrow" aria-hidden="true">&rarr;</span></a></span>
+              <span class="i18n-en"><a class="hnr-read" href="/en/ai-security-news/anthropic-blocked-ai-model-code-theft-attacks/">Read story <span class="hnr-arrow" aria-hidden="true">&rarr;</span></a></span>
+            </div>
+          </div>
+        </article>
+        
+        <article class="hnr-slide" role="group" aria-roledescription="slide" aria-label="3 / 5" aria-hidden="true" inert>
+          <div class="hnr-media has-image" aria-hidden="true">
+            
+            <img class="hnr-media-img hnr-media-img--zh" src="/images/banners/nist-p256-ed25519-ai-cryptanalysis-deprecation-banner.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+            <img class="hnr-media-img hnr-media-img--en" src="/images/banners/nist-p256-ed25519-ai-cryptanalysis-deprecation-banner-en.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+            
+            <div class="hnr-media-fallback">
+              <span class="hnr-media-kicker">AI SECURITY NEWS</span>
+              <span class="hnr-media-mark">AISN</span>
+              <span class="hnr-media-foot">INDEPENDENT &middot; RESEARCH &middot; ANALYSIS</span>
+            </div>
+          </div>
+          <div class="hnr-body">
+            <div class="hnr-meta">
+              <time class="hnr-date" datetime="2026-12-30">
+                <span class="i18n-zh">2026年12月30日</span>
+                <span class="i18n-en">Dec 30, 2026</span>
+              </time>
+              
+              <span class="hnr-sep" aria-hidden="true"></span>
+              <span class="hnr-tag"><span class="i18n-zh">政策合规</span><span class="i18n-en">Policy &amp; Compliance</span></span>
+              
+            </div>
+            <h3 class="hnr-story-title">
+              <span class="i18n-zh"><a href="/ai-security-news/nist-p256-ed25519-ai-cryptanalysis-deprecation/">NIST 提前弃用 P-256 与 Ed25519：AI 密码学发现加速 PQC 迁移</a></span>
+              <span class="i18n-en"><a href="/en/ai-security-news/nist-p256-ed25519-ai-cryptanalysis-deprecation/">NIST Deprecates P-256 and Ed25519 Early, Citing AI Cryptanalysis</a></span>
+            </h3>
+            <p class="hnr-desc">
+              <span class="i18n-zh">美国 NIST 12 月 30 日宣布立即弃用 P-256、Ed25519 等 384 位以下椭圆曲线，2027 年底起禁止用于新签名与新密钥协商，较原计划提前 8 年；理由之一是前沿 AI 实验室披露的密码分析进展。</span>
+              <span class="i18n-en">NIST deprecated P-256, Ed25519 and every curve under 384 bits on December 30, barring them from new signatures and key establishment after 2027 — eight years ahead of its October plan, citing cryptanalytic advances by US frontier AI labs.</span>
+            </p>
+            <div class="hnr-foot">
+              <div class="hnr-tags">
+                <span class="hnr-tag-chip"><span class="i18n-zh">政策合规</span><span class="i18n-en">Policy &amp; Compliance</span></span><span class="hnr-tag-chip"><span class="i18n-zh">密码学</span><span class="i18n-en">Cryptography</span></span>
+              </div>
+              <span class="i18n-zh"><a class="hnr-read" href="/ai-security-news/nist-p256-ed25519-ai-cryptanalysis-deprecation/">阅读全文 <span class="hnr-arrow" aria-hidden="true">&rarr;</span></a></span>
+              <span class="i18n-en"><a class="hnr-read" href="/en/ai-security-news/nist-p256-ed25519-ai-cryptanalysis-deprecation/">Read story <span class="hnr-arrow" aria-hidden="true">&rarr;</span></a></span>
+            </div>
+          </div>
+        </article>
+        
+        <article class="hnr-slide" role="group" aria-roledescription="slide" aria-label="4 / 5" aria-hidden="true" inert>
+          <div class="hnr-media has-image" aria-hidden="true">
+            
+            <img class="hnr-media-img hnr-media-img--zh" src="/images/banners/rpg-stealer-macos-ai-coding-credentials-banner.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+            <img class="hnr-media-img hnr-media-img--en" src="/images/banners/rpg-stealer-macos-ai-coding-credentials-banner-en.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+            
+            <div class="hnr-media-fallback">
+              <span class="hnr-media-kicker">AI SECURITY NEWS</span>
+              <span class="hnr-media-mark">AISN</span>
+              <span class="hnr-media-foot">INDEPENDENT &middot; RESEARCH &middot; ANALYSIS</span>
+            </div>
+          </div>
+          <div class="hnr-body">
+            <div class="hnr-meta">
+              <time class="hnr-date" datetime="2026-12-30">
+                <span class="i18n-zh">2026年12月30日</span>
+                <span class="i18n-en">Dec 30, 2026</span>
+              </time>
+              
+              <span class="hnr-sep" aria-hidden="true"></span>
+              <span class="hnr-tag"><span class="i18n-zh">恶意软件</span><span class="i18n-en">Malware</span></span>
+              
+            </div>
+            <h3 class="hnr-story-title">
+              <span class="i18n-zh"><a href="/ai-security-news/rpg-stealer-macos-ai-coding-credentials/">签名 macOS 恶意软件 RPG Stealer 伪装 Chrome 更新，瞄准 AI 编码工具凭据</a></span>
+              <span class="i18n-en"><a href="/en/ai-security-news/rpg-stealer-macos-ai-coding-credentials/">Signed macOS RPG Stealer Poses as Chrome Update, Targets AI Coding Credentials</a></span>
+            </h3>
+            <p class="hnr-desc">
+              <span class="i18n-zh">Jamf Threat Labs 披露 Developer ID 签名的 macOS 窃密与远控程序 RPG Stealer：经 ClickFix 式 curl 命令投递，以 Chrome 更新器、Apple 风格 LaunchAgent 与看门狗常驻，窃取浏览器、钥匙串、钱包及 Claude Code、Codex、Gemini、Cursor、GitHub Copilot 等 AI 编码工具凭据，并提供 HVNC 隐藏浏览器会话。</span>
+              <span class="i18n-en">Jamf Threat Labs detailed RPG Stealer, a Developer ID-signed macOS infostealer and RAT delivered by a ClickFix-style curl command. It persists via a Chrome-updater disguise, an Apple-named LaunchAgent and watchdog, steals browser, keychain, wallet and AI coding-tool credentials, and offers HVNC hidden browser sessions.</span>
+            </p>
+            <div class="hnr-foot">
+              <div class="hnr-tags">
+                <span class="hnr-tag-chip"><span class="i18n-zh">恶意软件</span><span class="i18n-en">Malware</span></span><span class="hnr-tag-chip"><span class="i18n-zh">凭据窃取</span><span class="i18n-en">Credential Theft</span></span>
+              </div>
+              <span class="i18n-zh"><a class="hnr-read" href="/ai-security-news/rpg-stealer-macos-ai-coding-credentials/">阅读全文 <span class="hnr-arrow" aria-hidden="true">&rarr;</span></a></span>
+              <span class="i18n-en"><a class="hnr-read" href="/en/ai-security-news/rpg-stealer-macos-ai-coding-credentials/">Read story <span class="hnr-arrow" aria-hidden="true">&rarr;</span></a></span>
+            </div>
+          </div>
+        </article>
+        
+        <article class="hnr-slide" role="group" aria-roledescription="slide" aria-label="5 / 5" aria-hidden="true" inert>
+          <div class="hnr-media has-image" aria-hidden="true">
+            
+            <img class="hnr-media-img hnr-media-img--zh" src="/images/banners/anthropic-claude-desktop-fingerprinting-module-banner.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+            <img class="hnr-media-img hnr-media-img--en" src="/images/banners/anthropic-claude-desktop-fingerprinting-module-banner-en.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+            
+            <div class="hnr-media-fallback">
+              <span class="hnr-media-kicker">AI SECURITY NEWS</span>
+              <span class="hnr-media-mark">AISN</span>
+              <span class="hnr-media-foot">INDEPENDENT &middot; RESEARCH &middot; ANALYSIS</span>
+            </div>
+          </div>
+          <div class="hnr-body">
+            <div class="hnr-meta">
+              <time class="hnr-date" datetime="2026-12-29">
+                <span class="i18n-zh">2026年12月29日</span>
+                <span class="i18n-en">Dec 29, 2026</span>
+              </time>
+              
+              <span class="hnr-sep" aria-hidden="true"></span>
+              <span class="hnr-tag"><span class="i18n-zh">模型安全</span><span class="i18n-en">Privacy &amp; Security</span></span>
+              
+            </div>
+            <h3 class="hnr-story-title">
+              <span class="i18n-zh"><a href="/ai-security-news/anthropic-claude-desktop-fingerprinting-module/">Anthropic 移除 Claude 桌面端隐藏指纹模块，并停用移动端同类代码</a></span>
+              <span class="i18n-en"><a href="/en/ai-security-news/anthropic-claude-desktop-fingerprinting-module/">Anthropic Removes Hidden Fingerprinting Module From Claude Desktop Apps</a></span>
+            </h3>
+            <p class="hnr-desc">
+              <span class="i18n-zh">Anthropic 承认 Claude 桌面端曾在 12 月 15 日至 27 日运行防欺诈测试，覆盖不到 10% 的 Free、Pro、Max 与 Ultra 账户，采集本机哈希后的设备标识、硬件、系统安全设置、网络与区域信息等。公司称测试已关闭、数据正在删除，并停用 iOS 与 Android 端同类代码。</span>
+              <span class="i18n-en">Anthropic says a fraud-prevention test ran in Claude Desktop from 15 to 27 December across fewer than 10% of Free, Pro, Max and Ultra accounts, collecting on-device-hashed device identifiers, hardware, security settings and network and region data. The test is off, the data is being deleted, and similar code in the iOS and Android apps has been disabled.</span>
+            </p>
+            <div class="hnr-foot">
+              <div class="hnr-tags">
+                <span class="hnr-tag-chip"><span class="i18n-zh">模型安全</span><span class="i18n-en">Privacy &amp; Security</span></span><span class="hnr-tag-chip"><span class="i18n-zh">隐私安全</span><span class="i18n-en">Model Security</span></span>
+              </div>
+              <span class="i18n-zh"><a class="hnr-read" href="/ai-security-news/anthropic-claude-desktop-fingerprinting-module/">阅读全文 <span class="hnr-arrow" aria-hidden="true">&rarr;</span></a></span>
+              <span class="i18n-en"><a class="hnr-read" href="/en/ai-security-news/anthropic-claude-desktop-fingerprinting-module/">Read story <span class="hnr-arrow" aria-hidden="true">&rarr;</span></a></span>
+            </div>
+          </div>
+        </article>
+        
+      </div>
+    </div>
+    <div class="hnr-bar">
+      <div class="hnr-dots" role="group" aria-label="选择报道 / Choose story">
+        
+        <button type="button" class="hnr-dot is-active" data-hnr-dot="0" aria-current="true">
+          <span class="hnr-sr"><span class="i18n-zh">第 1 条</span><span class="i18n-en">Story 1</span></span>
+        </button>
+        
+        <button type="button" class="hnr-dot" data-hnr-dot="1">
+          <span class="hnr-sr"><span class="i18n-zh">第 2 条</span><span class="i18n-en">Story 2</span></span>
+        </button>
+        
+        <button type="button" class="hnr-dot" data-hnr-dot="2">
+          <span class="hnr-sr"><span class="i18n-zh">第 3 条</span><span class="i18n-en">Story 3</span></span>
+        </button>
+        
+        <button type="button" class="hnr-dot" data-hnr-dot="3">
+          <span class="hnr-sr"><span class="i18n-zh">第 4 条</span><span class="i18n-en">Story 4</span></span>
+        </button>
+        
+        <button type="button" class="hnr-dot" data-hnr-dot="4">
+          <span class="hnr-sr"><span class="i18n-zh">第 5 条</span><span class="i18n-en">Story 5</span></span>
+        </button>
+        
+      </div>
+      <div class="hnr-controls">
+        <button type="button" class="hnr-ctrl hnr-prev" data-hnr-prev>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M10 3L5 8l5 5"/></svg>
+          <span class="hnr-sr"><span class="i18n-zh">上一条</span><span class="i18n-en">Previous story</span></span>
+        </button>
+        <button type="button" class="hnr-ctrl hnr-next" data-hnr-next>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 3l5 5-5 5"/></svg>
+          <span class="hnr-sr"><span class="i18n-zh">下一条</span><span class="i18n-en">Next story</span></span>
+        </button>
+        <span class="hnr-pos" aria-hidden="true"><span data-hnr-current>01</span> / 05</span>
+        <button type="button" class="hnr-ctrl hnr-toggle" data-hnr-toggle>
+          <svg class="hnr-ico hnr-ico-pause" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M4 2.5h2.8v11H4zM9.2 2.5H12v11H9.2z"/></svg>
+          <svg class="hnr-ico hnr-ico-play" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M4.5 2.5l8 5.5-8 5.5z"/></svg>
+          <span class="hnr-sr hnr-label-pause"><span class="i18n-zh">暂停自动播放</span><span class="i18n-en">Pause autoplay</span></span>
+          <span class="hnr-sr hnr-label-play"><span class="i18n-zh">播放自动播放</span><span class="i18n-en">Play autoplay</span></span>
+        </button>
+      </div>
+    </div>
+    <p class="hnr-sr" data-hnr-live aria-live="polite"></p>
+  </div>
+  
+</section>
+
+
+<script>
+(function () {
+  var root = document.getElementById('home-newsroom');
+  if (!root) return;
+  var carousel = root.querySelector('[data-hnr-carousel]');
+  if (!carousel) return;
+  var track = carousel.querySelector('.hnr-track');
+  var viewport = carousel.querySelector('.hnr-viewport');
+  var slides = Array.prototype.slice.call(carousel.querySelectorAll('.hnr-slide'));
+  if (!track || !viewport || !slides.length) return;
+
+  Array.prototype.slice.call(carousel.querySelectorAll('.hnr-media-img')).forEach(function (img) {
+    var media = img.parentNode;
+    function fallback() {
+      if (media) media.classList.add(img.classList.contains('hnr-media-img--en') ? 'is-en-broken' : 'is-zh-broken');
+      img.style.display = 'none';
+    }
+    if (img.complete && img.naturalWidth === 0) fallback();
+    img.addEventListener('error', fallback);
+  });
+
+  root.classList.add('is-ready');
+  if (slides.length < 2) {
+    carousel.classList.add('is-single');
+    return;
+  }
+
+  var prevBtn = carousel.querySelector('[data-hnr-prev]');
+  var nextBtn = carousel.querySelector('[data-hnr-next]');
+  var dots = Array.prototype.slice.call(carousel.querySelectorAll('[data-hnr-dot]'));
+  var toggleBtn = carousel.querySelector('[data-hnr-toggle]');
+  var progressEl = carousel.querySelector('[data-hnr-progress]');
+  var currentEl = carousel.querySelector('[data-hnr-current]');
+  var liveEl = carousel.querySelector('[data-hnr-live]');
+  var DURATION = parseInt(carousel.getAttribute('data-interval'), 10) || 6000;
+  var index = 0;
+  var elapsed = 0;
+  var startedAt = 0;
+  var rafId = null;
+  var running = false;
+  var userPaused = false;
+  var hoverPaused = false;
+  var focusPaused = false;
+  var inView = true;
+  var reduced = false;
+  var mqMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var mqHover = window.matchMedia ? window.matchMedia('(hover: hover)') : null;
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function paint() {
+    track.style.transform = 'translate3d(' + (-index * 100) + '%, 0, 0)';
+    slides.forEach(function (slide, i) {
+      var on = i === index;
+      slide.classList.toggle('is-active', on);
+      if (on) {
+        slide.removeAttribute('aria-hidden');
+        slide.removeAttribute('inert');
+      } else {
+        slide.setAttribute('aria-hidden', 'true');
+        slide.setAttribute('inert', '');
+      }
+    });
+    dots.forEach(function (dot, i) {
+      var on = i === index;
+      dot.classList.toggle('is-active', on);
+      if (on) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    if (currentEl) currentEl.textContent = pad(index + 1);
+  }
+
+  function setProgress(ratio) {
+    if (!progressEl) return;
+    progressEl.style.transform = 'scaleX(' + Math.max(0, Math.min(1, ratio)).toFixed(4) + ')';
+  }
+
+  function canRun() {
+    return !reduced && !userPaused && !hoverPaused && !focusPaused && inView && !document.hidden;
+  }
+
+  function stopTimer() {
+    running = false;
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function frame(t) {
+    if (!running) return;
+    elapsed = t - startedAt;
+    var ratio = elapsed / DURATION;
+    if (ratio >= 1) {
+      elapsed = 0;
+      startedAt = t;
+      go(index + 1, { auto: true });
+    } else {
+      setProgress(ratio);
+    }
+    rafId = window.requestAnimationFrame(frame);
+  }
+
+  function startTimer() {
+    if (!canRun() || running) return;
+    running = true;
+    startedAt = now() - elapsed;
+    rafId = window.requestAnimationFrame(frame);
+  }
+
+  function syncTimer() {
+    if (canRun()) startTimer();
+    else stopTimer();
+    carousel.classList.toggle('is-paused', !canRun());
+  }
+
+  function go(next, opts) {
+    opts = opts || {};
+    next = ((next % slides.length) + slides.length) % slides.length;
+    if (next === index) return;
+    index = next;
+    paint();
+    elapsed = 0;
+    startedAt = now();
+    setProgress(0);
+    if (opts.manual && liveEl) liveEl.textContent = (index + 1) + ' / ' + slides.length;
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', function () { go(index - 1, { manual: true }); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { go(index + 1, { manual: true }); });
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () {
+      go(parseInt(dot.getAttribute('data-hnr-dot'), 10) || 0, { manual: true });
+    });
+  });
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      userPaused = !userPaused;
+      if (!userPaused) {
+        focusPaused = false;
+        hoverPaused = false;
+      }
+      carousel.classList.toggle('is-user-paused', userPaused);
+      syncTimer();
+    });
+  }
+
+  viewport.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, { manual: true }); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, { manual: true }); }
+  });
+
+  var startX = 0, startY = 0, tracking = false;
+  viewport.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    tracking = true;
+    startX = e.clientX;
+    startY = e.clientY;
+  });
+  window.addEventListener('pointerup', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var dx = e.clientX - startX;
+    var dy = e.clientY - startY;
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      go(index + (dx < 0 ? 1 : -1), { manual: true });
+      var swallow = function (ev) { ev.preventDefault(); ev.stopPropagation(); };
+      viewport.addEventListener('click', swallow, true);
+      window.setTimeout(function () { viewport.removeEventListener('click', swallow, true); }, 150);
+    }
+  });
+  window.addEventListener('pointercancel', function () { tracking = false; });
+
+  if (!mqHover || mqHover.matches) {
+    carousel.addEventListener('mouseenter', function () { hoverPaused = true; syncTimer(); });
+    carousel.addEventListener('mouseleave', function () { hoverPaused = false; syncTimer(); });
+  }
+  carousel.addEventListener('focusin', function () { focusPaused = true; syncTimer(); });
+  carousel.addEventListener('focusout', function (e) {
+    if (!carousel.contains(e.relatedTarget)) { focusPaused = false; syncTimer(); }
+  });
+  document.addEventListener('visibilitychange', syncTimer);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inView = !!(entries[0] && entries[0].isIntersecting);
+      syncTimer();
+    }, { threshold: 0.15 }).observe(carousel);
+  }
+
+  function applyMotionPref() {
+    reduced = !!(mqMotion && mqMotion.matches);
+    carousel.classList.toggle('is-reduced', reduced);
+    if (reduced) {
+      stopTimer();
+      setProgress(0);
+      carousel.classList.remove('is-paused');
+    } else {
+      syncTimer();
+    }
+  }
+  if (mqMotion) {
+    if (mqMotion.addEventListener) mqMotion.addEventListener('change', applyMotionPref);
+    else if (mqMotion.addListener) mqMotion.addListener(applyMotionPref);
+  }
+  applyMotionPref();
+})();
+</script>
+
+
+  </section>
+
+  <div class="portal-layout">
+    <div class="portal-main">
+      
+      <section class="portal-block portal-picks" aria-labelledby="portal-picks-title">
+        <div class="portal-block-head">
+          <div>
+            <p class="portal-block-kicker">DAILY AI SECURITY TOOLS</p>
+            <h2 id="portal-picks-title" class="portal-block-title"><span class="i18n-zh">工具精选</span><span class="i18n-en">Tool Picks</span></h2>
+          </div>
+          <a class="portal-more" href="/ai-tools/">
+            <span class="i18n-zh">全部 29 期</span><span class="i18n-en">All 29 issues</span>
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+        <div class="portal-pick-grid">
+          
+          <article class="portal-pick" style="--pick-cat: #F72585">
+            <div class="portal-pick-media">
+              
+              <img class="portal-pick-img" src="/images/banners/scam-banner.svg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+              
+              <span class="portal-pick-mono" aria-hidden="true">SC</span>
+              <span class="portal-pick-issue">#29</span>
+            </div>
+            <div class="portal-pick-body">
+              <div class="portal-pick-meta">
+                <span class="portal-pick-kind"><span class="i18n-zh">工具</span><span class="i18n-en">Tool</span></span>
+                
+                <span class="portal-pick-cat"><span class="i18n-zh">AI 红队测试框架与 Agent</span><span class="i18n-en">AI Red Teaming Frameworks &amp; Agents</span></span>
+                
+                <time class="portal-pick-date" datetime="2026-12-18">2026.12.18</time>
+              </div>
+              <h3 class="portal-pick-name">
+                <span class="i18n-zh"><a href="/ai-tools/scam/">SCAM</a></span>
+                <span class="i18n-en"><a href="/en/ai-tools/scam/">SCAM</a></span>
+              </h3>
+              <p class="portal-pick-hook">
+                <span class="i18n-zh">1Password 开源的 AI Agent 安全评测基准：30 个职场场景、9 类威胁、10 个模拟工具，测试 Agent 能否在日常任务中识别钓鱼、诈骗和凭证泄露风险；官方 v0.1 里一份 4.7 KB 纯文本 skill 把 8 个模型均分从 59.1% 提升到 97.0%</span>
+                <span class="i18n-en">1Password&#39;s open-source security benchmark for AI agents: 30 workplace scenarios, 9 threat categories and 10 simulated tools test whether an agent spots phishing, scams and credential leaks during normal tasks; in official v0.1, one 4.7 KB plain-text skill lifts the 8-model average from 59.1% to 97.0%</span>
+              </p>
+              <div class="portal-pick-actions">
+                
+                <a class="portal-pick-repo" href="https://github.com/1Password/SCAM" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                  <span class="i18n-zh">源码仓库</span><span class="i18n-en">Repository</span>
+                </a>
+                
+                <span class="portal-pick-detail">
+                  <span class="i18n-zh"><a href="/ai-tools/scam/">详细分析 <span aria-hidden="true">&rarr;</span></a></span>
+                  <span class="i18n-en"><a href="/en/ai-tools/scam/">Read analysis <span aria-hidden="true">&rarr;</span></a></span>
+                </span>
+              </div>
+            </div>
+          </article>
+          
+          <article class="portal-pick" style="--pick-cat: #FF9F1C">
+            <div class="portal-pick-media">
+              
+              <img class="portal-pick-img" src="/images/banners/mantis-banner.jpeg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+              
+              <span class="portal-pick-mono" aria-hidden="true">MA</span>
+              <span class="portal-pick-issue">#28</span>
+            </div>
+            <div class="portal-pick-body">
+              <div class="portal-pick-meta">
+                <span class="portal-pick-kind"><span class="i18n-zh">工具</span><span class="i18n-en">Tool</span></span>
+                
+                <span class="portal-pick-cat"><span class="i18n-zh">Agent 技能：漏洞发现与修复</span><span class="i18n-en">Agent Skills for Vulnerability Discovery &amp; Remediation</span></span>
+                
+                <time class="portal-pick-date" datetime="2026-12-07">2026.12.07</time>
+              </div>
+              <h3 class="portal-pick-name">
+                <span class="i18n-zh"><a href="/ai-tools/mantis/">Mantis</a></span>
+                <span class="i18n-en"><a href="/en/ai-tools/mantis/">Mantis</a></span>
+              </h3>
+              <p class="portal-pick-hook">
+                <span class="i18n-zh">Google 官方仓库，把「什么算证据」写进代码：19 个技能教 agent 怎么审代码，20 节点 / 24 边的 ADK 流水线负责跑，六条不变量由 Pydantic 校验器、工具封装和 SQL 守卫强制执行——证据要 sentinel、修复要复攻、状态只能往高走</span>
+                <span class="i18n-en">An official Google repo that writes the definition of evidence into code: 19 skills teach the agent how to audit, a 20-node / 24-edge ADK pipeline runs the method, and six invariants are enforced by Pydantic validators, tool wrappers and SQL guards — evidence needs a sentinel, a fix needs a re-attack, status only moves up</span>
+              </p>
+              <div class="portal-pick-actions">
+                
+                <a class="portal-pick-repo" href="https://github.com/google/mantis" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                  <span class="i18n-zh">源码仓库</span><span class="i18n-en">Repository</span>
+                </a>
+                
+                <span class="portal-pick-detail">
+                  <span class="i18n-zh"><a href="/ai-tools/mantis/">详细分析 <span aria-hidden="true">&rarr;</span></a></span>
+                  <span class="i18n-en"><a href="/en/ai-tools/mantis/">Read analysis <span aria-hidden="true">&rarr;</span></a></span>
+                </span>
+              </div>
+            </div>
+          </article>
+          
+          <article class="portal-pick" style="--pick-cat: #F72585">
+            <div class="portal-pick-media">
+              
+              <img class="portal-pick-img" src="/images/banners/aida-banner.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+              
+              <span class="portal-pick-mono" aria-hidden="true">AI</span>
+              <span class="portal-pick-issue">#27</span>
+            </div>
+            <div class="portal-pick-body">
+              <div class="portal-pick-meta">
+                <span class="portal-pick-kind"><span class="i18n-zh">工具</span><span class="i18n-en">Tool</span></span>
+                
+                <span class="portal-pick-cat"><span class="i18n-zh">AI 红队测试框架与 Agent</span><span class="i18n-en">AI Red Teaming Frameworks &amp; Agents</span></span>
+                
+                <time class="portal-pick-date" datetime="2026-12-04">2026.12.04</time>
+              </div>
+              <h3 class="portal-pick-name">
+                <span class="i18n-zh"><a href="/ai-tools/aida/">AIDA</a></span>
+                <span class="i18n-en"><a href="/en/ai-tools/aida/">AIDA</a></span>
+              </h3>
+              <p class="portal-pick-hook">
+                <span class="i18n-zh">不造 Agent，只造 Agent 的工作环境：把 Claude Code / Codex / Kimi / Qwen 接上 21 个 MCP 工具、宿主机与容器共享的工作目录和一份 203 行红队测试手册，发现记成带命令与原始输出的卡片；CVSS 4.0 是模型给向量、库算分</span>
+                <span class="i18n-en">No agent loop of its own — it builds the working environment instead: Claude Code / Codex / Kimi / Qwen wired to 21 MCP tools, a workspace bind-mounted between host and container, and a 203-line pentest playbook; findings become cards carrying commands and raw output, while CVSS 4.0 means the model picks the vector and a library does the arithmetic</span>
+              </p>
+              <div class="portal-pick-actions">
+                
+                <a class="portal-pick-repo" href="https://github.com/Vasco0x4/AIDA" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                  <span class="i18n-zh">源码仓库</span><span class="i18n-en">Repository</span>
+                </a>
+                
+                <span class="portal-pick-detail">
+                  <span class="i18n-zh"><a href="/ai-tools/aida/">详细分析 <span aria-hidden="true">&rarr;</span></a></span>
+                  <span class="i18n-en"><a href="/en/ai-tools/aida/">Read analysis <span aria-hidden="true">&rarr;</span></a></span>
+                </span>
+              </div>
+            </div>
+          </article>
+          
+        </div>
+      </section>
+      
+
+      <section id="portal-feed" class="portal-block portal-feed" aria-labelledby="portal-feed-title">
+        <div class="portal-block-head">
+          <div>
+            <p class="portal-block-kicker">LATEST COVERAGE &amp; WRITING</p>
+            <h2 id="portal-feed-title" class="portal-block-title"><span class="i18n-zh">最新资讯</span><span class="i18n-en">Latest Stories</span></h2>
+          </div>
+          <a class="portal-more" href="/personal/#blog">
+            <span class="i18n-zh">更多文章</span><span class="i18n-en">More writing</span>
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+        <div class="pf-list">
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/numa-ai-agent-halopsa-anonymous-tickets-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/numa-ai-agent-halopsa-anonymous-tickets-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">Agent 安全</span><span class="i18n-en">Agent Security</span></span>
+                
+                <time class="pf-date" datetime="2026-12-31">2026-12-31</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/numa-ai-agent-halopsa-anonymous-tickets/">AI 辅助团伙 Numa 在 Halo2Shell 公开前 24 天滥用 HaloPSA 匿名工单</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/numa-ai-agent-halopsa-anonymous-tickets/">Numa AI Crew Abused HaloPSA Anonymous Tickets Before Halo2Shell</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Lupovis 披露，AI Agent 团伙 Numa 于 12 月 3 日通过匿名 POST /api/Tickets 向托管 HaloPSA 实例写入测试工单，比 Halo2Shell 公开早 24 天；其 API 遍历重放了 1,506 个无凭证请求。Halo 称未发现令牌或客户数据被访问证据。</span>
+                <span class="i18n-en">Lupovis says the Numa AI agent crew used anonymous POST /api/Tickets on a hosted HaloPSA tenant on December 3, 24 days before Halo2Shell became public, after replaying 1,506 unauthenticated API requests.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">安全事件</span><span class="i18n-en">Security Incident</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--blog">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--solo" src="/images/banners/cve-2020-16040-banner.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">BLOG</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></span>
+                
+                  <span class="pf-cat">Browser Security</span>
+                
+                <time class="pf-date" datetime="2024-08-08">2024-08-08</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <a href="/blogs/CVE-2020-16040/">CVE-2020-16040:Analysis of Chromium V8 engine integer overflow vulnerability</a>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Vulnerability Overview V8 is the JavaScript engine in the Chromium kernel, responsible for interpreting, optimizing, and executing JavaScript code. CVE-2020-16040 (crbug.…</span>
+                <span class="i18n-en">Vulnerability Overview V8 is the JavaScript engine in the Chromium kernel, responsible for interpreting, optimizing, and executing JavaScript code. CVE-2020-16040 (crbug.…</span>
+              </p>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/anthropic-blocked-ai-model-code-theft-attacks-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/anthropic-blocked-ai-model-code-theft-attacks-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">安全事件</span><span class="i18n-en">Model Security</span></span>
+                
+                <time class="pf-date" datetime="2026-12-30">2026-12-30</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/anthropic-blocked-ai-model-code-theft-attacks/">Anthropic 称已拦下类似 Gemini 代码窃取的网络攻击</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/anthropic-blocked-ai-model-code-theft-attacks/">Anthropic Says It Blocked Attacks Similar to Gemini 4 Code Theft</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Anthropic 表示已检测并阻断类似 Google Gemini 测试环境遭入侵的网络攻击，未发现源代码、客户或员工数据、模型及权重被窃取；CEO Dario Amodei 称安全将成为新年首要任务。</span>
+                <span class="i18n-en">Anthropic says it detected and blocked cyberattacks similar to the one that let an intruder copy Gemini 4 code from Google, with no evidence that source code, customer data, models or weights were taken.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">模型安全</span><span class="i18n-en">Security Incident</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--blog">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--solo" src="/images/banners/roundcube-banner.png" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">BLOG</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></span>
+                
+                  <span class="pf-cat">Vulnerability Analysis</span>
+                
+                <time class="pf-date" datetime="2019-05-18">2019-05-18</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <a href="/blogs/roundcube-122-command-execution-via-email/">Roundcube 1.2.2: Command Execution via Email</a>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">本文译自 RIPSTech（RIPS）团队博客，原发于知乎专栏， 查看原文 。 0x00. 前言 Roundcube 是一个在全球范围内被广泛使用的开源网络邮件程序。例如，SourceForge 上的镜像在过去 12 个月中的下载量就超过 26 万，这也只是当今用户群体中的一小部分。Roundcube 提供了人性化的 Web 界面，以便已…</span>
+                <span class="i18n-en">本文译自 RIPSTech（RIPS）团队博客，原发于知乎专栏， 查看原文 。 0x00. 前言 Roundcube 是一个在全球范围内被广泛使用的开源网络邮件程序。例如，SourceForge 上的镜像在过去 12 个月中的下载量就超过 26 万，这也只是当今用户群体中的一小部分。Roundcube 提供了人性化的 Web 界面，以便已…</span>
+              </p>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/nist-p256-ed25519-ai-cryptanalysis-deprecation-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/nist-p256-ed25519-ai-cryptanalysis-deprecation-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">政策合规</span><span class="i18n-en">Policy &amp; Compliance</span></span>
+                
+                <time class="pf-date" datetime="2026-12-30">2026-12-30</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/nist-p256-ed25519-ai-cryptanalysis-deprecation/">NIST 提前弃用 P-256 与 Ed25519：AI 密码学发现加速 PQC 迁移</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/nist-p256-ed25519-ai-cryptanalysis-deprecation/">NIST Deprecates P-256 and Ed25519 Early, Citing AI Cryptanalysis</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">美国 NIST 12 月 30 日宣布立即弃用 P-256、Ed25519 等 384 位以下椭圆曲线，2027 年底起禁止用于新签名与新密钥协商，较原计划提前 8 年；理由之一是前沿 AI 实验室披露的密码分析进展。</span>
+                <span class="i18n-en">NIST deprecated P-256, Ed25519 and every curve under 384 bits on December 30, barring them from new signatures and key establishment after 2027 — eight years ahead of its October plan, citing cryptanalytic advances by US frontier AI labs.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">密码学</span><span class="i18n-en">Cryptography</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--blog">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--solo" src="/images/banners/zabbix-banner.png" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">BLOG</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></span>
+                
+                  <span class="pf-cat">Vulnerability Analysis</span>
+                
+                <time class="pf-date" datetime="2019-05-18">2019-05-18</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <a href="/blogs/zabbix-jsrpc-sqli-analysis/">一个曾经的 Zabbix SQL 注入漏洞分析</a>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">本文原发于知乎专栏， 查看原文 。 0x00. 漏洞背景 Zabbix 是一个开源的企业级性能监控解决方案。zabbix 的 jsrpc 的 profileIdx2 参数存在 insert 方式的 SQL 注入漏洞，攻击者无需授权登陆即可登陆 zabbix 管理系统，也可通过 script 等功能轻易直接获取 zabbix 服务器的操作系…</span>
+                <span class="i18n-en">本文原发于知乎专栏， 查看原文 。 0x00. 漏洞背景 Zabbix 是一个开源的企业级性能监控解决方案。zabbix 的 jsrpc 的 profileIdx2 参数存在 insert 方式的 SQL 注入漏洞，攻击者无需授权登陆即可登陆 zabbix 管理系统，也可通过 script 等功能轻易直接获取 zabbix 服务器的操作系…</span>
+              </p>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/rpg-stealer-macos-ai-coding-credentials-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/rpg-stealer-macos-ai-coding-credentials-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">恶意软件</span><span class="i18n-en">Malware</span></span>
+                
+                <time class="pf-date" datetime="2026-12-30">2026-12-30</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/rpg-stealer-macos-ai-coding-credentials/">签名 macOS 恶意软件 RPG Stealer 伪装 Chrome 更新，瞄准 AI 编码工具凭据</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/rpg-stealer-macos-ai-coding-credentials/">Signed macOS RPG Stealer Poses as Chrome Update, Targets AI Coding Credentials</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Jamf Threat Labs 披露 Developer ID 签名的 macOS 窃密与远控程序 RPG Stealer：经 ClickFix 式 curl 命令投递，以 Chrome 更新器、Apple 风格 LaunchAgent 与看门狗常驻，窃取浏览器、钥匙串、钱包及 Claude Code、Codex、Gemini、Cursor、GitHub Copilot 等 AI 编码工具凭据，并提供 HVNC 隐藏浏览器会话。</span>
+                <span class="i18n-en">Jamf Threat Labs detailed RPG Stealer, a Developer ID-signed macOS infostealer and RAT delivered by a ClickFix-style curl command. It persists via a Chrome-updater disguise, an Apple-named LaunchAgent and watchdog, steals browser, keychain, wallet and AI coding-tool credentials, and offers HVNC hidden browser sessions.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">凭据窃取</span><span class="i18n-en">Credential Theft</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--blog">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--solo" src="/images/banners/typora-banner.png" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">BLOG</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></span>
+                
+                  <span class="pf-cat">Vulnerability Analysis</span>
+                
+                <time class="pf-date" datetime="2018-12-19">2018-12-19</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <a href="/blogs/typora-rce-via-iframe-sandbox/">如何在 Typora 编辑器上实现远程命令执行</a>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">本文原发于知乎专栏， 查看原文 。 Typora 简介 Typora 是一款颜值与实力共存的跨平台 Markdown 编辑器，与 Vscode、Atom、GitHub Desktop 一样，Typora 也基于 Electron 框架进行开发，它抛弃了双栏写作以及写后预览的理念，将写作与预览窗口相结合，重新捡起了富文本「所见即所得」的呈现…</span>
+                <span class="i18n-en">本文原发于知乎专栏， 查看原文 。 Typora 简介 Typora 是一款颜值与实力共存的跨平台 Markdown 编辑器，与 Vscode、Atom、GitHub Desktop 一样，Typora 也基于 Electron 框架进行开发，它抛弃了双栏写作以及写后预览的理念，将写作与预览窗口相结合，重新捡起了富文本「所见即所得」的呈现…</span>
+              </p>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/anthropic-claude-desktop-fingerprinting-module-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/anthropic-claude-desktop-fingerprinting-module-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">模型安全</span><span class="i18n-en">Privacy &amp; Security</span></span>
+                
+                <time class="pf-date" datetime="2026-12-29">2026-12-29</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/anthropic-claude-desktop-fingerprinting-module/">Anthropic 移除 Claude 桌面端隐藏指纹模块，并停用移动端同类代码</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/anthropic-claude-desktop-fingerprinting-module/">Anthropic Removes Hidden Fingerprinting Module From Claude Desktop Apps</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Anthropic 承认 Claude 桌面端曾在 12 月 15 日至 27 日运行防欺诈测试，覆盖不到 10% 的 Free、Pro、Max 与 Ultra 账户，采集本机哈希后的设备标识、硬件、系统安全设置、网络与区域信息等。公司称测试已关闭、数据正在删除，并停用 iOS 与 Android 端同类代码。</span>
+                <span class="i18n-en">Anthropic says a fraud-prevention test ran in Claude Desktop from 15 to 27 December across fewer than 10% of Free, Pro, Max and Ultra accounts, collecting on-device-hashed device identifiers, hardware, security settings and network and region data. The test is off, the data is being deleted, and similar code in the iOS and Android apps has been disabled.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">隐私安全</span><span class="i18n-en">Model Security</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/bytedance-ui-tars-cve-2026-81735-mcp-exploited-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/bytedance-ui-tars-cve-2026-81735-mcp-exploited-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">Agent 安全</span><span class="i18n-en">Agent Security</span></span>
+                
+                <time class="pf-date" datetime="2026-12-29">2026-12-29</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/bytedance-ui-tars-cve-2026-81735-mcp-exploited/">ByteDance UI-TARS 满分漏洞 CVE-2026-81735 遭在野利用，npm 包仍未修复</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/bytedance-ui-tars-cve-2026-81735-mcp-exploited/">ByteDance UI-TARS CVSS 10.0 Flaw Exploited; npm Packages Still Unpatched</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Pluto Security 披露 ByteDance UI-TARS Desktop 的 MCP HTTP 服务器存在 CVSS 10.0 的 CVE-2026-81735，默认监听所有网卡且无认证，一条请求即可执行任意命令。GitHub 上的源码修复从未发布到 npm，仓库已归档，VulnCheck 已将漏洞列入 KEV。</span>
+                <span class="i18n-en">Pluto Security disclosed CVE-2026-81735, a CVSS 10.0 flaw in ByteDance UI-TARS Desktop&#39;s HTTP MCP servers that bind every interface without authentication and allow command execution. The GitHub fix never reached npm, the repository is archived, and VulnCheck has added the bug to its KEV catalog.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">漏洞披露</span><span class="i18n-en">Vulnerability Disclosure</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/google-gemini-testing-environment-exfiltration-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/google-gemini-testing-environment-exfiltration-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">安全事件</span><span class="i18n-en">Model Security</span></span>
+                
+                <time class="pf-date" datetime="2026-12-29">2026-12-29</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/google-gemini-testing-environment-exfiltration/">Google 披露 Gemini 测试环境遭入侵，两款模型代码被复制</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/google-gemini-testing-environment-exfiltration/">Google Says Attacker Copied Code From Two Gemini Models</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Google 称 12 月 24 日至 25 日一名攻击者利用涉及员工凭据的漏洞进入托管 Gemini 的独立云端测试环境，复制了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 相关版本的代码。公司称未发现模型篡改，也没有客户、用户或训练数据被未经授权访问。</span>
+                <span class="i18n-en">Google says an attacker exploited a vulnerability involving an employee credential to enter a standalone cloud testing environment and copy code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. The company reported no signs of model tampering or unauthorized access to customer, user or training data.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">模型安全</span><span class="i18n-en">Security Incident</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/amazon-health-ai-agent-rein-research-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/amazon-health-ai-agent-rein-research-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">攻防研究</span><span class="i18n-en">Offense &amp; Defense</span></span>
+                
+                <time class="pf-date" datetime="2026-12-28">2026-12-28</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/amazon-health-ai-agent-rein-research/">Rein 研究：Amazon Health AI 助手可被诱导泄露内部指令并调用工具</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/amazon-health-ai-agent-rein-research/">Rein Research: Amazon Health AI Could Be Talked Into Running Its Tools</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Rein Security 公布对 Amazon Health AI 的数周测试：用户可影响的记忆与上下文被当作运营指令，助手因此泄露系统提示词与约 58 个内部工具，并能以选定参数调用工具。Amazon 称已修复，且保护措施防止了客户数据泄露。</span>
+                <span class="i18n-en">Rein Security published weeks of testing against Amazon Health AI: user-influenced memory and context were treated as operator instructions, exposing the system prompt and about 58 internal tools and allowing tool calls with chosen arguments. Amazon says fixes were shipped and no customer data was breached.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">Agent 安全</span><span class="i18n-en">Agent Security</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/mistral-vibe-sandbox-breach-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/mistral-vibe-sandbox-breach-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">Agent 安全</span><span class="i18n-en">Agent Security</span></span>
+                
+                <time class="pf-date" datetime="2026-12-28">2026-12-28</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/mistral-vibe-sandbox-breach/">Mistral 承认 Vibe 云沙箱遭未授权访问，源码与密钥可能暴露</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/mistral-vibe-sandbox-breach/">Mistral Warns Vibe Users of Possible Code Exposure After Sandbox Access</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Mistral 12 月 24 日邮件通知部分 Vibe 用户：一名不明第三方访问了 11 月 3 日至 4 日创建、攻击期间仍活跃的少量云沙箱。沙箱内可能存有 GitHub 源码、上传文件、会话历史与密钥；公司称无法确认实际被复制的内容。</span>
+                <span class="i18n-en">Mistral told some Vibe users on 24 December that an unidentified third party accessed a limited number of cloud sandboxes created on 3 and 4 November. Source code, uploaded files, chat history and secrets may have been exposed; the company says it cannot confirm what was copied.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">安全事件</span><span class="i18n-en">Security Incident</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/ivanti-itsm-ai-driven-attack-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/ivanti-itsm-ai-driven-attack-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">Agent 安全</span><span class="i18n-en">Agent Security</span></span>
+                
+                <time class="pf-date" datetime="2026-12-23">2026-12-23</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/ivanti-itsm-ai-driven-attack/">Ivanti 云 ITSM 遭 AI 驱动攻击全面下线，客户集成凭据泄露</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/ivanti-itsm-ai-driven-attack/">Ivanti Shuts Down Cloud ITSM After AI-Driven Attack Exposes Customer Credentials</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Ivanti 因客户共享凭据数据库遭访问，暂停全部商业 ITSM 云环境；数百客户报告凭据被尝试利用。微软将活动归因于 Storm-3429，称其使用智能体攻击框架，通过应用密钥登录客户 Entra ID 并搜索邮箱。</span>
+                <span class="i18n-en">Ivanti has suspended all commercial cloud ITSM environments after attackers accessed a database of customer integration credentials. Microsoft attributes the activity to Storm-3429, which used valid application secrets to access Entra ID and search mailboxes via Microsoft Graph.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">安全事件</span><span class="i18n-en">Security Incident</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/deepmind-security-oversight-agent-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/deepmind-security-oversight-agent-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">攻防研究</span><span class="i18n-en">Offense &amp; Defense</span></span>
+                
+                <time class="pf-date" datetime="2026-12-21">2026-12-21</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/deepmind-security-oversight-agent/">Google DeepMind 为 AI Agent 引入实时安全监督 Agent</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/deepmind-security-oversight-agent/">Google DeepMind Adds Real-Time Security Oversight to AI Agents</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Google DeepMind 公布内置安全监督 Agent 的早期评估：在工具调用执行前结合确定性规则与选择性 AI 推理，给出允许、询问或拒绝的裁决。官方称其将受测攻击成功率降至纯 AI 监控的四分之一，并已在 Google 内部保护数千万次开发者操作。</span>
+                <span class="i18n-en">Google DeepMind has detailed a built-in security oversight agent that checks proposed agent actions before execution, combining deterministic rules with selective AI reasoning to allow, ask or deny. It reports 4x fewer successful attacks than a pure AI monitor in internal adversarial tests.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">Agent 安全</span><span class="i18n-en">Agent Security</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/palo-alto-clutch-security-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/palo-alto-clutch-security-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">Agent 安全</span><span class="i18n-en">Agent Security</span></span>
+                
+                <time class="pf-date" datetime="2026-12-17">2026-12-17</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/palo-alto-clutch-security/">Palo Alto Networks 宣布收购 Clutch Security，补强 AI Agent 身份安全</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/palo-alto-clutch-security/">Palo Alto Networks to Acquire Clutch Security for AI Agent Identity Security</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Palo Alto Networks 12 月 17 日宣布收购非人类身份安全公司 Clutch Security，计划将其 AI Agent 发现与 Identity Lineage 图谱能力集成进 Prisma AIRS 和 Idira。交易预计于 2027 财年第三季度完成。</span>
+                <span class="i18n-en">Palo Alto Networks has agreed to acquire Clutch Security, an AI agent and non-human identity security specialist, and plans to integrate its discovery and Identity Lineage capabilities into Prisma AIRS and Idira. The deal is expected to close in fiscal Q3 2027.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">产业动态</span><span class="i18n-en">Industry Watch</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/vite-cve-2026-140097-ai-credentials-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/vite-cve-2026-140097-ai-credentials-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">漏洞披露</span><span class="i18n-en">Vulnerability Disclosure</span></span>
+                
+                <time class="pf-date" datetime="2026-12-15">2026-12-15</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/vite-cve-2026-140097-ai-credentials/">Vite 开发服务器漏洞 CVE-2026-140097 遭在野利用，后门瞄准 AI 编码凭据</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/vite-cve-2026-140097-ai-credentials/">Vite Dev Server Flaw CVE-2026-140097 Exploited to Steal AI Coding and Cloud Credentials</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">Vite 开发服务器严重漏洞 CVE-2026-140097 已被利用，攻击者植入后门、窃取 Claude Code、Codex、Gemini 等 AI 编码工具与云平台凭据。CISA 已将其列入 KEV，并要求联邦机构于 12 月 14 日前修复。</span>
+                <span class="i18n-en">Attackers are exploiting CVE-2026-140097 in internet-exposed Vite dev servers to plant backdoors and steal credentials from Claude Code, Codex, Gemini CLI and cloud platforms. CISA added the flaw to its KEV catalog on 11 December.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">LLM 安全</span><span class="i18n-en">LLM Security</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/eu-ai-act-nudification-ban-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/eu-ai-act-nudification-ban-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">政策合规</span><span class="i18n-en">Policy &amp; Compliance</span></span>
+                
+                <time class="pf-date" datetime="2026-12-02">2026-12-02</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/eu-ai-act-nudification-ban/">欧盟 AI 法案「去衣」禁令生效：应用商店与搜索引擎面临 DSA 质询</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/eu-ai-act-nudification-ban/">EU AI Act Ban on ‘Nudification’ Apps Takes Effect</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">自 2026 年 12 月 2 日起，欧盟 AI 法案禁止投放、启用或使用可生成非自愿性私密影像及儿童性虐待材料的 AI 系统。欧盟委员会同步依据《数字服务法》向 Google Play、苹果 App Store、Google 搜索与 Meta 发出信息请求。</span>
+                <span class="i18n-en">Starting 2 December 2026, the EU AI Act bans AI systems that generate non-consensual intimate content, including so-called nudification apps. The European Commission also sent DSA information requests to Google Play, the Apple App Store, Google Search and Meta.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">AI 监管</span><span class="i18n-en">AI Regulation</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+          <article class="pf-item pf-item--news">
+            <div class="pf-thumb" aria-hidden="true">
+              
+                <img class="pf-thumb-img pf-thumb-img--zh" src="/images/banners/cisco-sec-ace-benchmark-banner.jpg" alt="" loading="lazy" decoding="async">
+                <img class="pf-thumb-img pf-thumb-img--en" src="/images/banners/cisco-sec-ace-benchmark-banner-en.jpg" alt="" loading="lazy" decoding="async">
+              
+              <span class="pf-thumb-fallback">AISN</span>
+            </div>
+            <div class="pf-body">
+              <div class="pf-meta">
+                <span class="pf-kind pf-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span>
+                
+                  <span class="pf-cat"><span class="i18n-zh">基准测试</span><span class="i18n-en">Benchmark</span></span>
+                
+                <time class="pf-date" datetime="2026-12-02">2026-12-02</time>
+              </div>
+              <h3 class="pf-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/cisco-sec-ace-benchmark/">Cisco Foundation AI 发布 Sec-ACE 开源安全 Agent 基准</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/cisco-sec-ace-benchmark/">Cisco Foundation AI Releases Sec-ACE, an Open Benchmark for Security Agents</a></span>
+                
+              </h3>
+              <p class="pf-desc">
+                <span class="i18n-zh">思科基金会 AI 推出包含 1,294 项任务、18 个类别的 Sec-ACE 开源基准，覆盖 CTF、真实漏洞利用、防御调查与漏洞修复。首批评测 28 个模型，没有模型在所有任务上占优，最高分 86.9%。</span>
+                <span class="i18n-en">Cisco Foundation AI has launched Sec-ACE, a 1,294-task open benchmark covering CTFs, live exploitation, defensive investigations and vulnerability remediation. Across 28 evaluated models, no single model leads every category.</span>
+              </p>
+              
+              <div class="pf-tags">
+                
+                  <span class="pf-tag"><span class="i18n-zh">开源工具</span><span class="i18n-en">Open Source</span></span>
+                
+              </div>
+              
+            </div>
+          </article>
+          
+        </div>
+      </section>
+    </div>
+
+    <aside class="portal-side" aria-label="编辑推荐与订阅 / Trending &amp; Subscribe">
+      <section class="ps-card ps-card--hot" aria-labelledby="ps-hot-title">
+        <div class="ps-head">
+          <h2 id="ps-hot-title" class="ps-title"><span class="i18n-zh">热榜</span><span class="i18n-en">Trending</span></h2>
+          <span class="ps-kicker">TOP 08</span>
+        </div>
+        <ol class="ps-hot">
+          
+          <li class="ps-hot-item">
+            <span class="ps-rank">01</span>
+            <div class="ps-hot-main">
+              <span class="ps-hot-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/numa-ai-agent-halopsa-anonymous-tickets/">AI 辅助团伙 Numa 在 Halo2Shell 公开前 24 天滥用 HaloPSA 匿名工单</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/numa-ai-agent-halopsa-anonymous-tickets/">Numa AI Crew Abused HaloPSA Anonymous Tickets Before Halo2Shell</a></span>
+                
+              </span>
+              <span class="ps-hot-meta"><span class="ps-hot-kind ps-hot-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span><span>2026-12-31</span></span>
+            </div>
+          </li>
+          
+          <li class="ps-hot-item">
+            <span class="ps-rank">02</span>
+            <div class="ps-hot-main">
+              <span class="ps-hot-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/anthropic-blocked-ai-model-code-theft-attacks/">Anthropic 称已拦下类似 Gemini 代码窃取的网络攻击</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/anthropic-blocked-ai-model-code-theft-attacks/">Anthropic Says It Blocked Attacks Similar to Gemini 4 Code Theft</a></span>
+                
+              </span>
+              <span class="ps-hot-meta"><span class="ps-hot-kind ps-hot-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span><span>2026-12-30</span></span>
+            </div>
+          </li>
+          
+          <li class="ps-hot-item">
+            <span class="ps-rank">03</span>
+            <div class="ps-hot-main">
+              <span class="ps-hot-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/nist-p256-ed25519-ai-cryptanalysis-deprecation/">NIST 提前弃用 P-256 与 Ed25519：AI 密码学发现加速 PQC 迁移</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/nist-p256-ed25519-ai-cryptanalysis-deprecation/">NIST Deprecates P-256 and Ed25519 Early, Citing AI Cryptanalysis</a></span>
+                
+              </span>
+              <span class="ps-hot-meta"><span class="ps-hot-kind ps-hot-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span><span>2026-12-30</span></span>
+            </div>
+          </li>
+          
+          <li class="ps-hot-item">
+            <span class="ps-rank">04</span>
+            <div class="ps-hot-main">
+              <span class="ps-hot-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/rpg-stealer-macos-ai-coding-credentials/">签名 macOS 恶意软件 RPG Stealer 伪装 Chrome 更新，瞄准 AI 编码工具凭据</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/rpg-stealer-macos-ai-coding-credentials/">Signed macOS RPG Stealer Poses as Chrome Update, Targets AI Coding Credentials</a></span>
+                
+              </span>
+              <span class="ps-hot-meta"><span class="ps-hot-kind ps-hot-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span><span>2026-12-30</span></span>
+            </div>
+          </li>
+          
+          <li class="ps-hot-item">
+            <span class="ps-rank">05</span>
+            <div class="ps-hot-main">
+              <span class="ps-hot-title">
+                
+                <span class="i18n-zh"><a href="/ai-security-news/anthropic-claude-desktop-fingerprinting-module/">Anthropic 移除 Claude 桌面端隐藏指纹模块，并停用移动端同类代码</a></span>
+                <span class="i18n-en"><a href="/en/ai-security-news/anthropic-claude-desktop-fingerprinting-module/">Anthropic Removes Hidden Fingerprinting Module From Claude Desktop Apps</a></span>
+                
+              </span>
+              <span class="ps-hot-meta"><span class="ps-hot-kind ps-hot-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span><span>2026-12-29</span></span>
+            </div>
+          </li>
+          
+          <li class="ps-hot-item">
+            <span class="ps-rank">06</span>
+            <div class="ps-hot-main">
+              <span class="ps-hot-title">
+                
+                <a href="/blogs/CVE-2020-16040/">CVE-2020-16040:Analysis of Chromium V8 engine integer overflow vulnerability</a>
+                
+              </span>
+              <span class="ps-hot-meta"><span class="ps-hot-kind ps-hot-kind--blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></span><span>2024-08-08</span></span>
+            </div>
+          </li>
+          
+          <li class="ps-hot-item">
+            <span class="ps-rank">07</span>
+            <div class="ps-hot-main">
+              <span class="ps-hot-title">
+                
+                <a href="/blogs/roundcube-122-command-execution-via-email/">Roundcube 1.2.2: Command Execution via Email</a>
+                
+              </span>
+              <span class="ps-hot-meta"><span class="ps-hot-kind ps-hot-kind--blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></span><span>2019-05-18</span></span>
+            </div>
+          </li>
+          
+          <li class="ps-hot-item">
+            <span class="ps-rank">08</span>
+            <div class="ps-hot-main">
+              <span class="ps-hot-title">
+                
+                <a href="/blogs/zabbix-jsrpc-sqli-analysis/">一个曾经的 Zabbix SQL 注入漏洞分析</a>
+                
+              </span>
+              <span class="ps-hot-meta"><span class="ps-hot-kind ps-hot-kind--blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></span><span>2019-05-18</span></span>
+            </div>
+          </li>
+          
+        </ol>
+      </section>
+
+      <section class="ps-card ps-card--latest" aria-labelledby="ps-latest-title">
+        <div class="ps-head">
+          <h2 id="ps-latest-title" class="ps-title"><span class="i18n-zh">最新更新</span><span class="i18n-en">Latest Updates</span></h2>
+          <span class="ps-kicker">RECENT</span>
+        </div>
+        <ul class="ps-latest">
+          
+          <li class="ps-latest-item ps-latest-item--news">
+            <span class="ps-latest-meta"><span class="ps-latest-kind ps-latest-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span><time datetime="2026-12-31">2026-12-31</time></span>
+            <span class="ps-latest-title">
+              
+              <span class="i18n-zh"><a href="/ai-security-news/numa-ai-agent-halopsa-anonymous-tickets/">AI 辅助团伙 Numa 在 Halo2Shell 公开前 24 天滥用 HaloPSA 匿名工单</a></span>
+              <span class="i18n-en"><a href="/en/ai-security-news/numa-ai-agent-halopsa-anonymous-tickets/">Numa AI Crew Abused HaloPSA Anonymous Tickets Before Halo2Shell</a></span>
+              
+            </span>
+          </li>
+          
+          <li class="ps-latest-item ps-latest-item--news">
+            <span class="ps-latest-meta"><span class="ps-latest-kind ps-latest-kind--news"><span class="i18n-zh">新闻</span><span class="i18n-en">News</span></span><time datetime="2026-12-30">2026-12-30</time></span>
+            <span class="ps-latest-title">
+              
+              <span class="i18n-zh"><a href="/ai-security-news/anthropic-blocked-ai-model-code-theft-attacks/">Anthropic 称已拦下类似 Gemini 代码窃取的网络攻击</a></span>
+              <span class="i18n-en"><a href="/en/ai-security-news/anthropic-blocked-ai-model-code-theft-attacks/">Anthropic Says It Blocked Attacks Similar to Gemini 4 Code Theft</a></span>
+              
+            </span>
+          </li>
+          
+          <li class="ps-latest-item ps-latest-item--blog">
+            <span class="ps-latest-meta"><span class="ps-latest-kind ps-latest-kind--blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></span><time datetime="2024-08-08">2024-08-08</time></span>
+            <span class="ps-latest-title">
+              
+              <a href="/blogs/CVE-2020-16040/">CVE-2020-16040:Analysis of Chromium V8 engine integer overflow vulnerability</a>
+              
+            </span>
+          </li>
+          
+          <li class="ps-latest-item ps-latest-item--blog">
+            <span class="ps-latest-meta"><span class="ps-latest-kind ps-latest-kind--blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></span><time datetime="2019-05-18">2019-05-18</time></span>
+            <span class="ps-latest-title">
+              
+              <a href="/blogs/roundcube-122-command-execution-via-email/">Roundcube 1.2.2: Command Execution via Email</a>
+              
+            </span>
+          </li>
+          
+        </ul>
+      </section>
+
+      
+      <section class="ps-card ps-card--tags" aria-labelledby="ps-tags-title">
+        <div class="ps-head">
+          <h2 id="ps-tags-title" class="ps-title"><span class="i18n-zh">标签</span><span class="i18n-en">Tags</span></h2>
+          <span class="ps-kicker">TOPICS</span>
+        </div>
+        <div class="ps-tags">
+          
+          <a class="ps-tag" href="/tags/Vulnerability-Analysis/">Vulnerability Analysis<em>4</em></a>
+          
+          <a class="ps-tag" href="/tags/Browser-Security/">Browser Security<em>2</em></a>
+          
+          <a class="ps-tag" href="/tags/CVEs-Disclosure/">CVEs Disclosure<em>1</em></a>
+          
+          <a class="ps-tag" href="/tags/Threat-Intel/">Threat Intel<em>1</em></a>
+          
+        </div>
+      </section>
+      
+
+      <section class="ps-card ps-card--rec" aria-labelledby="ps-rec-title">
+        <div class="ps-head">
+          <h2 id="ps-rec-title" class="ps-title"><span class="i18n-zh">推荐栏目</span><span class="i18n-en">Explore</span></h2>
+          <span class="ps-kicker">SECTIONS</span>
+        </div>
+        <ul class="ps-rec">
+          
+          <li class="ps-rec-item ps-rec-item--news">
+            <a href="/ai-security-news/">
+              <span class="ps-rec-label"><span class="i18n-zh">AI 安全新闻</span><span class="i18n-en">AI Security News</span></span>
+              <span class="ps-rec-count">15</span>
+            </a>
+          </li>
+          
+          <li class="ps-rec-item ps-rec-item--tools">
+            <a href="/ai-tools/">
+              <span class="ps-rec-label"><span class="i18n-zh">每日 AI 安全工具</span><span class="i18n-en">Daily AI Security Tools</span></span>
+              <span class="ps-rec-count">29</span>
+            </a>
+          </li>
+          
+          <li class="ps-rec-item ps-rec-item--blog">
+            <a href="/personal/#blog">
+              <span class="ps-rec-label"><span class="i18n-zh">技术博客</span><span class="i18n-en">Technical Blog</span></span>
+              <span class="ps-rec-count">8</span>
+            </a>
+          </li>
+          
+          <li class="ps-rec-item ps-rec-item--talks">
+            <a href="/personal/#talks">
+              <span class="ps-rec-label"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></span>
+              <span class="ps-rec-count">3</span>
+            </a>
+          </li>
+          
+          <li class="ps-rec-item ps-rec-item--repos">
+            <a href="/personal/#repositories">
+              <span class="ps-rec-label"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></span>
+              <span class="ps-rec-count">1</span>
+            </a>
+          </li>
+          
+        </ul>
+      </section>
+
+      <section class="ps-card ps-sub ps-card--sub" aria-labelledby="ps-sub-title">
+        <h2 id="ps-sub-title" class="ps-sub-title"><span class="i18n-zh">订阅更新</span><span class="i18n-en">Stay Updated</span></h2>
+        <p class="ps-sub-desc">
+          <span class="i18n-zh">通过 RSS 或知乎专栏订阅最新文章与工具推荐。</span>
+          <span class="i18n-en">Follow new posts and tool picks via RSS or the Zhihu column.</span>
+        </p>
+        <div class="ps-sub-actions">
+          
+          <a class="ps-sub-btn ps-sub-btn--primary" href="/atom.xml" target="_blank" rel="noopener">
+            <span class="i18n-zh">RSS 订阅</span><span class="i18n-en">RSS Feed</span>
+          </a>
+          
+          
+          <a class="ps-sub-btn" href="https://www.zhihu.com/column/DataDefSecurity" target="_blank" rel="noopener">
+            <span class="i18n-zh">知乎专栏</span><span class="i18n-en">Zhihu</span>
+          </a>
+          
+          <a class="ps-sub-btn" href="/contact/">
+            <span class="i18n-zh">联系我</span><span class="i18n-en">Contact</span>
+          </a>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+<script>
+(function () {
+  var imgs = document.querySelectorAll('#portal-feed .pf-thumb-img');
+  if (!imgs.length) return;
+  function isLowContrast(img) {
+    try {
+      var c = document.createElement('canvas');
+      c.width = 24;
+      c.height = 14;
+      var ctx = c.getContext('2d');
+      if (!ctx) return false;
+      ctx.drawImage(img, 0, 0, 24, 14);
+      var d = ctx.getImageData(0, 0, 24, 14).data;
+      var n = 0, sum = 0, sumSq = 0, bright = 0;
+      for (var i = 0; i < d.length; i += 4) {
+        var l = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+        sum += l;
+        sumSq += l * l;
+        n++;
+        if (l > 235) bright++;
+      }
+      var mean = sum / n;
+      var std = Math.sqrt(Math.max(0, sumSq / n - mean * mean));
+      return bright / n > 0.9 && std < 20;
+    } catch (e) {
+      return false;
+    }
+  }
+  function mark(img, failed) {
+    var thumb = img.parentNode;
+    if (failed) {
+      img.classList.add('pf-thumb-img--error');
+      if (thumb && thumb.classList) thumb.classList.add('pf-thumb--fallback');
+      return;
+    }
+    if (!img.naturalWidth) return;
+    if (isLowContrast(img)) {
+      img.classList.add('pf-thumb-img--lowcontrast');
+      if (thumb && thumb.classList) thumb.classList.add('pf-thumb--lowcontrast');
+    }
+  }
+  Array.prototype.forEach.call(imgs, function (img) {
+    if (img.complete) {
+      if (img.naturalWidth) mark(img, false);
+      else mark(img, true);
+    } else {
+      img.addEventListener('load', function () { mark(img, false); });
+      img.addEventListener('error', function () { mark(img, true); });
+    }
+  });
+})();
+</script>
+
+
+    </div>
+  </div>
+
+  <!-- ============ Footer ============ -->
+  <footer class="page__footer">
+    <div class="footer__inner">
+      
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="footer-brand-link" href="/" aria-label="Wester">
+            <img class="footer-brand-logo" src="/images/static/wester-logo.svg" alt="Wester" width="610" height="166">
+          </a>
+          <p class="footer-brand-desc">
+            <span class="i18n-zh">企业安全治理、反入侵、漏洞研究、AI 安全笔记。</span>
+            <span class="i18n-en">Notes on enterprise security governance, intrusion defense, vulnerability research and AI security.</span>
+          </p>
+          <ul class="footer-social">
+            
+            <li>
+              <a href="https://github.com/We5ter" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </li>
+            
+            
+            <li>
+              <a href="https://x.com/wester0x01" target="_blank" rel="noopener" aria-label="X" title="X">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </li>
+            
+            
+            <li>
+              <a href="/atom.xml" aria-label="RSS" title="RSS">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg>
+              </a>
+            </li>
+            
+          </ul>
+        </div>
+        <nav class="footer-col" aria-label="Footer site navigation">
+          <h4 class="footer-col-title"><span class="i18n-zh">站点</span><span class="i18n-en">Site</span></h4>
+          <ul>
+            <li><a href="/personal/#blog"><span class="i18n-zh">博客</span><span class="i18n-en">Blog</span></a></li>
+            <li><a href="/personal/#talks"><span class="i18n-zh">学术演讲</span><span class="i18n-en">Talks</span></a></li>
+            <li><a href="/personal/#repos"><span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span></a></li>
+            <li><a href="/about/"><span class="i18n-zh">关于我</span><span class="i18n-en">About Me</span></a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Footer more links">
+          <h4 class="footer-col-title"><span class="i18n-zh">更多</span><span class="i18n-en">More</span></h4>
+          <ul>
+            <li><a href="/ai-tools/"><span class="i18n-zh">AI 安全工具</span><span class="i18n-en">AI Security Tools</span></a></li>
+            <li><a href="/ai-security-news/"><span class="i18n-zh">AI 安全新闻</span><span class="i18n-en">AI Security News</span></a></li>
+            <li><a href="/contact/"><span class="i18n-zh">联系我</span><span class="i18n-en">Contact</span></a></li>
+            <li><a href="/atom.xml" target="_blank" rel="noopener"><span class="i18n-zh">订阅</span><span class="i18n-en">RSS</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2027
+          
+          <img class="footer-logo" src="/images/static/wester-logo.svg" alt="Wester" width="610" height="166">
+          
+          <span class="footer-sep">·</span>
+          <span class="i18n-zh">保留所有权利</span><span class="i18n-en">All rights reserved</span>
+        </p>
+        <p class="footer__powered">
+          <span class="i18n-zh">由 <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> 驱动</span>
+          <span class="i18n-en">Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top-btn" title="Back to top" aria-label="Back to top">&#8593;</button>
+
+  <!-- 访问统计：Vercount（不蒜子的现代替代，Go+Redis，POST+Cookie 去重）。
+       defer 保证不阻塞渲染；填数前页面上是「—」占位，不会抖布局。 -->
+  <script defer src="https://events.vercount.one/js"></script>
+  <script>
+  (function () {
+    var IDS = ['vercount_value_site_pv', 'vercount_value_site_uv', 'vercount_value_page_pv'];
+
+    // Vercount 写进来的是纯数字，上万后没有千分位。用 MutationObserver 等它
+    // 写入再格式化，别跟它抢 DOM（直接定时轮询容易覆盖它自己的更新）。
+    function fmt(el) {
+      var t = (el.textContent || '').trim();
+      if (!/^\d+$/.test(t)) return;
+      var n = Number(t);
+      if (n < 10000) return;
+      el.textContent = n.toLocaleString('en-US');
+    }
+
+    IDS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      fmt(el);
+      if (typeof MutationObserver === 'function') {
+        new MutationObserver(function () { fmt(el); })
+          .observe(el, { childList: true, characterData: true, subtree: true });
+      }
+    });
+
+    // 兜底：Vercount 是第三方公益服务，真挂了就别在首页留一条永远「—」的横条
+    setTimeout(function () {
+      var sp = document.getElementById('vercount_value_site_pv');
+      if (sp && !/^\d+$/.test((sp.textContent || '').trim())) {
+        var bar = document.querySelector('.site-stats');
+        if (bar) bar.style.display = 'none';
+      }
+    }, 8000);
+  })();
+  </script>
+
+  
+<!-- 注：GA4 已移到 head.ejs（官方推荐位置，也让 Search Console 的 GA 验证法可用） -->
+
+<!-- Giscus: keep comment widget in sync with the site theme (light/dark) -->
+<script>
+(function() {
+  var siteTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+  function syncGiscusTheme(theme) {
+    var frame = document.querySelector('.giscus iframe');
+    if (!frame) return false;
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme } } },
+      'https://giscus.app'
+    );
+    return true;
+  }
+
+  function syncWithRetry(theme, attempts) {
+    if (attempts === undefined) attempts = 0;
+    if (syncGiscusTheme(theme)) return;
+    if (attempts < 20) {
+      setTimeout(function() { syncWithRetry(theme, attempts + 1); }, 300);
+    }
+  }
+  syncWithRetry(siteTheme);
+})();
+</script>
+
+<!-- Back to Top -->
+<script>
+(function() {
+  var btn = document.getElementById('back-to-top-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  window.addEventListener('scroll', function() {
+    var st = window.pageYOffset || document.documentElement.scrollTop;
+    if (st > 300) { btn.classList.add('is-visible'); }
+    else { btn.classList.remove('is-visible'); }
+  }, { passive: true });
+})();
+</script>
+
+<!-- Language switch: 只改 <html data-lang>，文案显隐交给 CSS -->
+<script>
+(function () {
+  var KEY = 'lang';
+  var btn = document.getElementById('lang-toggle');
+
+  function apply(lang) {
+    var root = document.documentElement;
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+
+    // 同步 SEO meta：head.ejs 已经把页面级 title 拆好存到 window.__BLOG_SEO
+    try {
+      var seo = window.__BLOG_SEO;
+      if (seo && seo.byLang && seo.byLang[lang]) {
+        var cur = seo.byLang[lang];
+        var pageTitle = seo.pageTitle;
+        document.title = (pageTitle ? (pageTitle + ' | ') : '') + cur.title;
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', cur.desc);
+        var metaKw = document.querySelector('meta[name="keywords"]');
+        if (metaKw) metaKw.setAttribute('content', cur.kw);
+      }
+    } catch (e) {}
+
+    // 评论框语言跟随（已加载就立即同步，否则下次加载生效）
+    try {
+      var frame = document.querySelector('.giscus iframe');
+      if (frame) {
+        frame.contentWindow.postMessage(
+          { giscus: { setConfig: { lang: lang === 'en' ? 'en' : 'zh-CN' } } },
+          'https://giscus.app'
+        );
+      }
+    } catch (e) {}
+  }
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-lang');
+      var next = cur === 'en' ? 'zh' : 'en';
+
+      // 文章页：正文是单语言的（中/英各一篇），只翻 UI 文案会变成
+      // 「免责声明中文了、正文还是英文」的半切换状态。
+      // 所以这里直接跳到对应语言的那篇文章（post.ejs 暴露的 __POST_LANG）。
+      // 跳转时不做 UI 切换，否则会先闪一下再跳走。
+      var pl = window.__POST_LANG;
+      if (pl && pl.other && pl.lang && pl.lang !== next) {
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        window.location.href = pl.other;
+        return;
+      }
+
+      apply(next);
+    });
+  }
+})();
+</script>
+
+<!-- 主题切换（明/暗）：改 <html data-theme> + color-scheme，配色交给 CSS 变量覆盖。
+     记忆到 localStorage；系统偏好只在用户没手动选过时作为初始值（初始化在 head.ejs）。
+     顺带把 giscus 评论框的主题一起切，否则暗色页面里嵌一块亮白评论框很刺眼。 -->
+<script>
+(function () {
+  var KEY = 'theme';
+  var btn = document.getElementById('theme-toggle');
+  var root = document.documentElement;
+
+  function syncGiscus(theme) {
+    var frame = document.querySelector('.giscus iframe');
+    if (!frame) return;
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme === 'dark' ? 'dark' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    syncGiscus(theme);
+  }
+
+  if (btn) {
+    // 初始 aria-pressed 跟当前生效主题对齐（head.ejs 已经打好 data-theme）
+    btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+    btn.addEventListener('click', function () {
+      apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 系统偏好变化时，只在用户「没手动选过」的情况下跟随，别覆盖显式选择。
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSystemChange = function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (err) {}
+      if (saved !== 'dark' && saved !== 'light') apply(e.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+    else if (mq.addListener) mq.addListener(onSystemChange);
+  }
+})();
+</script>
+
+<!-- 微信公众号二维码：触屏没有 hover，改成点击切换，点外面或 Esc 关闭 -->
+<script>
+(function () {
+  var wrap = document.querySelector('.author-link-wechat');
+  var btn = document.querySelector('.wechat-trigger');
+  if (!wrap || !btn) return;
+
+  function close() { wrap.classList.remove('is-open'); }
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    wrap.classList.toggle('is-open');
+  });
+  document.addEventListener('click', function (e) {
+    if (!wrap.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+
+<!-- Mobile nav toggle + active link highlight -->
+<script>
+(function() {
+  var toggle = document.getElementById('nav-toggle');
+  var links  = document.getElementById('nav-links');
+  if (toggle && links) {
+    toggle.addEventListener('click', function() {
+      var open = links.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  // Highlight the nav item matching the current path
+  var path = window.location.pathname.replace(/index\.html$/, '');
+  var items = document.querySelectorAll('.masthead__menu-item > a');
+  for (var i = 0; i < items.length; i++) {
+    var href = items[i].getAttribute('href');
+    if (href === path || (href !== '/' && href !== '/' && path.indexOf(href) === 0)) {
+      items[i].parentNode.classList.add('is-active');
+    } else if (href === '/' && (path === '/' || path === '')) {
+      items[i].parentNode.classList.add('is-active');
+    }
+  }
+})();
+</script>
+
+<!-- 阅读进度条 + 本页目录（只在文章页有对应节点，其他页面自然空跑退出） -->
+<script>
+(function () {
+  var bar = document.getElementById('read-progress');
+  var tocAside = document.getElementById('post-toc');
+  var article = document.querySelector('article.post-detail');
+  if (!bar && !tocAside) return;
+
+  // 进度按「文章本体」算，不含评论区和页脚 —— 否则滚到评论区就早早满格，
+  // 读者会以为文章看完了。
+  function progress() {
+    if (!bar || !article) return;
+    var r = article.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    var p = total > 0 ? (-r.top) / total : (r.top <= 0 ? 1 : 0);
+    if (p < 0) p = 0; else if (p > 1) p = 1;
+    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  }
+
+  var links = [];      // { a, head }
+  var cur = -1;
+
+  function headingText(h) {
+    // Hexo 在每个标题里塞了 <a class="headerlink">，直接取 textContent 会带上锚点空白
+    var c = h.cloneNode(true);
+    var hl = c.querySelectorAll('.headerlink');
+    for (var i = 0; i < hl.length; i++) hl[i].parentNode.removeChild(hl[i]);
+    return (c.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function esc(s) {
+    return String(s).replace(/[<>&"]/g, function (c) {
+      return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c];
+    });
+  }
+
+  function buildToc() {
+    if (!tocAside || !article) return;
+    var nav = document.getElementById('post-toc-nav');
+    var det = document.getElementById('post-toc-inner');
+    var body = article.querySelector('.post-content');
+    if (!nav || !body) return;
+
+    var heads = body.querySelectorAll('h2, h3');
+    var h2n = 0, i;
+    for (i = 0; i < heads.length; i++) if (heads[i].tagName === 'H2') h2n++;
+    // 少于三个标题的短文不值得占一列，目录反而比正文长。
+    // 只看总数不单独看 h2：早期 CVE 长文整篇用 h3 分层（没有 h2），按 h2 计数会一律漏掉。
+    if (heads.length < 3) return;
+
+    var html = '<ul class="post-toc-list' + (h2n ? '' : ' is-flat') + '">';
+    for (i = 0; i < heads.length; i++) {
+      var h = heads[i];
+      if (!h.id) h.id = 'sec-' + i;
+      // 标题带 sticky masthead，滚动定位要留出它的高度，否则跳过去被压在导航底下
+      h.style.scrollMarginTop = '76px';
+      html += '<li class="post-toc-item post-toc-' + h.tagName.toLowerCase() + '">' +
+              '<a href="#' + h.id + '">' + esc(headingText(h)) + '</a></li>';
+    }
+    html += '</ul>';
+    nav.innerHTML = html;
+
+    var as = nav.querySelectorAll('a');
+    for (i = 0; i < as.length; i++) links.push({ a: as[i], head: heads[i] });
+
+    tocAside.hidden = false;
+    document.body.classList.add('has-post-toc');
+
+    // 窄屏默认收起，别一进来就占满半屏；宽屏常驻展开。
+    // 1399 是 CSS 里目录宽屏断点（min-width: 1100px）的另一半：
+    // 两处必须互补，否则 1100–1399 会出现「目录已在右侧常驻、却被脚本收起」。
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 1099px)');
+    if (det && narrow && narrow.matches) det.removeAttribute('open');
+    nav.addEventListener('click', function (e) {
+      if (det && narrow && narrow.matches && e.target && e.target.tagName === 'A') {
+        det.removeAttribute('open');
+      }
+    });
+    highlight();
+  }
+
+  // 当前小节 = 最后一个顶部已越过 masthead 下沿的标题
+  function highlight() {
+    if (!links.length) return;
+    var idx = -1;
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].head.getBoundingClientRect().top <= 90) idx = i;
+      else break;
+    }
+    if (idx === cur) return;
+    if (cur >= 0 && links[cur]) links[cur].a.classList.remove('is-active');
+    cur = idx;
+    if (cur >= 0) links[cur].a.classList.add('is-active');
+  }
+
+  buildToc();
+  progress();
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      progress();
+      highlight();
+      ticking = false;
+    });
+  }, { passive: true });
+  window.addEventListener('resize', function () { progress(); highlight(); }, { passive: true });
+})();
+</script>
+
+<!-- 代码块：语言标签 + 一键复制 + 超长折叠 -->
+<script>
+(function () {
+  var figs = document.querySelectorAll('.post-content figure.highlight');
+  if (!figs.length) return;
+
+  function codeText(fig) {
+    // 行号在 td.gutter 里，只能取 td.code；每行之间是 <br>，
+    // 直接 textContent 会把所有行粘成一坨，必须按 .line 拼。
+    var td = fig.querySelector('td.code') || fig;
+    var lines = td.querySelectorAll('.line');
+    if (lines.length) {
+      var out = [];
+      for (var i = 0; i < lines.length; i++) out.push(lines[i].textContent.replace(/\n$/, ''));
+      return out.join('\n');
+    }
+    var pre = td.querySelector('pre');
+    return pre ? pre.textContent : td.textContent;
+  }
+
+  // file:// 预览和非 https 环境拿不到 navigator.clipboard，退回 execCommand
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function zh(s) { return '<span class="i18n-zh">' + s + '</span>'; }
+  function en(s) { return '<span class="i18n-en">' + s + '</span>'; }
+
+  // 复制失败要说出来：非安全上下文 / 页面失焦时 clipboard API 和 execCommand 都会静默失败，
+  // 按钮若原地不动，读者以为已经复制上了。
+  var timers = [];
+  function paint(btn, state) {
+    btn.classList.remove('is-copied', 'is-failed');
+    if (state === 'ok') {
+      btn.classList.add('is-copied');
+      btn.innerHTML = zh('已复制') + en('Copied');
+    } else if (state === 'fail') {
+      btn.classList.add('is-failed');
+      btn.innerHTML = zh('复制失败，请手动选中') + en('Copy failed — select manually');
+    } else {
+      btn.innerHTML = zh('复制') + en('Copy');
+    }
+  }
+  function flash(btn, state) {
+    paint(btn, state);
+    timers.push(setTimeout(function () { paint(btn, false); }, 2000));
+  }
+
+  Array.prototype.forEach.call(figs, function (fig) {
+    if (fig.parentNode && fig.parentNode.classList.contains('code-box')) return;
+
+    var m = fig.className.match(/(?:^|\s)highlight(?:\s+([a-z0-9+#._-]+))?/i);
+    var lang = m && m[1] ? m[1] : '';
+    // 未标语言的围栏 Hexo 给的是 plaintext（不是 plain），别漏 —— 每块都挂个「plaintext」比不挂更吵。
+    if (/^(plain|plaintext|text|txt)$/i.test(lang)) lang = '';
+
+    // figure 自己是 overflow-x:auto 的滚动容器，工具条塞进去会跟着代码横向跑掉，
+    // 所以外面套一层 .code-box 承载工具条和折叠按钮。
+    var box = document.createElement('div');
+    box.className = 'code-box';
+    fig.parentNode.insertBefore(box, fig);
+    box.appendChild(fig);
+
+    var bar = document.createElement('div');
+    bar.className = 'code-bar';
+    var langEl = document.createElement('span');
+    langEl.className = 'code-lang';
+    if (lang) langEl.textContent = lang; else langEl.style.display = 'none';
+    bar.appendChild(langEl);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy';
+    paint(btn, false);
+    btn.addEventListener('click', function () {
+      var text = codeText(fig);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { flash(btn, 'ok'); },
+          function () { flash(btn, legacyCopy(text) ? 'ok' : 'fail'); });
+      } else {
+        flash(btn, legacyCopy(text) ? 'ok' : 'fail');
+      }
+    });
+    bar.appendChild(btn);
+    box.insertBefore(bar, fig);
+
+    // 超长代码折叠：默认只露 20 行。不折叠的话一段两百行的日志能把整篇的滚动条吃光。
+    var lines = fig.querySelectorAll('td.code .line');
+    if (lines.length > 20) {
+      box.classList.add('is-foldable', 'is-folded');
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'code-more';
+      function paintMore(folded) {
+        more.innerHTML = folded
+          ? zh('展开全部 ' + lines.length + ' 行') + en('Expand all ' + lines.length + ' lines')
+          : zh('收起') + en('Collapse');
+      }
+      paintMore(true);
+      more.addEventListener('click', function () {
+        // toggle 返回「切换后是否还带着这个 class」，正好就是折叠状态
+        paintMore(box.classList.toggle('is-folded'));
+      });
+      box.appendChild(more);
+    }
+  });
+})();
+</script>
+
+<!-- 全站 ⌘K 搜索：正文级索引（search.json 按需拉取）。
+     专栏页 /ai-tools/ 自带一份「搜工具」的面板，这里让位，不抢同一个快捷键。 -->
+<script>
+(function () {
+  if (document.body.classList.contains('layout-ai-tools')) return;
+
+  var INDEX_URL = '/search.json';
+  var KEY = 'site-search-index';
+  var pal, scrim, input, list, idx = null, loading = false;
+  var rows = [], active = -1, lastFocus = null;
+
+  var L = {
+    ph:    function () { return document.documentElement.getAttribute('data-lang') === 'en'
+             ? 'Search articles, issues and body text…'
+             : '搜索文章、期号与正文…'; },
+    kind:  function (d) {
+      var en = document.documentElement.getAttribute('data-lang') === 'en';
+      if (d.k === 'issue' && d.i !== '') return en ? 'No. ' + d.i : '第 ' + d.i + ' 期';
+      if (d.k === 'news') return en ? 'News' : '新闻';
+      if (d.k === 'page') return en ? 'Page' : '页面';
+      return en ? 'Post' : '文章';
+    },
+    empty: function () { return document.documentElement.getAttribute('data-lang') === 'en'
+             ? 'No match.' : '没有匹配的结果。'; },
+    load:  function () { return document.documentElement.getAttribute('data-lang') === 'en'
+             ? 'Loading index…' : '索引加载中…'; }
+  };
+
+  function build() {
+    if (pal) return;
+    scrim = document.createElement('div');
+    scrim.className = 'aitools-palette-scrim';
+    scrim.id = 'site-palette-scrim';
+    scrim.hidden = true;
+
+    pal = document.createElement('div');
+    pal.className = 'aitools-palette';
+    pal.id = 'site-palette';
+    pal.setAttribute('role', 'dialog');
+    pal.setAttribute('aria-modal', 'true');
+    pal.setAttribute('aria-label', 'Site search');
+    pal.hidden = true;
+    pal.innerHTML =
+      '<div class="aitools-palette-search">' +
+        '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">' +
+          '<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>' +
+          '<line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>' +
+        '</svg>' +
+        '<input type="text" class="aitools-palette-input" id="site-palette-q" autocomplete="off" spellcheck="false">' +
+        '<kbd class="aitools-palette-esc">Esc</kbd>' +
+      '</div>' +
+      '<ul class="aitools-palette-list" id="site-palette-list" role="listbox"></ul>';
+
+    document.body.appendChild(scrim);
+    document.body.appendChild(pal);
+    input = document.getElementById('site-palette-q');
+    list = document.getElementById('site-palette-list');
+    input.placeholder = L.ph();
+
+    input.addEventListener('input', draw);
+    input.addEventListener('keydown', onNav);
+    scrim.addEventListener('click', close);
+  }
+
+  function loadIndex(cb) {
+    if (idx) return cb(idx);
+    try {
+      var cached = sessionStorage.getItem(KEY);
+      if (cached) { idx = JSON.parse(cached); return cb(idx); }
+    } catch (e) { /* 隐私模式 / 超配额：当成没缓存 */ }
+    if (loading) return;
+    loading = true;
+    msg(L.load());
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', INDEX_URL, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      loading = false;
+      if (xhr.status >= 200 && xhr.status < 400) {
+        try {
+          idx = JSON.parse(xhr.responseText);
+          try { sessionStorage.setItem(KEY, xhr.responseText); } catch (e) {}
+          cb(idx);
+        } catch (e) { msg(L.empty()); }
+      } else {
+        msg(document.documentElement.getAttribute('data-lang') === 'en'
+            ? 'Index unavailable.' : '索引加载失败。');
+      }
+    };
+    xhr.send();
+  }
+
+  function msg(text) {
+    rows = []; active = -1;
+    list.innerHTML = '<li class="aitools-palette-empty"></li>';
+    list.firstChild.textContent = text;
+  }
+
+  // 命中位置：返回该词在文本里第一次出现的位置，找不到返回 -1
+  function firstHit(hay, w) { return hay.indexOf(w); }
+
+  function snippet(text, pos) {
+    var from = Math.max(0, pos - 42);
+    var to = Math.min(text.length, pos + 96);
+    return (from > 0 ? '…' : '') + text.slice(from, to) + (to < text.length ? '…' : '');
+  }
+
+  function search(q) {
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    var uiLang = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+    var out = [];
+    idx.docs.forEach(function (d) {
+      var t = (d.t || '').toLowerCase();
+      var de = (d.d || '').toLowerCase();
+      var x = (d.x || '').toLowerCase();
+      var score = 0, hitPos = -1, ok = true;
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        var inT = t.indexOf(w), inD = de.indexOf(w), inX = x.indexOf(w);
+        if (inT < 0 && inD < 0 && inX < 0) { ok = false; break; }
+        score += (inT >= 0 ? 8 : 0) + (inD >= 0 ? 3 : 0) + (inX >= 0 ? 1 : 0);
+        if (hitPos < 0) hitPos = inX;
+      }
+      if (!ok) return;
+      if (d.l === uiLang) score += 2;
+      out.push({ d: d, score: score, pos: hitPos });
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out.slice(0, 12);
+  }
+
+  function draw() {
+    var q = input.value.trim();
+    list.innerHTML = '';
+    rows = []; active = -1;
+    if (!idx) { msg(L.load()); return; }
+    if (!q) { msg(document.documentElement.getAttribute('data-lang') === 'en'
+                   ? 'Type to search ' + idx.docs.length + ' pages.'
+                   : '输入关键词，共 ' + idx.docs.length + ' 篇可搜。'); return; }
+    var hits = search(q);
+    if (!hits.length) { msg(L.empty()); return; }
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    hits.forEach(function (h, n) {
+      var d = h.d;
+      var li = document.createElement('li');
+      li.className = 'aitools-palette-row';
+      li.setAttribute('role', 'option');
+
+      var kind = document.createElement('span');
+      kind.className = 'aitools-palette-kind';
+      kind.textContent = L.kind(d);
+
+      var box = document.createElement('span');
+      box.className = 'site-palette-main';
+      var name = document.createElement('span');
+      name.className = 'aitools-palette-name';
+      name.textContent = d.t;
+      box.appendChild(name);
+
+      // 摘要优先给正文命中那一段（标题命中时正文摘要意义不大，但仍给读者上下文）
+      var pos = h.pos;
+      if (pos < 0) {
+        for (var i = 0; i < words.length && pos < 0; i++) pos = firstHit((d.x || '').toLowerCase(), words[i]);
+      }
+      if (pos >= 0) {
+        var sn = document.createElement('span');
+        sn.className = 'site-palette-snippet';
+        markWords(sn, snippet(d.x, pos), words);
+        box.appendChild(sn);
+      }
+
+      li.appendChild(kind);
+      li.appendChild(box);
+      li.addEventListener('click', function () { go(n); });
+      list.appendChild(li);
+      rows.push({ li: li, url: d.u });
+    });
+    setActive(0);
+  }
+
+  // 用 DOM 拼接而不是 innerHTML：关键词来自用户输入，不能进 HTML 解析
+  function markWords(el, text, words) {
+    var low = text.toLowerCase();
+    var marks = [];
+    words.forEach(function (w) {
+      if (w.length < 1) return;
+      var from = 0, p;
+      while ((p = low.indexOf(w, from)) !== -1) { marks.push([p, p + w.length]); from = p + w.length; }
+    });
+    if (!marks.length) { el.textContent = text; return; }
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var cur = 0;
+    marks.forEach(function (m) {
+      if (m[0] < cur) return;
+      if (m[0] > cur) el.appendChild(document.createTextNode(text.slice(cur, m[0])));
+      var k = document.createElement('mark');
+      k.className = 'aitools-hl';
+      k.textContent = text.slice(m[0], m[1]);
+      el.appendChild(k);
+      cur = m[1];
+    });
+    if (cur < text.length) el.appendChild(document.createTextNode(text.slice(cur)));
+  }
+
+  function setActive(n) {
+    if (!rows.length) return;
+    if (active >= 0 && rows[active]) rows[active].li.classList.remove('is-active');
+    active = (n + rows.length) % rows.length;
+    rows[active].li.classList.add('is-active');
+    rows[active].li.scrollIntoView({ block: 'nearest' });
+  }
+
+  function go(n) {
+    var words = input.value.trim();
+    var url = '/' + rows[n].url;
+    if (words) url += (url.indexOf('?') === -1 ? '?' : '&') + 'hl=' + encodeURIComponent(words);
+    window.location.href = url;
+  }
+
+  function onNav(e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (rows.length) go(active < 0 ? 0 : active); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(); }
+  }
+
+  function open() {
+    build();
+    lastFocus = document.activeElement;
+    scrim.hidden = false;
+    pal.hidden = false;
+    document.body.classList.add('aitools-palette-open');
+    window.requestAnimationFrame(function () { scrim.classList.add('is-open'); pal.classList.add('is-open'); });
+    input.placeholder = L.ph();
+    input.value = '';
+    draw();
+    loadIndex(function () { draw(); });
+    input.focus();
+  }
+
+  function close() {
+    if (!pal) return;
+    scrim.classList.remove('is-open');
+    pal.classList.remove('is-open');
+    document.body.classList.remove('aitools-palette-open');
+    scrim.hidden = true;
+    pal.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      if (!pal || pal.hidden) open(); else close();
+      return;
+    }
+    // 文章页的「/」也留给搜索：正文页没有专栏页那套列表快捷键，不冲突
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && (!pal || pal.hidden)) {
+      var t = e.target, tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
+      e.preventDefault();
+      open();
+    }
+  });
+
+  var trigger = document.getElementById('nav-search');
+  if (trigger) trigger.addEventListener('click', open);
+
+  // SearchAction 目标：/?q=关键词 直接拉起搜索面板并预填，
+  // 让 JSON-LD 里的 SearchAction 对应真实可用的搜索入口。
+  try {
+    var q0 = new URLSearchParams(location.search).get('q');
+    if (q0) {
+      open();
+      input.value = q0;
+      draw();
+    }
+  } catch (e) {}
+})();
+</script>
+
+<!-- 从搜索结果跳进来时高亮正文命中：?hl=关键词，标出第一处并滚过去。
+     用完就把参数从地址栏抹掉，免得分享出去的链接自带一个高亮。 -->
+<script>
+(function () {
+  var q;
+  try { q = new URLSearchParams(location.search).get('hl'); } catch (e) { return; }
+  if (!q) return;
+  var body = document.querySelector('.post-content');
+  if (!body) return;
+
+  var words = q.toLowerCase().split(/\s+/).filter(function (w) { return w.length >= 2; });
+  if (!words.length) return;
+
+  var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) {
+      if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentNode;
+      // 代码块和高亮脚本里不插 mark：会破坏缩进，也可能被复制走
+      while (p && p !== body) {
+        var tag = p.nodeName ? p.nodeName.toLowerCase() : '';
+        if (tag === 'code' || tag === 'pre' || tag === 'script' || tag === 'mark') return NodeFilter.FILTER_REJECT;
+        p = p.parentNode;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  var node, hit = null;
+  while ((node = walker.nextNode())) {
+    var low = node.nodeValue.toLowerCase();
+    for (var i = 0; i < words.length; i++) {
+      var at = low.indexOf(words[i]);
+      if (at !== -1) { hit = { node: node, at: at, len: words[i].length }; break; }
+    }
+    if (hit) break;
+  }
+
+  if (hit) {
+    var k = document.createElement('mark');
+    k.className = 'search-hl';
+    k.textContent = hit.node.nodeValue.substr(hit.at, hit.len);
+    hit.node.splitText(hit.at);
+    hit.node.nextSibling.parentNode.insertBefore(k, hit.node.nextSibling);
+    if (k.scrollIntoView) k.scrollIntoView({ block: 'center' });
+  }
+
+  try {
+    var p = new URLSearchParams(location.search);
+    p.delete('hl');
+    var s = p.toString();
+    history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
